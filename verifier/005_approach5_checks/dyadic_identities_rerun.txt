@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "audit_file": "/Users/mw/Desktop/phase-retrieval-d6/tools_from_external_sources/005_three_approaches/approach_5/dyadic_identity_audit.json",
+  "dyadic_tuples": 1398143,
+  "phase_tuples": 357759
+}

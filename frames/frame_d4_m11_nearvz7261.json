@@ -1,0 +1,117 @@
+{
+ "name": "evolved-candidate-nearvz7261",
+ "d": 4,
+ "m": 11,
+ "orientation": "columns",
+ "field": "Q(i) \u2014 \uac00\uc6b0\uc2a4 \uc815\uc218 \uc131\ubd84",
+ "source": "miner \uc9c4\ud654 \ucc54\ud53c\uc5b8 #7261 (ab_d4_nogate.sqlite, 2026-08-02)\uc744 \uc5f4 \uac8c\uc774\uc9c0 \ud6c4 \uaca9\uc790 D=48\ub85c \ubc18\uc62c\ub9bc. \uac00\uc6b0\uc2a4 \uc815\uc218, |\uc131\ubd84|\u226448. \uc218\uce58 \uc7ac\ud655\uc778(\ubc18\uc62c\ub9bc \ud6c4): \ubcf5\uc18c\ud574 20, \uc2e4\uc218\ud574 0, \u03b4_min=0.1453, \u03bc2=5.23e-03",
+ "status": "EXACT-CERTIFIED (2026-08-02, \uc815\uc2dd run \uae30\ub85d \uc804): \u2460 msolve Route G(\uc804\uc5ed kernel): 0\ucc28\uc6d0\u00b7REAL_COUNT=0 \u2461 msolve Route C(6 principal chart): \uc804 \ucc28\ud2b8 0\ucc28\uc6d0\u00b7REAL_COUNT=0 \u2462 M2 RealRoots elimination route: PASS_CANDIDATE_CERTIFICATE",
+ "A_re": [
+  [
+   48,
+   -22,
+   48,
+   -18,
+   -23,
+   48,
+   -29,
+   48,
+   48,
+   41,
+   23
+  ],
+  [
+   16,
+   -43,
+   -1,
+   48,
+   48,
+   15,
+   -24,
+   -9,
+   5,
+   3,
+   27
+  ],
+  [
+   -23,
+   -4,
+   -25,
+   -12,
+   -16,
+   -36,
+   -16,
+   -7,
+   35,
+   48,
+   -4
+  ],
+  [
+   8,
+   48,
+   -14,
+   -45,
+   -19,
+   -2,
+   48,
+   -14,
+   -23,
+   32,
+   48
+  ]
+ ],
+ "A_im": [
+  [
+   0,
+   -3,
+   0,
+   -11,
+   18,
+   0,
+   15,
+   0,
+   0,
+   1,
+   15
+  ],
+  [
+   4,
+   17,
+   -17,
+   0,
+   0,
+   -41,
+   -11,
+   0,
+   17,
+   14,
+   -32
+  ],
+  [
+   -17,
+   2,
+   7,
+   -5,
+   5,
+   23,
+   15,
+   -11,
+   -25,
+   0,
+   -30
+  ],
+  [
+   2,
+   0,
+   -8,
+   0,
+   -21,
+   -24,
+   0,
+   7,
+   -19,
+   6,
+   0
+  ]
+ ]
+}

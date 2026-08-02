@@ -1,0 +1,6 @@
+Section 6: determinantal degree and 2-adic valuation
+  passed for every 4 <= d <= 40
+Section 7: integrality criterion for Theta_d
+  passed for every even 4 <= d <= 40
+Displayed d=6 non-real row matches the stated moment-curve formula exactly
+All independent arithmetic checks passed.

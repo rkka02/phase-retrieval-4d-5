@@ -1,0 +1,38 @@
+{
+ "frame": "frames/frame_d4_m11_exact.json",
+ "charts": {
+  "12": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.13173913955688477
+  },
+  "13": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.12969565391540527
+  },
+  "14": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.12039494514465332
+  },
+  "23": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.12194204330444336
+  },
+  "24": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.1447141170501709
+  },
+  "34": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.1345968246459961
+  }
+ },
+ "all_pass": true,
+ "verdict": "ALL_CHARTS_PASS: REAL_COUNT=0 (exact)",
+ "status": "EXACT-CERTIFIED"
+}

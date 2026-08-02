@@ -1,0 +1,203 @@
+{
+ "bundle": "twoline_program_bundle_2026-08-02",
+ "purpose": "4d-5 two-line 프로그램 자체완결 인수인계 (정리 T1, 재증명 T2③, 일반화 기계, 관찰, 미해결, 추측)",
+ "created": "2026-08-02 05:18:50 +0900",
+ "source_repo_commit": "0fc3aa55ab0d1979914f0513bff1f9d49083c1c0",
+ "environment": {
+  "platform": "macOS (Darwin 25.2.0)",
+  "python": "3.13.11",
+  "sympy": "1.14.0",
+  "numpy": "2.4.2",
+  "msolve": "0.10.1"
+ },
+ "convention_version": "2.0",
+ "theorem_registry": {
+  "T1": "PR(6) — (6,19) 존재 (EXACT-CERTIFIED, 4중 독립 검증)",
+  "T2": "PR(4) — (4,11) 존재 (3계열; 이 번들은 ③ two-line, Route G+C)",
+  "L1": "d=5 two-line 실해>=1 (패리티)"
+ },
+ "statement_grades": "사실(정리)/관찰(수치·파라미터 명시)/추측(CONJECTURES.md) — 혼용 금지",
+ "n_files": 45,
+ "files": {
+  ".DS_Store": {
+   "sha256": "9931558c4ab33fa7087f86812fbe929c42c829d7b4ecda5dadada0d5beed81d4",
+   "bytes": 6148
+  },
+  "CONJECTURES.md": {
+   "sha256": "4487c791278554bef34f8a5036815ba47fb5ae144f274fd9e815ee21283accdd",
+   "bytes": 8438
+  },
+  "CONVENTION.md": {
+   "sha256": "3722f2328347ecba396a54ac1477b23b6b39874f2a50a9e30e80bc85c3a17a41",
+   "bytes": 59996
+  },
+  "README.md": {
+   "sha256": "b458c0e54baeb901a1513e4dbfd096d2a0137c5cc434ddaaa0c7a15033e4dcc5",
+   "bytes": 5490
+  },
+  "TRAJECTORY.md": {
+   "sha256": "cfe4e2ce768d4e7cf4834df2d1b93cbe323b28eac65a6752702f256a6d1b8306",
+   "bytes": 5023
+  },
+  "certificate_d4_m11_twoline/NOTES.md": {
+   "sha256": "c86bd277b5e31728cfe2cb571ac1e699b1da2e1708939cfae1aca03dc824276a",
+   "bytes": 1957
+  },
+  "certificate_d4_m11_twoline/frame_d4_m11_twoline.json": {
+   "sha256": "656d64923d6dd3286bb791901a8a7a451463e7e19a61bb41a0184e3d32e013fd",
+   "bytes": 1554
+  },
+  "certificate_d4_m11_twoline/frame_d4_m11_twoline_charts_summary.json": {
+   "sha256": "398eaf2981ddb442f2bc658e021ac5adc674d857f7cfc318e6cd7285d4f62962",
+   "bytes": 681
+  },
+  "certificate_d4_m11_twoline/frame_d4_m11_twoline_kernelG_summary.json": {
+   "sha256": "4c76bff76675c67f2e9a2fab174c666a861d10811f9d4b7bfe35a815f3362b7a",
+   "bytes": 298
+  },
+  "certificate_d4_m11_twoline/standard_system_d4.ms": {
+   "sha256": "d98ce6cfdd253560e43513a365dbb2001a93905e0cabedddb99a27024e2327d0",
+   "bytes": 90
+  },
+  "certificate_d4_m11_twoline/system_routeG.ms": {
+   "sha256": "781eff59b84bbde660d9ccc14ee2bb1d42ea3e87b2fe3937bb985664c689b5da",
+   "bytes": 3977
+  },
+  "certificate_d4_m11_twoline/twoline_d4_elimination_certificate.m2": {
+   "sha256": "e85f5dff06835352f5ba1119aa18c823468243d980c962043f69b3b1ca586de5",
+   "bytes": 3068
+  },
+  "code/selftest.py": {
+   "sha256": "d36b357232daf2298c84da27ae80dd330f4b1f88e190bb2ca5b1e88ea5412652",
+   "bytes": 2981
+  },
+  "code/verifier/__pycache__/algebra.cpython-313.pyc": {
+   "sha256": "c8276095c7a6306d61b1f6324f823649b035a707983cfd6200d39d4c26b92e18",
+   "bytes": 15861
+  },
+  "code/verifier/__pycache__/fastgen.cpython-313.pyc": {
+   "sha256": "d2c1519e8f90e8c480531dd0738a210739b5968cfac58c9f3a7aa6ce51cb587a",
+   "bytes": 12686
+  },
+  "code/verifier/__pycache__/frameio.cpython-313.pyc": {
+   "sha256": "83fd40e240b688ac1e87cbe67a9fdb4e214cf104724b890ebb1c4e35b6598537",
+   "bytes": 3573
+  },
+  "code/verifier/__pycache__/run_msolve_kernel.cpython-313.pyc": {
+   "sha256": "586ae8e9f4c4c72245660d1c4dbb049e5a7a084b2a24883fd7df001c538c347e",
+   "bytes": 11797
+  },
+  "code/verifier/__pycache__/twoline_fast.cpython-313.pyc": {
+   "sha256": "f98c1560290b79a4063b7e4f4b354c1b2853b73c9f307e71c9fdfc2886cb2c62",
+   "bytes": 14268
+  },
+  "code/verifier/__pycache__/twoline_general.cpython-313.pyc": {
+   "sha256": "596b5462ae8492ef915a9dbac6b73b61fa5248be295d606393877006c935e6a0",
+   "bytes": 17657
+  },
+  "code/verifier/algebra.py": {
+   "sha256": "2097e9cb07e3623206d88284627840e2f4200fb18167c1a386aca87b9f82c602",
+   "bytes": 8679
+  },
+  "code/verifier/fastgen.py": {
+   "sha256": "1524d9e61a9a27f0111c203a3e6e9affa10cdfc1808eaaa7a816996a2b213c13",
+   "bytes": 7121
+  },
+  "code/verifier/frameio.py": {
+   "sha256": "64e1e379d745b8ddaf3cc208f9dc5ddd5197f8ccc9b402ca6c2f79238c68d89f",
+   "bytes": 1626
+  },
+  "code/verifier/run_msolve_charts_local.py": {
+   "sha256": "da07c412314feeb0d52611c94afb42cd10989db34591b89f10bf4fd9ae48e673",
+   "bytes": 4117
+  },
+  "code/verifier/run_msolve_kernel.py": {
+   "sha256": "b4a40f0976d9f9a1400f36dd870f1b941c3f95518b865b74f58e06bc90694a59",
+   "bytes": 6930
+  },
+  "code/verifier/twoline_fast.py": {
+   "sha256": "989e6ea08ada8dd371652ad1c3dfe92a58a7469bef06bb754c693e284eefef40",
+   "bytes": 8596
+  },
+  "code/verifier/twoline_general.py": {
+   "sha256": "eb8a342e5da97225c73e00d653e7791a6be0034ed985c2e5067bc6796838bdf8",
+   "bytes": 9742
+  },
+  "companion/d4_solutions_bundle_2026-08-02.zip": {
+   "sha256": "54a79d903d8a649e637f6a78fc7f44a8cb7f831a26c5775ead9ea9aa05b526e4",
+   "bytes": 5159926
+  },
+  "open_problems.md": {
+   "sha256": "09c5ad5f89c6c30bc66353ee9695b11d9690eac8e9512127baac250ba3933be7",
+   "bytes": 3834
+  },
+  "provenance/.DS_Store": {
+   "sha256": "5667c65fa93c028da56ca89cf47096250fa9e63ae0faca88786d0368c32d2eb4",
+   "bytes": 6148
+  },
+  "provenance/logs/2026-08-02_0420_claude-code_관문AB-신인인증-군도발견.md": {
+   "sha256": "e15281607b3e75b1152f3e2ec78ba81307afc7112a7694bed9a4105670f2f31e",
+   "bytes": 3589
+  },
+  "provenance/logs/2026-08-02_0600_claude-code_003-d6-증명-4중-독립검증.md": {
+   "sha256": "4a5b32b69c13a1a183626f3049552b4f633b30874f76cce25d145331ddf8f615",
+   "bytes": 3581
+  },
+  "provenance/logs/2026-08-02_0730_claude-code_4d-5-일반화-프로그램-1차전.md": {
+   "sha256": "33b591e4b59fdf583a39c748d9853adbc6b7cf5875a63a8374446dc52bf6c491",
+   "bytes": 4200
+  },
+  "results/floor_observations.md": {
+   "sha256": "4f9ba671ab100455d89c63f74f3a60ae9fdb3fb58f47b082015ada63080a6c8e",
+   "bytes": 3645
+  },
+  "results/raw/d8_targeted_105.log": {
+   "sha256": "da7d655d436275a7d4c9b0cc8a89d3bb8ba654865f0262d3831ab3c5101c88d7",
+   "bytes": 5513
+  },
+  "results/selftest_output.log": {
+   "sha256": "87b0a1901560d5aac711177a4b2d28d425189aca27b042c80b7f5b0b13f82522",
+   "bytes": 2132
+  },
+  "results/selftest_summary.json": {
+   "sha256": "dea4a1987d6a0b7ec295dffab88f3615db9127ddecc9ab27e25bd8f017a81221",
+   "bytes": 1339
+  },
+  "theorem_d6_m19/OUR_VERIFICATION.md": {
+   "sha256": "56132e149bb859f027c7dca992cd0c41f93032e5dbbfbe0d1e6851504b021c6a",
+   "bytes": 2458
+  },
+  "theorem_d6_m19/PROOF.md": {
+   "sha256": "6d9a90ac207af8add7d0ef621c55aa48f701d4bf1f6a11a1959d8f8fd0333f81",
+   "bytes": 5997
+  },
+  "theorem_d6_m19/README.md": {
+   "sha256": "45e906a3640dbdb633faf452d2f501e1b6baa88d9319310e4a6921f5126a9ec8",
+   "bytes": 2240
+  },
+  "theorem_d6_m19/certificate.json": {
+   "sha256": "a9b134a5e902b413684b3ea2ecbb16bc7ce0286d76554e8195efe2958b6cd9bc",
+   "bytes": 33110
+  },
+  "theorem_d6_m19/frame_gaussian_integer.json": {
+   "sha256": "f12a8dffdc92ed28689c3b6849c10ccfbd5fc11f3aa22666f2fd9b6f54b14518",
+   "bytes": 3329
+  },
+  "theorem_d6_m19/our_rerun_2026-08-02.txt": {
+   "sha256": "389808f0d848c2cdfa95dae064f86365eb5842628625ea3e25cf3e8f41fbfed9",
+   "bytes": 428
+  },
+  "theorem_d6_m19/standard_system_d6.ms": {
+   "sha256": "4f67f1b148099381ffa7a551a38e076394f1116975d4d96aa1841563ef5ab87f",
+   "bytes": 336
+  },
+  "theorem_d6_m19/verification_output.txt": {
+   "sha256": "389808f0d848c2cdfa95dae064f86365eb5842628625ea3e25cf3e8f41fbfed9",
+   "bytes": 428
+  },
+  "theorem_d6_m19/verify_exact.py": {
+   "sha256": "307151c823d591363691287f5dc085b64f69d5285285c0f6a20de7b17098808e",
+   "bytes": 9348
+  }
+ }
+}

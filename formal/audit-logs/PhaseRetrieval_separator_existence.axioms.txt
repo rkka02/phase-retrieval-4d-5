@@ -1,0 +1,4 @@
+'PhaseRetrieval.separator_existence' depends on axioms: [propext,
+ Classical.choice,
+ PhaseRetrieval.ax_odd_catalan_real_section,
+ Quot.sound]

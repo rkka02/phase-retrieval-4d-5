@@ -1,0 +1,249 @@
+{
+  "status": "EXACT-CERTIFIED",
+  "claim": "For every partial deletion stratum in split_d7_example, the base fiber has a squarefree degree-14 eliminant, and after imposing the isolated second-line equation the exact Groebner basis over QQ is [1]. Hence all nine augmented ideals are empty over C.",
+  "arithmetic": "exact QQ/ZZ only",
+  "python": "3.13.11",
+  "sympy": "1.14.0",
+  "directory": "/private/tmp/claude-501/-Users-mw-Desktop-phase-retrieval-d6/05defaef-ecc9-4b03-a7c5-2ba161ae1616/scratchpad/verify004/split_d7_example",
+  "n_strata": 9,
+  "all_augmented_ideals_empty_over_C": true,
+  "base_real_root_counts": [
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "total_seconds": 3.3485476669998206,
+  "records": [
+    {
+      "file": "partial_delete_01_s_-6.ms",
+      "input_sha256": "960d98daa0dd80bd2c88125cda49f1adbd34233af9935f59ec9bf9e38a915852",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "179628fbb816aca6b3f5c4da75967f715e2fffae2849a8c717d5d4d2e19e6837",
+      "eliminant_max_coefficient_digits": 75,
+      "base_real_root_count": 0,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.06306295800004591,
+        "base_fglm": 0.12917579200006912,
+        "base_sturm": 0.050496750000093016,
+        "augmented_grevlex": 0.14024629200002892
+      }
+    },
+    {
+      "file": "partial_delete_02_s_-5.ms",
+      "input_sha256": "8478bbbe639fef8d4416ee09544294dd46d4385cc2ed1dbeb60c2c0162847155",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "9605f502bec0158865f29b9334c3dbf2559911417bd8be872b4b08a6153622a6",
+      "eliminant_max_coefficient_digits": 91,
+      "base_real_root_count": 0,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.04237254200006646,
+        "base_fglm": 0.11310187499998392,
+        "base_sturm": 0.04263562500000262,
+        "augmented_grevlex": 0.12874937500009764
+      }
+    },
+    {
+      "file": "partial_delete_03_s_-4.ms",
+      "input_sha256": "dfcbbb97b421af60c498035006ef8caf380257266e64f657f8b32cc306bd75ab",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "70a73f1935bda30680c545b0b38768e602a8a20034f43c5c289619b6a445f5e0",
+      "eliminant_max_coefficient_digits": 97,
+      "base_real_root_count": 0,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.050057790999971985,
+        "base_fglm": 0.12225374999979977,
+        "base_sturm": 0.049052708000090206,
+        "augmented_grevlex": 0.11273595899979227
+      }
+    },
+    {
+      "file": "partial_delete_04_s_-3.ms",
+      "input_sha256": "9efa199c0ebd2b08a9007aa187ffad21b98614dc7aa91213eee126e32f0a1541",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "0f50aae35217468d9f4bbb51563da2072a8c0cc78fa97bed904bb535cf67c20a",
+      "eliminant_max_coefficient_digits": 83,
+      "base_real_root_count": 2,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.0638152500000615,
+        "base_fglm": 0.1327929579999818,
+        "base_sturm": 0.0479370419998304,
+        "augmented_grevlex": 0.10010833299998012
+      }
+    },
+    {
+      "file": "partial_delete_05_s_-2.ms",
+      "input_sha256": "d4227df670cf455d7ace15dc59d301f402031b9093e6bb7ea7c7b0e6343d564d",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "5b7a420dd90f03d6a03eca06a93ab6322cab0cf8d85ab0a23e0614c2a620d24c",
+      "eliminant_max_coefficient_digits": 93,
+      "base_real_root_count": 2,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.03192554099996414,
+        "base_fglm": 0.0681473750000805,
+        "base_sturm": 0.038562958000056824,
+        "augmented_grevlex": 0.13179187500008993
+      }
+    },
+    {
+      "file": "partial_delete_06_s_-1.ms",
+      "input_sha256": "4213c91dbd53440ee27c708385daaa34cf63e4a30336765136f215011de3fcb2",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "6585e4dc01fc16cea21319c4eedd51d2d6b12bd90c1505abdecf41dba3e62cdb",
+      "eliminant_max_coefficient_digits": 95,
+      "base_real_root_count": 2,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.06180033299983734,
+        "base_fglm": 0.13723575000017263,
+        "base_sturm": 0.048605040999973426,
+        "augmented_grevlex": 0.13890554099998553
+      }
+    },
+    {
+      "file": "partial_delete_07_s_1.ms",
+      "input_sha256": "ffb5d25cbe0f167a1161fc13cd4cc845c17bbfd7aa3c7ec8f22fab38e73cf73e",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "ea42c94277fe41ff352a5fdd907af641673cae328fd17155873450ac097009cd",
+      "eliminant_max_coefficient_digits": 80,
+      "base_real_root_count": 2,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.048802374999922904,
+        "base_fglm": 0.11897529199995915,
+        "base_sturm": 0.0470327499999712,
+        "augmented_grevlex": 0.13433808400009184
+      }
+    },
+    {
+      "file": "partial_delete_08_s_3.ms",
+      "input_sha256": "b535b16bef49c0ec93f83c5d22198d6686ee92bbcb1ede2aabc6f4724c8fbf36",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "17a7d21dda543dfc8d7dfbcb48b3506667905c43639b32ca68f0161d0145d0f2",
+      "eliminant_max_coefficient_digits": 84,
+      "base_real_root_count": 2,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.06543633299997964,
+        "base_fglm": 0.12999370800002907,
+        "base_sturm": 0.05246466599987798,
+        "augmented_grevlex": 0.12684629199998199
+      }
+    },
+    {
+      "file": "partial_delete_09_s_4.ms",
+      "input_sha256": "35cabc2af3ca1cac33fec5d7595a049aa6558989c27b53bbf63821865bb99a9f",
+      "n_variables": 8,
+      "n_base_equations": 8,
+      "base_zero_dimensional": true,
+      "base_grevlex_basis_size": 20,
+      "base_lex_basis_size": 8,
+      "eliminant_variable": "b6",
+      "eliminant_degree": 14,
+      "eliminant_squarefree": true,
+      "eliminant_sha256": "bcb9cda797ad0967bdc1ac9164aeb65c32e22d039735612fc6900a7b1751e6fc",
+      "eliminant_max_coefficient_digits": 96,
+      "base_real_root_count": 2,
+      "augmented_groebner_basis": [
+        "1"
+      ],
+      "augmented_ideal_empty_over_C": true,
+      "timing_seconds": {
+        "base_grevlex": 0.06439662499997212,
+        "base_fglm": 0.14505316700001458,
+        "base_sturm": 0.0592612079999526,
+        "augmented_grevlex": 0.13393629200004398
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "natural_d7_bundle_geometry",
+  "d": 7,
+  "blocks": [
+    {"rho": "1", "samples": [-6, -5, -4, -3, -2, -1, 1, 3, 4]},
+    {"rho": "2", "samples": [2]}
+  ],
+  "expected_E": ["576", "-820", "273", "-30", "1"],
+  "expected_mu": [1, 1, 1, 1],
+  "expected_chi": 2,
+  "expected_gr24_discriminant": "7641"
+}

@@ -1,0 +1,3 @@
+'PhaseRetrieval.thetaCoeff_truncated_integral_iff_not_pow_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

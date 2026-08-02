@@ -1,0 +1,684 @@
+{
+  "binary_character_tables_n4_n5": {
+    "4": [
+      {
+        "chi": 14,
+        "conjugate_pairs": 0,
+        "mu": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "real_roots": 8
+      },
+      {
+        "chi": 4,
+        "conjugate_pairs": 1,
+        "mu": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "real_roots": 6
+      },
+      {
+        "chi": 2,
+        "conjugate_pairs": 2,
+        "mu": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "real_roots": 4
+      },
+      {
+        "chi": 0,
+        "conjugate_pairs": 3,
+        "mu": [
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "real_roots": 2
+      },
+      {
+        "chi": 6,
+        "conjugate_pairs": 4,
+        "mu": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "real_roots": 0
+      }
+    ],
+    "5": [
+      {
+        "chi": 42,
+        "conjugate_pairs": 0,
+        "mu": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "real_roots": 10
+      },
+      {
+        "chi": 14,
+        "conjugate_pairs": 1,
+        "mu": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "real_roots": 8
+      },
+      {
+        "chi": 6,
+        "conjugate_pairs": 2,
+        "mu": [
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "real_roots": 6
+      },
+      {
+        "chi": 2,
+        "conjugate_pairs": 3,
+        "mu": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "real_roots": 4
+      },
+      {
+        "chi": 2,
+        "conjugate_pairs": 4,
+        "mu": [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "real_roots": 2
+      },
+      {
+        "chi": -10,
+        "conjugate_pairs": 5,
+        "mu": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "real_roots": 0
+      }
+    ]
+  },
+  "canonical_inverse_dictionary": {
+    "E_factor": "(x - 2)*(x - 1)*(x**2 + x + 1)",
+    "samples": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "slopes": [
+      "-1/30576",
+      "-1/458640",
+      "-1/3593520",
+      "-1/19035240",
+      "-1/77412384",
+      "-1/260045856",
+      "-1/755707680",
+      "-1/1959998040",
+      "-1/4637944080",
+      "-1/10176230064"
+    ]
+  },
+  "character_crosscheck": {
+    "max_n": 7,
+    "partitions_checked": 294
+  },
+  "combined_first_jet_identity": {
+    "basis_invariance_checks": 5,
+    "e_max": 7,
+    "e_min": 3,
+    "instances_checked": 5
+  },
+  "d11_label_correction": {
+    "natural_matching-pair_chi": 14,
+    "natural_matching-pair_mu": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "note": "The candidate value 4 applies only if the interpolation target really has that root-orbit type; a same-side moved member of a symmetric pair still forces a real root.",
+    "previous_candidate_chi": 4,
+    "previous_candidate_mu": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "examples": [
+    {
+      "C_coefficients_ascending": [
+        "34560/11",
+        "-4368",
+        "1340",
+        "-114",
+        "0",
+        "2/11"
+      ],
+      "E_coefficients_ascending": [
+        "576",
+        "-820",
+        "273",
+        "-30",
+        "1"
+      ],
+      "E_factor_QQ": "(x - 16)*(x - 9)*(x - 4)*(x - 1)",
+      "E_squarefree": true,
+      "base_forcing_matrix_shape": [
+        10,
+        6
+      ],
+      "base_forcing_rank": 6,
+      "chi_murnaghan_nakayama": 2,
+      "chi_subset": 2,
+      "d": 7,
+      "gcd_C_E_QQ": "(x - 16)*(x - 9)*(x - 4)*(x - 1)",
+      "gr24_complex_regular_value": true,
+      "gr24_fibre_discriminant": "7641",
+      "gr24_real_fibre_count": 2,
+      "kernel_dimension": 1,
+      "matching_pair_checks": [
+        {
+          "C(s^2)": "0",
+          "E(s^2)": "0",
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "1"
+        },
+        {
+          "C(s^2)": "0",
+          "E(s^2)": "0",
+          "rho_minus": "1",
+          "rho_plus": "2",
+          "s": "2"
+        },
+        {
+          "C(s^2)": "0",
+          "E(s^2)": "0",
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "3"
+        },
+        {
+          "C(s^2)": "0",
+          "E(s^2)": "0",
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "4"
+        }
+      ],
+      "matrix_rank_fraction": 10,
+      "matrix_rank_sympy": 10,
+      "matrix_shape": [
+        10,
+        11
+      ],
+      "mu": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "n_conjugate_pairs": 0,
+      "n_lower_rectangle": 2,
+      "n_real_roots_exact": 4,
+      "name": "natural_d7_bundle_geometry"
+    },
+    {
+      "C_coefficients_ascending": [
+        "24192",
+        "-143508/5",
+        "23983/5",
+        "-1491/5",
+        "57/5",
+        "-1/5"
+      ],
+      "E_coefficients_ascending": [
+        "31176/5",
+        "-36944/5",
+        "6069/5",
+        "-306/5",
+        "1"
+      ],
+      "E_factor_QQ": "(x - 9)*(x - 1)*(5*x**2 - 256*x + 3464)/5",
+      "E_squarefree": true,
+      "base_forcing_matrix_shape": [
+        10,
+        6
+      ],
+      "base_forcing_rank": 6,
+      "chi_murnaghan_nakayama": 0,
+      "chi_subset": 0,
+      "d": 7,
+      "gcd_C_E_QQ": "(x - 9)*(x - 1)",
+      "gr24_complex_regular_value": true,
+      "gr24_fibre_discriminant": "4788729/25",
+      "gr24_real_fibre_count": 2,
+      "kernel_dimension": 1,
+      "matching_pair_checks": [
+        {
+          "C(s^2)": "0",
+          "E(s^2)": "0",
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "1"
+        },
+        {
+          "C(s^2)": "0",
+          "E(s^2)": "0",
+          "rho_minus": "1",
+          "rho_plus": "2",
+          "s": "3"
+        }
+      ],
+      "matrix_rank_fraction": 10,
+      "matrix_rank_sympy": 10,
+      "matrix_shape": [
+        10,
+        11
+      ],
+      "mu": [
+        2,
+        1,
+        1
+      ],
+      "n_conjugate_pairs": 1,
+      "n_lower_rectangle": 2,
+      "n_real_roots_exact": 2,
+      "name": "chi0_nonempty_d7"
+    },
+    {
+      "C_coefficients_ascending": [
+        "517440",
+        "-1913672/3",
+        "380330/3",
+        "-6442",
+        "350/3",
+        "-2/3"
+      ],
+      "E_coefficients_ascending": [
+        "43316",
+        "-46405",
+        "3183",
+        "-95",
+        "1"
+      ],
+      "E_factor_QQ": "(x - 49)*(x - 1)*(x**2 - 45*x + 884)",
+      "E_squarefree": true,
+      "base_forcing_matrix_shape": [
+        10,
+        6
+      ],
+      "base_forcing_rank": 6,
+      "chi_murnaghan_nakayama": 0,
+      "chi_subset": 0,
+      "d": 7,
+      "gcd_C_E_QQ": "(x - 49)*(x - 1)",
+      "gr24_complex_regular_value": true,
+      "gr24_fibre_discriminant": "-2574144",
+      "gr24_real_fibre_count": 0,
+      "kernel_dimension": 1,
+      "matching_pair_checks": [
+        {
+          "C(s^2)": "0",
+          "E(s^2)": "0",
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "1"
+        },
+        {
+          "C(s^2)": "0",
+          "E(s^2)": "0",
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "7"
+        }
+      ],
+      "matrix_rank_fraction": 10,
+      "matrix_rank_sympy": 10,
+      "matrix_shape": [
+        10,
+        11
+      ],
+      "mu": [
+        2,
+        1,
+        1
+      ],
+      "n_conjugate_pairs": 1,
+      "n_lower_rectangle": 2,
+      "n_real_roots_exact": 2,
+      "name": "chi0_empty_d7"
+    }
+  ],
+  "python": "3.13.5",
+  "rational_half_turn_family": "unit modulus and tangent slope identities passed",
+  "root_budget_d11_defects_0_to_5": {
+    "0": [
+      {
+        "a": 0,
+        "b": 0,
+        "child_d": 11,
+        "cost": 0,
+        "weight_drop": 0
+      }
+    ],
+    "1": [
+      {
+        "a": 0,
+        "b": 0,
+        "child_d": 11,
+        "cost": 0,
+        "weight_drop": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "child_d": 10,
+        "cost": 1,
+        "weight_drop": 1
+      }
+    ],
+    "2": [
+      {
+        "a": 0,
+        "b": 0,
+        "child_d": 11,
+        "cost": 0,
+        "weight_drop": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "child_d": 10,
+        "cost": 1,
+        "weight_drop": 1
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "child_d": 9,
+        "cost": 2,
+        "weight_drop": 2
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "child_d": 10,
+        "cost": 2,
+        "weight_drop": 1
+      }
+    ],
+    "3": [
+      {
+        "a": 0,
+        "b": 0,
+        "child_d": 11,
+        "cost": 0,
+        "weight_drop": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "child_d": 10,
+        "cost": 1,
+        "weight_drop": 1
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "child_d": 9,
+        "cost": 2,
+        "weight_drop": 2
+      },
+      {
+        "a": 0,
+        "b": 3,
+        "child_d": 8,
+        "cost": 3,
+        "weight_drop": 3
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "child_d": 10,
+        "cost": 2,
+        "weight_drop": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "child_d": 9,
+        "cost": 3,
+        "weight_drop": 2
+      }
+    ],
+    "4": [
+      {
+        "a": 0,
+        "b": 0,
+        "child_d": 11,
+        "cost": 0,
+        "weight_drop": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "child_d": 10,
+        "cost": 1,
+        "weight_drop": 1
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "child_d": 9,
+        "cost": 2,
+        "weight_drop": 2
+      },
+      {
+        "a": 0,
+        "b": 3,
+        "child_d": 8,
+        "cost": 3,
+        "weight_drop": 3
+      },
+      {
+        "a": 0,
+        "b": 4,
+        "child_d": 7,
+        "cost": 4,
+        "weight_drop": 4
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "child_d": 10,
+        "cost": 2,
+        "weight_drop": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "child_d": 9,
+        "cost": 3,
+        "weight_drop": 2
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "child_d": 8,
+        "cost": 4,
+        "weight_drop": 3
+      },
+      {
+        "a": 2,
+        "b": 0,
+        "child_d": 9,
+        "cost": 4,
+        "weight_drop": 2
+      }
+    ],
+    "5": [
+      {
+        "a": 0,
+        "b": 0,
+        "child_d": 11,
+        "cost": 0,
+        "weight_drop": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "child_d": 10,
+        "cost": 1,
+        "weight_drop": 1
+      },
+      {
+        "a": 0,
+        "b": 2,
+        "child_d": 9,
+        "cost": 2,
+        "weight_drop": 2
+      },
+      {
+        "a": 0,
+        "b": 3,
+        "child_d": 8,
+        "cost": 3,
+        "weight_drop": 3
+      },
+      {
+        "a": 0,
+        "b": 4,
+        "child_d": 7,
+        "cost": 4,
+        "weight_drop": 4
+      },
+      {
+        "a": 0,
+        "b": 5,
+        "child_d": 6,
+        "cost": 5,
+        "weight_drop": 5
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "child_d": 10,
+        "cost": 2,
+        "weight_drop": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "child_d": 9,
+        "cost": 3,
+        "weight_drop": 2
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "child_d": 8,
+        "cost": 4,
+        "weight_drop": 3
+      },
+      {
+        "a": 1,
+        "b": 3,
+        "child_d": 7,
+        "cost": 5,
+        "weight_drop": 4
+      },
+      {
+        "a": 2,
+        "b": 0,
+        "child_d": 9,
+        "cost": 4,
+        "weight_drop": 2
+      },
+      {
+        "a": 2,
+        "b": 1,
+        "child_d": 8,
+        "cost": 5,
+        "weight_drop": 3
+      }
+    ]
+  },
+  "script_sha256": "b8789cffc2beac3b8883e51179f1c8eba7d786320c15d41af6eb8dd421c78222",
+  "status": "ALL_EXACT_CHECKS_PASSED",
+  "sympy": "1.14.0"
+}

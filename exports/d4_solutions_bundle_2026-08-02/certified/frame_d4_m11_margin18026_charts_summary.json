@@ -1,0 +1,38 @@
+{
+ "frame": "/Users/mw/Desktop/phase-retrieval-d6/frames/frame_d4_m11_margin18026.json",
+ "charts": {
+  "12": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.5318920612335205
+  },
+  "13": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.5234050750732422
+  },
+  "14": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.5412740707397461
+  },
+  "23": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.5194220542907715
+  },
+  "24": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.49604201316833496
+  },
+  "34": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.5245120525360107
+  }
+ },
+ "all_pass": true,
+ "verdict": "ALL_CHARTS_PASS: REAL_COUNT=0 (exact)",
+ "status": "EXACT-CERTIFIED"
+}

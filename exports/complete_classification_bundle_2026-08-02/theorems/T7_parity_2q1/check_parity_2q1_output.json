@@ -1,0 +1,36 @@
+{
+  "known_constants": {
+    "4": {
+      "formula": 20,
+      "project": 20,
+      "match": true
+    },
+    "6": {
+      "formula": 1764,
+      "project": 1764,
+      "match": true
+    },
+    "7": {
+      "formula": 19404,
+      "project": 19404,
+      "match": true
+    },
+    "8": {
+      "formula": 226512,
+      "project": 226512,
+      "match": true
+    }
+  },
+  "factorization_ok": true,
+  "nu2_ok": true,
+  "odd_iff_pow2_ok": true,
+  "delta_9": 2760615,
+  "odd_dimensions_leq_100": [
+    5,
+    9,
+    17,
+    33,
+    65
+  ]
+}
+ALL_PARITY_CHECKS_PASSED

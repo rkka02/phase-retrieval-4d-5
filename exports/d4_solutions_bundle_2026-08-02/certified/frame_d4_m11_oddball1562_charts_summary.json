@@ -1,0 +1,38 @@
+{
+ "frame": "/Users/mw/Desktop/phase-retrieval-d6/frames/frame_d4_m11_oddball1562.json",
+ "charts": {
+  "12": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.6360349655151367
+  },
+  "13": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.6306023597717285
+  },
+  "14": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.6139819622039795
+  },
+  "23": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.5706198215484619
+  },
+  "24": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.625540018081665
+  },
+  "34": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.6164789199829102
+  }
+ },
+ "all_pass": true,
+ "verdict": "ALL_CHARTS_PASS: REAL_COUNT=0 (exact)",
+ "status": "EXACT-CERTIFIED"
+}

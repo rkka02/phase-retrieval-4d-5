@@ -1,0 +1,16 @@
+# DEVIATIONS.md — blueprint 대비 statement 변경 기록
+
+규칙 S: statement를 blueprint/등재부와 다르게 형식화하면 여기 한 줄씩 기록한다.
+형식: | 날짜 | Lean 선언 | 변경 내용 | 사유 |
+
+| 날짜 | 선언 | 변경 | 사유 |
+|---|---|---|---|
+| 2026-08-02 | `PhaseRetrieval.ax_even_escape` | 초기 스캐폴드의 결론 `PR d`를 T6 정본의 구조화된 moment-curve witness(실수 anchor, 비실수 블록, 분리 조건, 해당 프레임의 phase retrieval)로 교정했다. 전체 epsilon-ladder 정리보다는 약한 존재형 인터페이스다. | `PR d`만으로는 배가 사슬의 기저 separator를 추출할 수 없고, blueprint T6가 실제로 제공하는 witness가 필요하다. v1에서는 승인된 해석 공리의 적용에 필요한 정보만 보존한다. |
+| 2026-08-02 | `PhaseRetrieval.ax_odd_catalan_real_section` | blueprint의 일반 odd-degree real-section 원리를 `Gr(2,n+1)`의 Catalan 차수와 secant 절단에 필요한 특수형으로만 공리화했다. | v1 조립에서 쓰는 적용 가설을 타입에 노출하면서, 사용하지 않는 일반 실대수기하 기반을 trust boundary에 넣지 않기 위해서다. |
+| 2026-08-02 | `PhaseRetrieval.ax_strong_completion` | R3②의 “원 separator에 임의로 가깝고 유리좌표인 strong separator” 대신, 조립에 필요한 `∃ Z', IsStrongSeparator n Z'`만 반환한다. | 근접성·유리성은 T8 존재 분류와 배가/프레임 조립에 사용되지 않는다. 이 두 성질은 v1 Lean 정리가 보증하지 않는다. |
+| 2026-08-02 | `PhaseRetrieval.ax_parity_kernel` | handoff의 `ax_detvar_degree`(차수·차원만 고전 입력)보다 큰 frame-level T7 하한을 공리 인터페이스로 사용한다. Lean은 `detDegree_odd_iff`와 적용 시의 `m ≤ 4d-5`를 증명하지만, Hermitian rank-2 kernel 판정과 odd-degree real-section 적용 사슬은 이 공리 안에 있다. | 초기 승인 스캐폴드와 `formal/AXIOMS.md`가 정한 v1 trust boundary다. 이를 더 작은 고전 공리로 분해하는 작업은 v2 과제로 남긴다. |
+| 2026-08-02 (v1.1) | `PhaseRetrieval.ax_even_escape` → **폐지**, `ax_escape_extraction` + `even_escape_separator`(정리) + `escape_algebraic`(정리)로 대체 | 위 첫 행의 witness-반환형 공리를 제거했다. 새 공리는 T6 정본 전체가 아니라 그 증명의 해석적 추출 단계(Steps 0–3 + Lemmas 4.1–4.2)만 주장하고, 대수 핵심(Steps 4–5)은 `EvenEscape.lean`에서 커스텀 공리 0개로 증명된다. separator 존재는 이제 공리가 아니라 정리 `even_escape_separator`다. 분류 조립은 이전과 동일한 결론을 얻는다(odd 분기에서 frame-witness가 아니라 separator만 필요했음 — 008/review4 M2의 지적대로). | 008/review4 M1/M2 + 소유자 지시("우리가 증명했다고 주장하는 정리가 다시 Lean의 공리로 들어가는 것"의 해소): 공리가 논문의 핵심 신정리 그 자체가 되지 않도록 trust boundary를 최소 해석 입력으로 축소. 이전 행의 "witness가 배가 사슬에 필요" 사유는 재검토 결과 과대였다 — 필요한 것은 separator뿐이다. |
+| 2026-08-02 (v1.1) | `PhaseRetrieval.ax_escape_extraction`의 `hfail`는 양수 `c`만 요구 | 논문 Steps 0–3은 임의 부호의 수열 `c_j → 0`에서 추출한다; 공리는 양수 실패열만 가정 입력으로 요구한다(더 약한 가설 = 더 강한 공리 형태이나, 논문 증명이 정확히 이 형태도 증명한다 — 양수 수열은 임의 수열의 특수경우). | `even_escape_separator`의 귀류 구성에서 부호 처리를 없애 형식화 표면적을 줄이기 위함. 수학적 내용 동일. |
+| 2026-08-03 (v2.0) | `PhaseRetrieval.ax_escape_extraction` → **정리로 소거** (`escape_extraction`, ExtractionLimit.lean) | 서명 축자 동일; 공리 선언만 삭제되고 같은 문장이 커스텀 공리 0개로 증명된다. 내부 헬퍼 `escape_contradiction_of_limit_data`의 가설 `hlimit`은 종전 `∀ s : ℝ` 형태에서 논문 증명이 실제 산출하는 패턴 점(±1..±(d−3)) 형태로 교정 — 공리/논문 결론과 정합(∀s 형태는 극한 논증에서 얻을 수 없는 과잉 가정이었음). | 캠페인 A 완결. trust boundary 축소; 문장 불변. |
+| 2026-08-03 (v2.0) | `PhaseRetrieval.ax_strong_completion` → **정리로 소거** (`strong_completion`, StrongCompletion.lean) | 서명 축자 동일(D3의 약한 따름형 그대로). 증명 경로는 논문(Lemmas 3.2–3.4의 incidence 차원셈+genericity)과 다른 구성적 대체: 비공명 witness 선(§A `lem:linebpf`) + Plücker 분해성 + Macaulay 조각 소거 + 분리자 컴팩트 지속성. 같은 문장을 인증하므로 규칙 S 위반 아님(증명 전술은 형식화 재량). | 캠페인 B 완결. |
+| 2026-08-03 (v2.0) | `line_bpf` (LineBPF.lean) — 캠페인 계약서(EXTRACTION_CAMPAIGN.md §6 SC-2)의 스케치 서명 교정 | 계약서는 `0<c<1`(비실)만 가정했으나 그 형태는 **거짓**이다(반례: ζ=e^{iπ/3}, k=3, U=X³, V=1 — ζ⁶=1 공명). 논문 `lem:linebpf`의 원 가설("ζ²가 1의 거듭제곱근이 아님")이 옳으며, Lean은 그 유한 충분판(위수 > k)으로 증명하고 논문 축자판을 따름정리 `line_bpf_of_not_rootOfUnity`로 병기한다. | 논문이 정본, 계약서 스케치의 오류. 논문 무결(논문은 처음부터 옳은 가설을 명시). |

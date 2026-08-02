@@ -1,0 +1,456 @@
+{
+  "title": "Exact audit of the squaring-lift and architecture-classification theorem",
+  "convention": "project CONVENTION.md; 0-based polynomial exponents in code",
+  "span_audit": [
+    {
+      "k": 1,
+      "number_of_forms": 1,
+      "coefficient_rank": 1,
+      "pass": true
+    },
+    {
+      "k": 2,
+      "number_of_forms": 3,
+      "coefficient_rank": 3,
+      "pass": true
+    },
+    {
+      "k": 3,
+      "number_of_forms": 6,
+      "coefficient_rank": 6,
+      "pass": true
+    },
+    {
+      "k": 4,
+      "number_of_forms": 10,
+      "coefficient_rank": 10,
+      "pass": true
+    },
+    {
+      "k": 5,
+      "number_of_forms": 15,
+      "coefficient_rank": 15,
+      "pass": true
+    },
+    {
+      "k": 6,
+      "number_of_forms": 21,
+      "coefficient_rank": 21,
+      "pass": true
+    },
+    {
+      "k": 7,
+      "number_of_forms": 28,
+      "coefficient_rank": 28,
+      "pass": true
+    },
+    {
+      "k": 8,
+      "number_of_forms": 36,
+      "coefficient_rank": 36,
+      "pass": true
+    },
+    {
+      "k": 9,
+      "number_of_forms": 45,
+      "coefficient_rank": 45,
+      "pass": true
+    },
+    {
+      "k": 10,
+      "number_of_forms": 55,
+      "coefficient_rank": 55,
+      "pass": true
+    }
+  ],
+  "imaginary_axis_audit": [
+    {
+      "D": 2,
+      "d": 3,
+      "odd_exponents_count": 2,
+      "expected_count": 2,
+      "max_degree_after_divide_by_s_in_u": 1,
+      "expected_max_degree": 1,
+      "coefficient_form_rank": 2,
+      "pass": true
+    },
+    {
+      "D": 3,
+      "d": 5,
+      "odd_exponents_count": 4,
+      "expected_count": 4,
+      "max_degree_after_divide_by_s_in_u": 3,
+      "expected_max_degree": 3,
+      "coefficient_form_rank": 4,
+      "pass": true
+    },
+    {
+      "D": 4,
+      "d": 7,
+      "odd_exponents_count": 6,
+      "expected_count": 6,
+      "max_degree_after_divide_by_s_in_u": 5,
+      "expected_max_degree": 5,
+      "coefficient_form_rank": 6,
+      "pass": true
+    },
+    {
+      "D": 5,
+      "d": 9,
+      "odd_exponents_count": 8,
+      "expected_count": 8,
+      "max_degree_after_divide_by_s_in_u": 7,
+      "expected_max_degree": 7,
+      "coefficient_form_rank": 8,
+      "pass": true
+    },
+    {
+      "D": 6,
+      "d": 11,
+      "odd_exponents_count": 10,
+      "expected_count": 10,
+      "max_degree_after_divide_by_s_in_u": 9,
+      "expected_max_degree": 9,
+      "coefficient_form_rank": 10,
+      "pass": true
+    },
+    {
+      "D": 7,
+      "d": 13,
+      "odd_exponents_count": 12,
+      "expected_count": 12,
+      "max_degree_after_divide_by_s_in_u": 11,
+      "expected_max_degree": 11,
+      "coefficient_form_rank": 12,
+      "pass": true
+    },
+    {
+      "D": 8,
+      "d": 15,
+      "odd_exponents_count": 14,
+      "expected_count": 14,
+      "max_degree_after_divide_by_s_in_u": 13,
+      "expected_max_degree": 13,
+      "coefficient_form_rank": 14,
+      "pass": true
+    },
+    {
+      "D": 9,
+      "d": 17,
+      "odd_exponents_count": 16,
+      "expected_count": 16,
+      "max_degree_after_divide_by_s_in_u": 15,
+      "expected_max_degree": 15,
+      "coefficient_form_rank": 16,
+      "pass": true
+    },
+    {
+      "D": 10,
+      "d": 19,
+      "odd_exponents_count": 18,
+      "expected_count": 18,
+      "max_degree_after_divide_by_s_in_u": 17,
+      "expected_max_degree": 17,
+      "coefficient_form_rank": 18,
+      "pass": true
+    },
+    {
+      "D": 11,
+      "d": 21,
+      "odd_exponents_count": 20,
+      "expected_count": 20,
+      "max_degree_after_divide_by_s_in_u": 19,
+      "expected_max_degree": 19,
+      "coefficient_form_rank": 20,
+      "pass": true
+    },
+    {
+      "D": 12,
+      "d": 23,
+      "odd_exponents_count": 22,
+      "expected_count": 22,
+      "max_degree_after_divide_by_s_in_u": 21,
+      "expected_max_degree": 21,
+      "coefficient_form_rank": 22,
+      "pass": true
+    },
+    {
+      "D": 13,
+      "d": 25,
+      "odd_exponents_count": 24,
+      "expected_count": 24,
+      "max_degree_after_divide_by_s_in_u": 23,
+      "expected_max_degree": 23,
+      "coefficient_form_rank": 24,
+      "pass": true
+    },
+    {
+      "D": 14,
+      "d": 27,
+      "odd_exponents_count": 26,
+      "expected_count": 26,
+      "max_degree_after_divide_by_s_in_u": 25,
+      "expected_max_degree": 25,
+      "coefficient_form_rank": 26,
+      "pass": true
+    },
+    {
+      "D": 15,
+      "d": 29,
+      "odd_exponents_count": 28,
+      "expected_count": 28,
+      "max_degree_after_divide_by_s_in_u": 27,
+      "expected_max_degree": 27,
+      "coefficient_form_rank": 28,
+      "pass": true
+    },
+    {
+      "D": 16,
+      "d": 31,
+      "odd_exponents_count": 30,
+      "expected_count": 30,
+      "max_degree_after_divide_by_s_in_u": 29,
+      "expected_max_degree": 29,
+      "coefficient_form_rank": 30,
+      "pass": true
+    },
+    {
+      "D": 17,
+      "d": 33,
+      "odd_exponents_count": 32,
+      "expected_count": 32,
+      "max_degree_after_divide_by_s_in_u": 31,
+      "expected_max_degree": 31,
+      "coefficient_form_rank": 32,
+      "pass": true
+    },
+    {
+      "D": 18,
+      "d": 35,
+      "odd_exponents_count": 34,
+      "expected_count": 34,
+      "max_degree_after_divide_by_s_in_u": 33,
+      "expected_max_degree": 33,
+      "coefficient_form_rank": 34,
+      "pass": true
+    },
+    {
+      "D": 19,
+      "d": 37,
+      "odd_exponents_count": 36,
+      "expected_count": 36,
+      "max_degree_after_divide_by_s_in_u": 35,
+      "expected_max_degree": 35,
+      "coefficient_form_rank": 36,
+      "pass": true
+    },
+    {
+      "D": 20,
+      "d": 39,
+      "odd_exponents_count": 38,
+      "expected_count": 38,
+      "max_degree_after_divide_by_s_in_u": 37,
+      "expected_max_degree": 37,
+      "coefficient_form_rank": 38,
+      "pass": true
+    }
+  ],
+  "factor_identity_audit": [
+    {
+      "test": 0,
+      "difference": "0",
+      "pass": true
+    },
+    {
+      "test": 1,
+      "difference": "0",
+      "pass": true
+    },
+    {
+      "test": 2,
+      "difference": "0",
+      "pass": true
+    },
+    {
+      "test": 3,
+      "difference": "0",
+      "pass": true
+    }
+  ],
+  "half_turn_first_jet_audit": [
+    {
+      "test": 0,
+      "difference": "0",
+      "pass": true
+    },
+    {
+      "test": 1,
+      "difference": "0",
+      "pass": true
+    },
+    {
+      "test": 2,
+      "difference": "0",
+      "pass": true
+    }
+  ],
+  "degree_and_root_budget_audit": {
+    "max_D": 80,
+    "tested_integer_cases": 3412800,
+    "failures": [],
+    "pass": true
+  },
+  "dimension_classification_audit": {
+    "max_d": 2000,
+    "mismatches": [],
+    "sample_paths": {
+      "4": [
+        4
+      ],
+      "5": [
+        5,
+        3,
+        2
+      ],
+      "6": [
+        6
+      ],
+      "7": [
+        7,
+        4
+      ],
+      "8": [
+        8
+      ],
+      "9": [
+        9,
+        5,
+        3,
+        2
+      ],
+      "10": [
+        10
+      ],
+      "11": [
+        11,
+        6
+      ],
+      "12": [
+        12
+      ],
+      "13": [
+        13,
+        7,
+        4
+      ],
+      "14": [
+        14
+      ],
+      "15": [
+        15,
+        8
+      ],
+      "16": [
+        16
+      ],
+      "17": [
+        17,
+        9,
+        5,
+        3,
+        2
+      ],
+      "18": [
+        18
+      ],
+      "19": [
+        19,
+        10
+      ],
+      "20": [
+        20
+      ],
+      "21": [
+        21,
+        11,
+        6
+      ],
+      "22": [
+        22
+      ],
+      "23": [
+        23,
+        12
+      ],
+      "24": [
+        24
+      ],
+      "25": [
+        25,
+        13,
+        7,
+        4
+      ],
+      "26": [
+        26
+      ],
+      "27": [
+        27,
+        14
+      ],
+      "28": [
+        28
+      ],
+      "29": [
+        29,
+        15,
+        8
+      ],
+      "30": [
+        30
+      ],
+      "31": [
+        31,
+        16
+      ],
+      "32": [
+        32
+      ],
+      "33": [
+        33,
+        17,
+        9,
+        5,
+        3,
+        2
+      ],
+      "34": [
+        34
+      ],
+      "35": [
+        35,
+        18
+      ],
+      "36": [
+        36
+      ],
+      "37": [
+        37,
+        19,
+        10
+      ],
+      "38": [
+        38
+      ],
+      "39": [
+        39,
+        20
+      ],
+      "40": [
+        40
+      ]
+    },
+    "pass": true
+  },
+  "all_assertions_passed": true
+}

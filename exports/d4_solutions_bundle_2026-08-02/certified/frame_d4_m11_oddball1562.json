@@ -1,0 +1,117 @@
+{
+ "name": "evolved-candidate-oddball1562",
+ "d": 4,
+ "m": 11,
+ "orientation": "columns",
+ "field": "Q(i) \u2014 \uac00\uc6b0\uc2a4 \uc815\uc218 \uc131\ubd84",
+ "source": "miner \uc9c4\ud654 \ucc54\ud53c\uc5b8 #2887 (ab_d4_nogate.sqlite, 2026-08-02)\uc744 \uc5f4 \uac8c\uc774\uc9c0 \ud6c4 \uaca9\uc790 D=48\ub85c \ubc18\uc62c\ub9bc. \uac00\uc6b0\uc2a4 \uc815\uc218, |\uc131\ubd84|\u226448. \uc218\uce58 \uc7ac\ud655\uc778(\ubc18\uc62c\ub9bc \ud6c4): \ubcf5\uc18c\ud574 20, \uc2e4\uc218\ud574 0, \u03b4_min=0.1098, \u03bc2=3.13e-03",
+ "status": "EXACT-CERTIFIED (2026-08-02, \uc815\uc2dd run \uae30\ub85d \uc804): \u2460 msolve Route G(\uc804\uc5ed kernel): 0\ucc28\uc6d0\u00b7REAL_COUNT=0 \u2461 msolve Route C(6 principal chart): \uc804 \ucc28\ud2b8 0\ucc28\uc6d0\u00b7REAL_COUNT=0 \u2462 M2 RealRoots elimination route: PASS_CANDIDATE_CERTIFICATE",
+ "A_re": [
+  [
+   46,
+   0,
+   -44,
+   4,
+   48,
+   -39,
+   48,
+   -10,
+   48,
+   -11,
+   48
+  ],
+  [
+   48,
+   -46,
+   44,
+   -45,
+   -8,
+   -16,
+   -8,
+   -11,
+   38,
+   25,
+   28
+  ],
+  [
+   47,
+   -1,
+   -46,
+   -8,
+   -6,
+   -22,
+   -45,
+   38,
+   38,
+   48,
+   -20
+  ],
+  [
+   43,
+   48,
+   48,
+   48,
+   -14,
+   48,
+   -4,
+   48,
+   -3,
+   33,
+   0
+  ]
+ ],
+ "A_im": [
+  [
+   -1,
+   -48,
+   -5,
+   46,
+   0,
+   -12,
+   0,
+   6,
+   0,
+   -35,
+   0
+  ],
+  [
+   0,
+   5,
+   4,
+   4,
+   -45,
+   -20,
+   -1,
+   -8,
+   -9,
+   -31,
+   35
+  ],
+  [
+   -1,
+   48,
+   3,
+   -43,
+   10,
+   2,
+   -6,
+   -9,
+   17,
+   0,
+   9
+  ],
+  [
+   3,
+   0,
+   0,
+   0,
+   24,
+   0,
+   -19,
+   0,
+   35,
+   -24,
+   46
+  ]
+ ]
+}

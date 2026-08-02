@@ -1,0 +1,117 @@
+{
+ "name": "evolved_d4_m11_grid64",
+ "d": 4,
+ "m": 11,
+ "orientation": "columns",
+ "field": "Gaussian integers",
+ "source": "miner \uc9c4\ud654 \ucc54\ud53c\uc5b8 #7887 (evolve_d4_hc, 2026-08-01)\uc744 \uc5f4 \uac8c\uc774\uc9c0 \ud6c4 \uaca9\uc790 D=64\ub85c \ubc18\uc62c\ub9bc. \uac00\uc6b0\uc2a4 \uc815\uc218, |\uc131\ubd84|\u226464. \uc218\uce58 \uc7ac\ud655\uc778(\ubc18\uc62c\ub9bc \ud6c4): \ubcf5\uc18c\ud574 20, \uc2e4\uc218\ud574 0, \u03b4_min=0.3060, \u03bc2=1.65e-02",
+ "status": "EXACT-CERTIFIED (2026-08-02, \uc815\uc2dd run \uae30\ub85d \uc804): \u2460 msolve Route G(\uc804\uc5ed kernel): 0\ucc28\uc6d0\u00b7REAL_COUNT=0 (0.1s) \u2461 msolve Route C(6 principal chart): \uc804 \ucc28\ud2b8 0\ucc28\uc6d0\u00b7REAL_COUNT=0 \u2462 M2 RealRoots elimination route: PASS_CANDIDATE_CERTIFICATE (eliminant \ucc28\uc218 20, Sturm \uc2e4\uadfc 0, y34=0 \uc0ac\uc601 \uacbd\uacc4 16\ud328\uce58 \uc804\ubd80 \uacf5\uc9d1\ud569). \uc74c\uc131 \ub300\uc870(\uc624\uc5fc \ud504\ub808\uc784): \uc138 \uacbd\ub85c \ubaa8\ub450 \uc2e4\ud574 12\uac1c \uac80\ucd9c. \ub85c\uadf8: miner/out/m2_candidate.log, *_kernelG_summary.json, *_charts_summary.json",
+ "A_re": [
+  [
+   38,
+   -4,
+   3,
+   45,
+   18,
+   14,
+   7,
+   64,
+   -27,
+   42,
+   -18
+  ],
+  [
+   1,
+   57,
+   -48,
+   64,
+   64,
+   64,
+   64,
+   16,
+   38,
+   64,
+   64
+  ],
+  [
+   64,
+   -14,
+   -47,
+   -22,
+   -30,
+   33,
+   16,
+   51,
+   39,
+   -22,
+   7
+  ],
+  [
+   -30,
+   64,
+   64,
+   27,
+   -19,
+   -10,
+   32,
+   -8,
+   64,
+   -59,
+   51
+  ]
+ ],
+ "A_im": [
+  [
+   36,
+   -31,
+   -13,
+   25,
+   33,
+   11,
+   -15,
+   0,
+   -33,
+   21,
+   23
+  ],
+  [
+   -27,
+   11,
+   -25,
+   0,
+   0,
+   0,
+   0,
+   -61,
+   2,
+   0,
+   0
+  ],
+  [
+   0,
+   42,
+   18,
+   -40,
+   32,
+   -6,
+   38,
+   14,
+   13,
+   -14,
+   -51
+  ],
+  [
+   26,
+   0,
+   0,
+   5,
+   17,
+   -23,
+   -12,
+   52,
+   0,
+   2,
+   -29
+  ]
+ ]
+}

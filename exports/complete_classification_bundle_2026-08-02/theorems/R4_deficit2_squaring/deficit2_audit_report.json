@@ -1,0 +1,688 @@
+{
+  "max_D": 100,
+  "full_integer_cases": 8332494,
+  "edge_integer_cases": 16331696,
+  "failures": [],
+  "parity_audit": [
+    {
+      "D": 4,
+      "Catalan_D_minus_3": 1,
+      "even": false,
+      "predicted_allowed": false,
+      "pass": true
+    },
+    {
+      "D": 5,
+      "Catalan_D_minus_3": 2,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 6,
+      "Catalan_D_minus_3": 5,
+      "even": false,
+      "predicted_allowed": false,
+      "pass": true
+    },
+    {
+      "D": 7,
+      "Catalan_D_minus_3": 14,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 8,
+      "Catalan_D_minus_3": 42,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 9,
+      "Catalan_D_minus_3": 132,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 10,
+      "Catalan_D_minus_3": 429,
+      "even": false,
+      "predicted_allowed": false,
+      "pass": true
+    },
+    {
+      "D": 11,
+      "Catalan_D_minus_3": 1430,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 12,
+      "Catalan_D_minus_3": 4862,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 13,
+      "Catalan_D_minus_3": 16796,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 14,
+      "Catalan_D_minus_3": 58786,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 15,
+      "Catalan_D_minus_3": 208012,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 16,
+      "Catalan_D_minus_3": 742900,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 17,
+      "Catalan_D_minus_3": 2674440,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 18,
+      "Catalan_D_minus_3": 9694845,
+      "even": false,
+      "predicted_allowed": false,
+      "pass": true
+    },
+    {
+      "D": 19,
+      "Catalan_D_minus_3": 35357670,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 20,
+      "Catalan_D_minus_3": 129644790,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 21,
+      "Catalan_D_minus_3": 477638700,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 22,
+      "Catalan_D_minus_3": 1767263190,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 23,
+      "Catalan_D_minus_3": 6564120420,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 24,
+      "Catalan_D_minus_3": 24466267020,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 25,
+      "Catalan_D_minus_3": 91482563640,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 26,
+      "Catalan_D_minus_3": 343059613650,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 27,
+      "Catalan_D_minus_3": 1289904147324,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 28,
+      "Catalan_D_minus_3": 4861946401452,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 29,
+      "Catalan_D_minus_3": 18367353072152,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 30,
+      "Catalan_D_minus_3": 69533550916004,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 31,
+      "Catalan_D_minus_3": 263747951750360,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 32,
+      "Catalan_D_minus_3": 1002242216651368,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 33,
+      "Catalan_D_minus_3": 3814986502092304,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 34,
+      "Catalan_D_minus_3": 14544636039226909,
+      "even": false,
+      "predicted_allowed": false,
+      "pass": true
+    },
+    {
+      "D": 35,
+      "Catalan_D_minus_3": 55534064877048198,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 36,
+      "Catalan_D_minus_3": 212336130412243110,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 37,
+      "Catalan_D_minus_3": 812944042149730764,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 38,
+      "Catalan_D_minus_3": 3116285494907301262,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 39,
+      "Catalan_D_minus_3": 11959798385860453492,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 40,
+      "Catalan_D_minus_3": 45950804324621742364,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 41,
+      "Catalan_D_minus_3": 176733862787006701400,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 42,
+      "Catalan_D_minus_3": 680425371729975800390,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 43,
+      "Catalan_D_minus_3": 2622127042276492108820,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 44,
+      "Catalan_D_minus_3": 10113918591637898134020,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 45,
+      "Catalan_D_minus_3": 39044429911904443959240,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 46,
+      "Catalan_D_minus_3": 150853479205085351660700,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 47,
+      "Catalan_D_minus_3": 583300119592996693088040,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 48,
+      "Catalan_D_minus_3": 2257117854077248073253720,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 49,
+      "Catalan_D_minus_3": 8740328711533173390046320,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 50,
+      "Catalan_D_minus_3": 33868773757191046886429490,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 51,
+      "Catalan_D_minus_3": 131327898242169365477991900,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 52,
+      "Catalan_D_minus_3": 509552245179617138054608572,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 53,
+      "Catalan_D_minus_3": 1978261657756160653623774456,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 54,
+      "Catalan_D_minus_3": 7684785670514316385230816156,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 55,
+      "Catalan_D_minus_3": 29869166945772625950142417512,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 56,
+      "Catalan_D_minus_3": 116157871455782434250553845880,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 57,
+      "Catalan_D_minus_3": 451959718027953471447609509424,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 58,
+      "Catalan_D_minus_3": 1759414616608818870992479875972,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 59,
+      "Catalan_D_minus_3": 6852456927844873497549658464312,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 60,
+      "Catalan_D_minus_3": 26700952856774851904245220912664,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 61,
+      "Catalan_D_minus_3": 104088460289122304033498318812080,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 62,
+      "Catalan_D_minus_3": 405944995127576985730643443367112,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 63,
+      "Catalan_D_minus_3": 1583850964596120042686772779038896,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 64,
+      "Catalan_D_minus_3": 6182127958584855650487080847216336,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 65,
+      "Catalan_D_minus_3": 24139737743045626825711458546273312,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 66,
+      "Catalan_D_minus_3": 94295850558771979787935384946380125,
+      "even": false,
+      "predicted_allowed": false,
+      "pass": true
+    },
+    {
+      "D": 67,
+      "Catalan_D_minus_3": 368479169875816659479009042713546950,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 68,
+      "Catalan_D_minus_3": 1440418573150919668872489894243865350,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 69,
+      "Catalan_D_minus_3": 5632681584560312734993915705849145100,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 70,
+      "Catalan_D_minus_3": 22033725021956517463358552614056949950,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 71,
+      "Catalan_D_minus_3": 86218923998960285726185640663701108500,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 72,
+      "Catalan_D_minus_3": 337485502510215975556783793455058624700,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 73,
+      "Catalan_D_minus_3": 1321422108420282270489942177190229544600,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 74,
+      "Catalan_D_minus_3": 5175569924646105559418940193995065716350,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 75,
+      "Catalan_D_minus_3": 20276890389709399862928998568254641025700,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 76,
+      "Catalan_D_minus_3": 79463489365077377841208237632349268884500,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 77,
+      "Catalan_D_minus_3": 311496878311103321137536291518809134027240,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 78,
+      "Catalan_D_minus_3": 1221395654430378811828760722007962130791020,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 79,
+      "Catalan_D_minus_3": 4790408930363303911328386208394864461024520,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 80,
+      "Catalan_D_minus_3": 18793142726809884575211361279087545193250040,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 81,
+      "Catalan_D_minus_3": 73745243611532458459690151854647329239335600,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 82,
+      "Catalan_D_minus_3": 289450081175264899454283846029490767264392230,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 83,
+      "Catalan_D_minus_3": 1136359577947336271931632877004667456667613940,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 84,
+      "Catalan_D_minus_3": 4462290049988320482463241297506133183499654740,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 85,
+      "Catalan_D_minus_3": 17526585015616776834735140517915655636396234280,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 86,
+      "Catalan_D_minus_3": 68854441132780194707888052034668647142985206100,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 87,
+      "Catalan_D_minus_3": 270557451039395118028642463289168566420671280440,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 88,
+      "Catalan_D_minus_3": 1063353702922273835973036658043476458723103404520,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 89,
+      "Catalan_D_minus_3": 4180080073556524734514695828170907458428751314320,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 90,
+      "Catalan_D_minus_3": 16435314834665426797069144960762886143367590394940,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 91,
+      "Catalan_D_minus_3": 64633260585762914370496637486146181462681535261000,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 92,
+      "Catalan_D_minus_3": 254224158304000796523953440778841647086547372026600,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 93,
+      "Catalan_D_minus_3": 1000134600800354781929399250536541864362461089950800,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 94,
+      "Catalan_D_minus_3": 3935312233584004685417853572763349509774031680023800,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 95,
+      "Catalan_D_minus_3": 15487357822491889407128326963778343232013931127835600,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 96,
+      "Catalan_D_minus_3": 60960876535340415751462563580829648891969728907438000,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 97,
+      "Catalan_D_minus_3": 239993345518077005168915776623476723006280827488229600,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 98,
+      "Catalan_D_minus_3": 944973797977428207852605870454939596837230758234904050,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 99,
+      "Catalan_D_minus_3": 3721443204405954385563870541379246659709506697378694300,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    },
+    {
+      "D": 100,
+      "Catalan_D_minus_3": 14657929356129575437016877846657032761712954950899755100,
+      "even": true,
+      "predicted_allowed": true,
+      "pass": true
+    }
+  ],
+  "all_assertions_passed": true
+}

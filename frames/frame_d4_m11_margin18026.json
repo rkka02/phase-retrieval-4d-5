@@ -1,0 +1,117 @@
+{
+ "name": "evolved-candidate-margin18026",
+ "d": 4,
+ "m": 11,
+ "orientation": "columns",
+ "field": "Q(i) \u2014 \uac00\uc6b0\uc2a4 \uc815\uc218 \uc131\ubd84",
+ "source": "miner \uc9c4\ud654 \ucc54\ud53c\uc5b8 #18026 (ab_d4_gate.sqlite, 2026-08-02)\uc744 \uc5f4 \uac8c\uc774\uc9c0 \ud6c4 \uaca9\uc790 D=48\ub85c \ubc18\uc62c\ub9bc. \uac00\uc6b0\uc2a4 \uc815\uc218, |\uc131\ubd84|\u226448. \uc218\uce58 \uc7ac\ud655\uc778(\ubc18\uc62c\ub9bc \ud6c4): \ubcf5\uc18c\ud574 20, \uc2e4\uc218\ud574 0, \u03b4_min=0.4394, \u03bc2=8.37e-02",
+ "status": "EXACT-CERTIFIED (2026-08-02, \uc815\uc2dd run \uae30\ub85d \uc804): \u2460 msolve Route G(\uc804\uc5ed kernel): 0\ucc28\uc6d0\u00b7REAL_COUNT=0 \u2461 msolve Route C(6 principal chart): \uc804 \ucc28\ud2b8 0\ucc28\uc6d0\u00b7REAL_COUNT=0 \u2462 M2 RealRoots elimination route: PASS_CANDIDATE_CERTIFICATE",
+ "A_re": [
+  [
+   48,
+   48,
+   -21,
+   48,
+   -15,
+   4,
+   2,
+   -13,
+   -17,
+   21,
+   -3
+  ],
+  [
+   2,
+   -20,
+   -2,
+   -3,
+   48,
+   -23,
+   8,
+   34,
+   48,
+   1,
+   2
+  ],
+  [
+   10,
+   8,
+   7,
+   10,
+   -5,
+   10,
+   2,
+   48,
+   -26,
+   9,
+   7
+  ],
+  [
+   1,
+   5,
+   48,
+   -23,
+   11,
+   48,
+   48,
+   6,
+   25,
+   48,
+   48
+  ]
+ ],
+ "A_im": [
+  [
+   0,
+   0,
+   5,
+   0,
+   0,
+   47,
+   -24,
+   43,
+   27,
+   -13,
+   -6
+  ],
+  [
+   -44,
+   13,
+   -34,
+   -24,
+   0,
+   -1,
+   21,
+   -24,
+   0,
+   -21,
+   -10
+  ],
+  [
+   24,
+   17,
+   9,
+   10,
+   -24,
+   16,
+   -14,
+   0,
+   -29,
+   -22,
+   -12
+  ],
+  [
+   -9,
+   -28,
+   0,
+   13,
+   10,
+   0,
+   0,
+   -38,
+   -3,
+   0,
+   0
+  ]
+ ]
+}

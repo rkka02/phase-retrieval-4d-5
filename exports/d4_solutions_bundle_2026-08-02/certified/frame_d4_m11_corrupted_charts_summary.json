@@ -1,0 +1,38 @@
+{
+ "frame": "/private/tmp/claude-501/-Users-mw-Desktop-phase-retrieval-d6/938cc257-8085-469e-8599-a0e35ad3718b/scratchpad/frame_d4_m11_corrupted.json",
+ "charts": {
+  "12": {
+   "dim_flag": 0,
+   "n_real": 12,
+   "wall_s": 0.1440880298614502
+  },
+  "13": {
+   "dim_flag": 0,
+   "n_real": 12,
+   "wall_s": 0.14077067375183105
+  },
+  "14": {
+   "dim_flag": 0,
+   "n_real": 12,
+   "wall_s": 0.151961088180542
+  },
+  "23": {
+   "dim_flag": 0,
+   "n_real": 12,
+   "wall_s": 0.14709901809692383
+  },
+  "24": {
+   "dim_flag": 0,
+   "n_real": 12,
+   "wall_s": 0.1468980312347412
+  },
+  "34": {
+   "dim_flag": 0,
+   "n_real": 12,
+   "wall_s": 0.11928391456604004
+  }
+ },
+ "all_pass": false,
+ "verdict": "CHART_FAILURE_OR_INCONCLUSIVE",
+ "status": "INCONCLUSIVE"
+}

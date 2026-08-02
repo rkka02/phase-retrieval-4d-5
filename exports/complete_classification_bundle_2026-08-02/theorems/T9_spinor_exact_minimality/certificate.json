@@ -1,0 +1,62 @@
+{
+  "status": "PROOF-COMPLETE-EXACT-PASS",
+  "date": "2026-08-02",
+  "theorem": "For even d >= 4, a hypothetical rank-one phase-retrievable frame with m=4d-6 induces an actual half-spinor bundle S^+ over CP^{d-2} with rational K-class Theta_d(mu)=2^(d-4)(1+mu)^(d/2)(1+mu/2)^(-d). If d-2=2^s, the top coefficient is half-integral, so no such frame exists.",
+  "scope": {
+    "applies_to": "arbitrary lists of rank-one measurement vectors in C^d",
+    "does_not_require": [
+      "genericity",
+      "two-line or Vandermonde architecture",
+      "equal norms",
+      "full spark",
+      "linear independence of measurement functionals"
+    ],
+    "does_not_automatically_apply_to": "general higher-rank PSD observables or arbitrary POVMs",
+    "rank_one_used_at": "rho_j^{-1}(0)=CP^{d-2} and d rho_j vanishes on all of TM along that hyperplane"
+  },
+  "geometric_core": [
+    "Parseval projective intensity map embeds CP^{d-1} into E_0=R^{4d-7}",
+    "a nonzero rank-one coordinate yields a constant normal line over H=CP^{d-2}",
+    "G(H) lies in an affine hyperplane Pi=R^{4d-8} and TM|_H is tangent to Pi",
+    "N_{H/Pi}=O(1)_R direct-sum eta and its middle-dimensional normal Euler class vanishes",
+    "therefore e(eta)=0, eta is spin, and the two half-spinor K-classes agree"
+  ],
+  "verification": {
+    "main_exact_verifier": {
+      "file": "verify_spinor_obstruction_exact.py",
+      "status": "EXACT-PASS",
+      "routes": [
+        "direct mu-series",
+        "stable-spinor K-theory inversion",
+        "Chern-character cosh route"
+      ],
+      "expanded_even_dimensions": "4 through 128",
+      "chern_character_dimensions": [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 66]
+    },
+    "independent_2adic_audit": {
+      "file": "audit_top_coefficient_2adic.py",
+      "status": "INDEPENDENT-2ADIC-PASS",
+      "symbolic_s": "1 through 64",
+      "exact_binomial_s": "1 through 12",
+      "full_top_coefficient_s": "1 through 6"
+    },
+    "legacy_crosscheck": {
+      "file": "legacy_crosscheck.json",
+      "status": "LEGACY-CROSSCHECK-PASS",
+      "compared": "all even dimensions d=4,...,128 and dyadic rows s=1,...,12"
+    }
+  },
+  "minimality_consequence": {
+    "family": "d=2^s+2, s>=1",
+    "lower_bound_input": "m_C(d)>=4d-2-2 alpha(d-1)=4d-6",
+    "new_exclusion": "m=4d-6 is impossible for rank-one phase retrieval",
+    "upper_bound_input": "project registry theorem T8 supplies m=4d-5 because d-1=2^s+1 is not a power of two",
+    "conclusion": "m_C(2^s+2)=4d-5"
+  },
+  "source_provenance": {
+    "input_bundle": "complete_classification_bundle_2026-08-02(1).zip",
+    "input_bundle_sha256": "8a4c7ba18216b45d022d78635471a82c7ad6c447392f8171761f3aa3a108d4a2",
+    "legacy_verifier_sha256": "a6fbaf1115c1cff680cbedf1e8e821e48ce1189d0bc75824ec4c0b42d1210b34"
+  },
+  "machine_formalization_note": "The scripts certify exact K-theory arithmetic and dimension/rank identities. The Gysin, spin, and bundle arguments are supplied as complete mathematical proofs with two independent Euler-class routes; they are not Lean/Coq formalizations."
+}

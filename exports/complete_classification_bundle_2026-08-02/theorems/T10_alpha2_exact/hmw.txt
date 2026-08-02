@@ -1,0 +1,1007 @@
+QUANTUM TOMOGRAPHY UNDER PRIOR INFORMATION
+
+arXiv:1109.5478v3 [quant-ph] 15 Apr 2018
+
+TEIKO HEINOSAARI] , LUCA MAZZARELLA , AND MICHAEL M. WOLF‡
+Abstract. We provide a detailed analysis of the question: how many measurement settings
+or outcomes are needed in order to identify an unknown quantum state which is constrained
+by prior information? We show that if the prior information restricts the possible states
+to a set of lower dimensionality, then topological obstructions can increase the required
+number of outcomes by a factor of two over the number of real parameters needed to
+characterize the set of all states. Conversely, we show that almost every measurement
+becomes informationally complete with respect to the constrained set if the number of
+outcomes exceeds twice the Minkowski dimension of the set. We apply the obtained results
+to determine the minimal number of outcomes of measurements which are informationally
+complete with respect to states with rank constraints. In particular, we show that the
+minimal number of measurement outcomes (POVM elements) necessary to identify all pure
+states in a d-dimensional Hilbert space is 4d − 3 − c(d)α(d) for some c(d) ∈ [1, 2] and α(d)
+being the number of ones appearing in the binary expansion of (d − 1).
+
+1. Introduction
+Quantum tomography aims at identifying states of a quantum system. In order to achieve
+this aim, measurement data is often supplemented by prior information. In this work we
+consider cases where prior information effectively reduces the dimensionality, i.e., the number
+of parameters which are necessary to characterize the state of a system. Physically, one may
+think of scenarios of interferometry, process tomography or parameter estimation, where one
+prepares the initial state which then evolves depending on a certain number of unknown
+parameters before one measures the final system. Effective reductions of the number of
+parameters can also be due to a constraining symmetry or fixed energy or particle number.
+We are interested in determining the minimal number of measurement outcomes or measurement settings which are required for identifying a state taken from such a reduced set.
+Clearly, if states in the considered set are parameterized by a certain number of independent
+real parameters, then we need at least this number of measurement outcomes or binary measurements in order to pinpoint the state. As an example take the manifold of pure states in
+a d-dimensional Hilbert space. Their description requires 2d − 2 real parameters, as opposed
+to d2 − 1 real parameters needed to describe an arbitrary density matrix. So if we want to
+determine a pure state by a single measurement with m outcomes, m ∼ 2d seems necessary
+and m ∼ d2 appears to be achievable. The question about the smallest possible m in this
+particular example has been addressed in a number of publications [1, 2, 3, 4, 5], but the
+answer has remained somewhat elusive, so far.
+A related problem has been addressed based on compressed sensing ideas, where it has
+been shown [6] that for d × d density matrices of rank r, m = O(dr log(d)2 ) binary measurements are sufficient in order to identify the state with high probability. In this light we
+emphasize that our focus lies on schemes which identify the unknown state unambiguously
+and deterministically. In this work we disregard questions regarding the robustness of the
+1
+
+schemes, the complexity of the necessary post-processing of the measurement data or the
+ability to verify the assumed prior information.
+Outline. Typically, when we want to know the minimal number of measurement outcomes
+related to some subset of states, we need to independently consider upper and lower bounds.
+In Section 3 we concentrate on upper bounds, while in Section 4 we provide some methods
+to obtain lower bounds. The upper bounds are of geometric or algebraic nature and often
+come with concrete constructions. The lower bounds are mainly topological in nature. They
+are based on the observation that any measurement which is informationally complete when
+supplemented by prior information is a mapping into the space of measurement outcomes
+which preserves topological invariants. In the case of pure states the upper and lower bounds
+essentially match which enables us for instance to show that for a minimal informational
+complete measurement m ∼ 4d up to an additive logarithmic correction. This exemplifies
+our general finding that, loosely speaking, on the one hand topological obstruction can force
+m to be twice the dimension of a considered manifold, whereas on the other hand geometric
+reasoning allows us to show that such an overhead is essentially always sufficient.
+Notation. In this paper H is a fixed finite dimensional complex Hilbert space. We denote
+by L(H) the set of linear operators on H and we will write kLk for the operator norm which
+coincides with the largest singular value of L ∈ L(H). A positive operator % ∈ L(H) having
+trace one is a density operator, also referred to as state, and we denote by S(H) the set of
+all states on H.
+2. Quantum tomography prerequisites
+In this section we will introduce and analyze the linear algebra framework for quantum
+tomography. Later, in Section 4, we will then add a topological perspective.
+The goal of quantum tomography is to identify an unknown quantum state from the statistics of measurement outcomes. We will consider tomographic schemes where a fixed (as
+opposed to an adaptive) measurement setting is chosen, and we will refrain from considering
+errors for instance caused by finite statistics. In particular, in the following “ measurement ”always refers to a full statistical experiment rather than to a single-shot experiment.
+Our analysis deals with several different albeit closely related approaches: 1) single measurements with many outcomes; 2) several measurements with possibly fewer outcomes; 3)
+several measurements where only expectation values are considered.
+Quantum measurements are generally described by positive operator valued measures
+(POVMs) [7, 8]. Since we are eventually interested in the minimal required number of outcomes, we will restrict ourselves to POVMs with finitely many outcomes. For n ∈ N outcomes
+n
+such a POVM
+Pn is characterized by a collection of positive operators {Aj }j=1 := A ⊂ L(H)
+satisfying j=1 Aj = 1. Notice that a POVM with n outcomes is already determined by
+P
+n − 1 operators; the last operator An is given by An = 1 − n−1
+j=1 Aj .
+For a POVM A and a state (density matrix) %, we denote by %A the corresponding probability distribution of measurement outcomes. It is given by the formula
+%A (j) = tr [%Aj ] ,
+
+j = 1, . . . , n .
+
+Again,
+due to normalization the last component is determined by the others via %A (n) =
+Pn−1
+1 − j=1 %A (j). A POVM with n outcomes therefore induces a continuous, convex-linear
+map from S(H) into Rn (or Rn−1 if we disregard the somewhat irrelevant last component).
+2
+
+In the most favorable case %A1 6= %A2 for all pairs of different states %1 and %2 ; in this case
+A is called informationally complete [9], [10] and the respective map % 7→ %A is injective on
+S(H). In this work we are interested in cases where prior information, or premise, limits the
+possible initial states of the system. In other words, we want to identify % not necessarily
+among all states but within some subset P ⊆ S(H) of states. This motivates the following
+definition.
+Definition 1 (P-informational completeness). Let P ⊆ S(H) be a subset of density matrices. A POVM A is called informationally complete w.r.t. P if % 7→ %A is injective on P,
+i.e.,
+∀%1 , %2 ∈ P : %A1 = %A2 ⇒ %1 = %2 .
+In a more general scheme one may perform several measurements and use all of their
+measurement outcome statistics. Let {A, B, . . .} be a finite collection of POVMs. We denote
+by S(A, B, . . .) the linear span of the set
+{A1 , . . . , An } ∪ {B1 , . . . , Bm } ∪ · · · ,
+where n is the number of measurement outcomes of A, m is the number of measurement
+outcomes of B, and so forth. In particular,
+nX
+o
+S(A) :=
+cj Aj | cj ∈ C .
+j
+
+The set S(A, B, . . .) is a linear subspace of L(H), the vector space of all linear operators on
+H. Clearly, 1 ∈ S(A, B, . . .) and S(A, B, . . .)† = S(A, B, . . .), where S(A, B, . . .)† = {A† :
+A ∈ S(A, B, . . .)}. A linear subspace of L(H) with these two properties is called an operator
+system.
+If the system is described by a state % and the measurement statistics of the collection
+{A, B, . . .} is given, then we can calculate the expectation tr [%X] of any operator X ∈
+S(A, B, . . .). Therefore, from the point of view of informational completeness, only the
+linear span S(A, B, . . .) is relevant. Two collections {A, B, . . .} and {A0 , B0 , . . .} are considered
+equivalent from this perspective if their linear spans are the same. The following simple result
+shows that any operator system is generated by a single POVM. Therefore, we can restrict
+our investigation to the situation where only a single POVM is measured.
+Proposition 1 (POVMs and operator systems). Let S ⊆ L(H) be an operator system (i.e.
+S is a linear subspace such that 1 ∈ S and S† = S). There exists a POVM A such that
+S = S(A) and A has dim S outcomes. Any POVM B satisfying S = S(B) has at least
+dim S outcomes.
+Proof. Every operator X ∈ S can be written as a linear combination of two selfadjoint
+operators,
+1
+1
+X = (X + X † ) + i (X − X † ) ,
+2
+2i
+which belong to S. If X ∈ S is selfadjoint, then X can be written as a linear combination
+of two positive operators,
+1
+1
+X = (kXk 1 + X) − (kXk 1 − X) ,
+2
+2
+3
+
+which again belong to S. Therefore, we can choose a basis for S consisting of positive
+operators and the identity 1; let {E1 , . . . , Em , 1}Pbe such. For each j = 1, . . . , m, we set
+1
+Ej . The element Am+1 is defined as 1 − m
+Aj = mkE
+j=1 Aj . Then the collection A1 , . . . , Am+1
+jk
+forms a POVM and S = S(A).
+For any POVM B, the generated operator system S(B) cannot have more linearly independent elements than B has outcomes. This implies the last claim.
+
+We denote by S⊥ the orthogonal complement of an operator system S with respect to
+the Hilbert-Schmidt inner product. In particular, for a POVM A = {Aj }nj=1 we have
+
+
+
+S(A)⊥ = B ∈ L(H) : tr B † Aj = 0 ∀j = 1, . . . n .
+We notice that tr [M ] = 0 for any M ∈ S⊥ (since 1 ∈ S) and (S⊥ )† = S⊥ (since S† = S).
+The latter property implies that S⊥ is spanned by its selfadjoint elements. Since S ⊕ S⊥ =
+L(H), we have
+dim S + dim S⊥ = d2 .
+(1)
+The complement S(A)⊥ of S(A) is related to the informational completeness of A in the
+following simple way.
+Proposition 2 (Operator systems and informational completeness). Let S ⊆ L(H) be an
+operator system and let P ⊆ S(H) be a set of states. Then a POVM A satisfying S(A) = S
+is informationally complete w.r.t. P iff
+(P − P) ∩ S⊥ = {0}.
+In other words, for any pair of states %1 , %2 ∈ P the following are equivalent:
+(i) %A1 = %A2 ,
+(ii) %1 − %2 ∈ S(A)⊥ .
+Proof. For all states %1 , %2 ∈ P, we have:
+%A1 = %A2 ⇐⇒ tr [%1 A] = tr [%2 A] ∀A ∈ S
+⇐⇒ tr [(%1 − %2 )A] = 0 ∀A ∈ S
+⇐⇒ %1 − %2 ∈ S(A)⊥ .
+
+For illustrative purposes, let us use the above framework to confirm the well known fact
+that there exists an informationally complete POVM with d2 outcomes and that d2 is the
+minimal number for which informational completeness can be achieved for all of S(Cd ) [11].
+The set of all operators L(Cd ) is an operator system with dimension d2 . By Proposition 1
+there exists a POVM A with d2 outcomes and satisfying S(A) = L(Cd ). Since S(A)⊥ =
+{0}, Proposition 2 implies that A is informationally complete w.r.t. all states. On the
+other hand, if B is a POVM with less than d2 elements, then S(B)⊥ contains a nonzero
+selfadjoint operator X (since S(B)⊥ is generated by its selfadjoint part). The states d1 1 and
+1
+(1 + kXk−1 X) are different but they can not be distinguished by B.
+d
+In some tomography schemes one may only infer from the expectation values of measurements rather than from the entire measurement outcome statistics. Such expectation values
+are characterized by a collection of selfadjoint operators. Let {S1 , S2 , . . . , Sn } be a finite
+4
+
+collection of selfadjoint operators. Again, if we know the expectations tr [%S1 ] , . . . , tr [%Sn ],
+we can calculate tr [%X] for any operator X belonging to the linear span of S1 , . . . , Sn .
+Definition 2 (P-informational completeness for selfadjoint operators). Let P ⊆ S(H) be a
+subset of states. A collection {S1 , S2 , . . . , Sn } of selfadjoint operators is called informationally
+complete w.r.t. P if
+tr [%1 Sj ] = tr [%2 Sj ] ∀j ⇒ %1 = %2
+for all %1 , %2 ∈ P.
+We are interested in questions of the type: what is the minimal number of
+1) POVM outcomes
+2) selfadjoint operators
+needed to have an informationally complete measurement scheme w.r.t. to a given premise
+P ⊆ S(H)?
+Let us notice that the identity operator 1 does not give any useful information since
+tr [%1] = 1 for all states %. Since an operator system S(A) related to any POVM A contains
+the identity operator 1, the minimal number of POVM outcomes is higher than the minimal
+number of selfadjoint operators. The above two questions 1) – 2) are thus related in the
+following way.
+Proposition 3. Let P ⊆ S(H). The following are equivalent.
+(i) There exists a POVM A with n outcomes and A is informationally complete w.r.t.
+P.
+(ii) There exists a set {S1 , S2 , . . . , Sn−1 } of n−1 selfadjoint operators and {S1 , S2 , . . . , Sn−1 }
+is informationally complete w.r.t. P.
+Proof. (i)⇒(ii): P
+Suppose A has n outcomes and A is informationally complete w.r.t. P.
+Since An = 1 − n−1
+j=1 Aj , we conclude that the set {A1 , . . . , An−1 } of selfadjoint operators is
+informationally complete w.r.t. P.
+(ii)⇒(i): Suppose {S1 , S2 , . . . , Sn−1 } is a set of selfadjoint operators which is informationally
+complete w.r.t. P. For each nonzero Sj , we define
+
+Aj := 21 1 + 21 kSj k−1 Sj /(n − 1) .
+Pn−1
+Then O ≤ Aj ≤ 1/(n − 1) and by setting An := 1 − j=1
+Aj we obtain a POVM which is
+informationally complete w.r.t. P.
+
+As a consequence of Proposition 3 we only need to calculate the minimal number of either
+selfadjoint operators or POVM elements.
+Definition 3. (Minimal informationally complete measurements) Let P ⊆ S(H) be any
+subset of states. We denote by m [P]
+- the minimal number of selfadjoint operators which are informationally complete w.r.t. P.
+or, equivalently (by Prop. 3),
+- the minimal number of positive operators determining a POVM which is
+informationally complete w.r.t. P (i.e., the number of POVM elements subtracted by one).
+5
+
+The remaining part of this work is devoted to deriving upper and lower bounds on m [P]
+either for various concrete subsets P or depending on specific properties of P – in particular
+its dimensionality and topology.
+3. Upper bounds
+3.1. States with bounded rank. As the first class of examples, we consider the subset
+Pr := {% ∈ S(H) : rank(%) ≤ r} of all states whose rank is bounded by a number r < d/2
+where d = dim H. How many measurement outcomes suffice in order to identify a state
+taken from Pr ?
+Theorem 1 (States with bounded rank). If 1 ≤ r < d/2, then there exists a POVM A which
+is informationally complete w.r.t. Pr and has 4r(d − r) outcomes. Therefore,
+m [Pr ] ≤ 4r(d − r) − 1 .
+Proof. We will construct a subspace B of d × d matrices with the properties that
+(a) B † = B,
+(b) tr [B] = 0 for every B ∈ B,
+(c) dim B = (d − 2r)2 ,
+(d) rank(B) ≥ 2r + 1 for every nonzero B ∈ B.
+From (a) – (b) it follows that S := B ⊥ is an operator system. By Prop. 1 there exists
+a POVM A such that S(A) = S and A has dim S outcomes. From (c) we get that A has
+d2 −(d−2r)2 = 4r(d−r) outcomes. Finally, if %1 , %2 ∈ Pr , then rank(%1 −%2 ) ≤ 2r. By Prop.
+2 this implies that a POVM A is informationally complete w.r.t. Pr if rank(B) ≥ 2r + 1
+for every nonzero operator B ∈ S(A)⊥ . This is guaranteed by (d). Hence, constructing a
+subspace B with the properties (a) – (d) will prove the proposition.
+The main part of our construction follows [12]. The following fact will be needed. Let M
+be a totally nonsingular m × m-matrix with positive entries. (Recall that a matrix is called
+totally nonsingular if all of its minors are nonzero.) For instance, a Vandermonde matrix of
+the form
+
+
+1 α1 α12 · · · α1m−1
+ 1 α2 α22 · · · α2m−1 
+M =
+..
+.. 
+ ... ...
+.
+. 
+2
+m−1
+1 αm αm
+· · · αm
+with 0 < α1 < α2 < · · · < αm has strictly positive minors [13]. Since M is totally nonsigular,
+any linear combination of ` columns of M contains at most ` − 1 zero elements: if some
+linear combination of ` columns of M would contain ` zero elements, then we could find a
+` × ` submatrix of M with linearly dependent columns. This contradicts the requirement
+that all the minors of M are nonzero.
+We will now define a set of d × d matrices that span the sought subspace B. By the kth
+diagonal of a matrix [Mij ] we mean the elements Mij with i − j = d − k. (In other words,
+we label the diagonals from the lower left corner upwards. The main diagonal is then the
+dth diagonal.)
+For each k satisfying 2r + 1 ≤ k ≤ d − 1, we build up k − 2r matrices as follows. We
+choose k − 2r columns from a totally nonsingular k × k -matrix and we put them to the
+kth diagonal and 0’s elsewhere, hence obtaining k − 2r linearly independent matrices. Any
+
+6
+
+matrix P which is a linear combination of these k − 2r matrices has at least 2r + 1 nonzero
+elements on the kth diagonal. Since all the matrix elements not in the kth diagonal are 0,
+we see that the P has rank at least 2r + 1.
+We also take all transposes of the previously constructed matrices to our spanning set of
+matrices. In addition we construct and add to the set d − 2r diagonal matrices (with nonzero
+entries only on the k=dth diagonal). To this end, we choose d − 2r columns from a totally
+nonsingular d×d -matrix M . Let v1 , . . . , vd−2r denote these column vectors. Next, we choose
+a real vector u which has no zero entries and which is orthogonal to every v1 , . . . , vd−2r . A
+possible choice is, for instance, the last row from the inverse matrix of M . Then the new
+vectors ṽ1 , . . . , ṽd−2r defined as entrywise products of v1 , . . . , vd−2r with u each have the
+property that their components sum up to zero. Hence, from these vectors we can construct
+d − 2r traceless diagonal matrices such that again any non-zero linear combination of them
+has rank at least 2r + 1.
+Pd−1
+In total, we have built up d − 2r + 2 k=2r+1
+(k − 2r) = (d − 2r)2 linearly independent
+matrices. The previously mentioned subspace B is the linear span of these matrices. The
+properties (a)-(c) are immediate consequences of the construction. To verify (d), suppose
+that B ∈ B. Let kB be the largest k such that the kth diagonal of B contains nonzero
+elements. Then the kB th diagonal contains actually 2r + 1 nonzero elements. The (2r +
+1) × (2r + 1) submatrix having those 2r + 1 nonzero elements in its main diagonal is lower
+triangular, therefore has nonzero determinant. It follows that the rank of B is at least
+2r + 1.
+
+Let us remark that a recently introduced method based on compressed sensing uses
+O(dr log(d)2 ) outcomes to identify a rank-r state with high probability [6]. The number
+of outcomes given in Theorem 1 therefore beats the compressed sensing approach. The latter, however, might be advantageous regarding the simplicity of the classical post-processing,
+robustness and verifiability of the assumption.
+3.2. Pure states. We will now have a closer look at the set P1 of pure states. For this
+case, Theorem 1 implies that m [P1 ] ≤ 4d − 5. We will first provide some simple arguments
+showing that indeed m [P1 ] = 4d − 5 for d = 2, 3. In general, we will see later, based on
+topological reasoning, that the leading order 4d is the best possible.
+We remark that Flammia et al. proved that a POVM which is informationally complete
+w.r.t. the set of pure states has at least 2d outcomes [5]. They also constructed a POVM
+with 2d elements capable of distinguishing almost all (but not all) pairs of pure states. A
+similar construction was given by Finkelstein [4].
+Proposition 4. For a POVM A, the following conditions are equivalent:
+(i) A is not informationally complete w.r.t. the set of pure states.
+(ii) S(A)⊥ contains a selfadjoint operator T 6= 0 with rank(T ) ≤ 2.
+(iii) S(A)⊥ contains a selfadjoint operator T with rank(T ) = 2.
+Proof. (i)⇒(iii): Suppose A is not informationally complete w.r.t. pure states. By Prop. 2
+there exists two pure states %1 6= %2 such that %1 − %2 =: T ∈ S(A)⊥ . The operator T is
+selfadjoint and rank(T ) = 2.
+(ii)⇔(iii) is seen by observing that there is no traceless selfadjoint operator with rank 1.
+(iii)⇒(i) Suppose there is a selfadjoint operator T ∈ S(A)⊥ with rank 2. Since tr [T ] = 0 it
+7
+
+has two nonzero eigenvalues ±λ. The operator T 0 := λ1 T then has spectral decomposition
+T 0 = P1 − P2 , where P1 and P2 are one-dimensional projections, hence pure states. By Prop.
+2 the POVM A cannot distinguish P1 and P2 .
+
+From Proposition 4 we conclude the following simple characterization.
+Corollary 1 (Pure state informationally complete measurements). A POVM A is informationally complete w.r.t. the set of pure states if and only if every nonzero selfadjoint operator
+T ∈ S(A)⊥ has rank(T ) ≥ 3.
+Remark 1 (The qubit case). It is an immediate consequence of Corollary 1 that in the
+qubit case (i.e. dim H = 2) a POVM A is informationally complete w.r.t. pure states if and
+only if S(A)⊥ = {0}. Therefore, in the qubit case informational completeness for pure states
+implies informational completeness for all states. One can also easily see this by a direct
+inspection of the Bloch sphere.
+Note that if S(A)⊥ contains an operator M with rank(M ) = 1, then M + M † is selfadjoint
+and rank(M + M † ) ≤ 2. Thus, A is not informationally complete w.r.t. pure states if
+S(A)⊥ contains a rank-1 operator. On the other hand, if S(A)⊥ contains an operator M
+with rank(M ) = 2, this does not imply that there exists a selfadjoint operator T with
+rank(T ) = 2. For instance, the subspace
+
+
+
+0
+0
+α
+0
+
+
+
+
+
+
+
+0
+0
+0
+α
+ : α, β ∈ C
+
+β 0 0 0 
+
+
+
+
+
+ 0 β 0 0
+contains rank-2 matrices but no rank-2 selfadjoint matrix.
+As an application of Corollary 1, we can easily characterize all POVMs in dimension 3
+which are informationally complete w.r.t. the set of pure states.
+Proposition 5 (Pure state informational completeness in dimension 3). A POVM A is
+informationally complete w.r.t. the set of all pure states in S(C3 ) if and only if it falls into
+one of the two classes:
+• S(A)⊥ = {0} (i.e. A is informationally complete w.r.t. all states).
+• S(A)⊥ = {cT : c ∈ C} for some invertible selfadjoint operator T with tr [T ] = 0.
+In particular, a minimal POVM which is informationally complete w.r.t. pure states has 8
+outcomes.
+Proof. We first prove the following: if dim S(A) ≤ 7, then A cannot distinguish all pairs of
+distinct pure states. We need to show that there exists a singular selfadjoint operator T ∈
+S(A)⊥ . The claim then follows from Cor. 1. From dim S(A) ≤ 7 follows that dim S(A)⊥ ≥ 2.
+There thus exist two linearly independent selfadjoint operators X, Y ∈ S(A)⊥ . If either X
+or Y is singular, we are done. So let us assume that det(X) > 0 and det(Y ) < 0 (otherwise
+we redefine X → −X or Y  → −Y ). By the intermediate value theorem the function
+t ∈ R 7→ det tX + (1 − t)Y has to be zero for some t = t0 ∈ (0, 1). The corresponding
+operator t0 X + (1 − t0 )Y is thus a singular element of S(A)⊥ .
+We conclude that if A is informationally complete for the set of all pure states, then either
+dim S(A) = 8 or dim S(A) = 9. In the latter case A is informationally complete for all states.
+If dim S(A) = 8, then dim S(A)⊥ = 1 and S(A)⊥ is thus generated by a single selfadjoint
+8
+
+operator T . From Cor. 1 follows that A is informationally complete w.r.t. all pure states
+exactly when T is invertible.
+
+Proposition 5 shows how to construct POVMs that are informationally complete w.r.t.
+pure states for d = 3: fix any invertible selfadjoint operator T with tr [T ] = 0. Then the
+complement space is an operator system from which the sought POVM can be obtained as
+a spanning set (see the proof of Proposition 1).
+Remark 2 (Necessity of prior information). The characterization given in Proposition 5
+helps to illustrate one possible drawback of POVMs which are merely informationally complete w.r.t. to a subset of states: even if a POVM A can distinguish any pair of distinct
+pure states, it may not be capable of distinguishing pure states from mixed states. In other
+words, we may not be able to verify the premise from the measurement outcome statistics.
+To give an example, let A be a POVM in C3 with S(A)⊥ = {cT : c ∈ C} for some
+invertible selfadjoint operator T with tr [T ] = 0. Suppose T has a single positive eigenvalue
+(if not, take −T ). Let T = λ1 P1 − (λ2 P2 + λ3 P3 ), λj > 0, be the spectral decomposition of
+T into one-dimensional projections Pj . The POVM A cannot distinguish the pure state P1
+from the mixed state % = λ2 /λ1 P2 + λ3 /λ1 P3 . We conclude that by measuring A one cannot
+identify the pure state P1 from the measurement outcome statistics without making use of
+the prior knowledge that the state is pure.
+We already noted that Theorem 1 leads to the general upper bound m [P1 ] ≤ 4d − 5 albeit
+without yielding an explicit set of operators. Now, we give another proof of this result via
+a simple direct construction. The construction is inspired by a topological embedding given
+by James in [14]. Consider two types of matrices Xα and Yβ which we label by integers
+α =1, . . . , 2d − 2 and β = 1, . . . , 2d − 3 respectively. The Xα ’s are taken to be such that
+Xα kl = δk+l,α+1 , i.e., there are 1’s along the α’th anti-diagonal and zeroes elsewhere.
+The Yβ ’s are similarly defined with nonzero entries solely along the anti-diagonals, in this
+case Yβ kl = 0 unless k + l = β + 2. The entries are chosen such that the matrices are
+anti-symmetric with entries i below the diagonal. The constructed matrices thus have the
+following structure:
+
+
+
+
+−i
+1
+
+
+
+
+−i
+1
+
+
+
+
+.
+ , and Y ∼ 
+1
+i
+(2)
+X∼
+
+
+
+
+
+
+ i
+ 1
+Theorem 2 (Pure state informational completeness–explicit construction). The set {Sj } :=
+{Xα , Yβ } consisting of 4d − 5 selfadjoint operators is informationally complete w.r.t. the set
+of all pure states on Cd .
+Proof. Following [14] we use the following type of auxiliary matrices.  Consider a set of
+upper-triangular matrices {Cγ ∈ Cd×d }γ=2,...,2d which are such that Cγ kl = 0 if k + l > γ
+
+and Cγ kl 6= 0 if k + l = γ. We claim that for all vectors x, y ∈ Cd the following holds:
+if hx|Cγ |xi = hy|Cγ |yi for all γ ,
+iϕ
+
+then y = e x for some ϕ ∈ R .
+9
+
+(3)
+
+To prove this claim, assume that the
+ n’th component of x is the first with a non-zero entry
+xn 6= 0. Then hx|C2n |xi = C2n n,n |xn |2 which by the hypothesis in Eq.(3) implies that
+there is a ϕ ∈ R so that yl = eiϕ xl holds for all l ≤ n (since xl = yl = 0 for l < n and
+|xn | = |yn |). By induction we can now prove that the same proportionality has to hold for
+all other components. So assume for some m ≥ n that yl = eiϕ xl holds for all l ≤ m. Then
+for γ = m + n + 1
+X
+
+hx|Cγ |xi =
+Cγ ij x̄i xj
+(4)
+i+j≤γ
+
+=
+
+X
+
+Cγ n,m+1 eiϕ ȳn xm+1 +
+
+
+Cγ ij ȳi yj ,
+
+i+j≤m+n
+−iϕ
+
+where we replaced xl → e yl for all l ≤ m and exploited that Cγ is upper triangular and
+that xl = 0 for all l < n. Together with the hypothesis in Eq.(3) and the assumption that
+Cγ n,m+1 6= 0 this implies indeed that ym+1 = eiϕ xm+1 .
+We now exploit Eq.(3) for specific matrices which we construct as C2d = 1 and for γ =
+2, . . . , 2d − 1 as
+
+ δk+l,γ , k < l,
+
+1/2,
+k = l = γ/2
+Cγ kl =
+(5)
+ 0,
+otherwise.
+Note that Cγ = (Xγ−1 + iYγ−2 )/2 for γ = 3, . . . , 2d − 1 and C2 = X1 /2. Hence, if hx|Sj |xi =
+hy|Sj |yi for every j, then hx|Cγ |xi = hy|Cγ |yi for every γ = 2, . . . , 2d − 1. The remaining
+condition hx|C2d |xi = hy|C2d |yi holds due to kxk = kyk. Therefore it follows from Eq.(3)
+that the set {Sj } is informationally complete w.r.t. the set of all pure states.
+
+It is possible to slightly improve the upper bound m [P1 ] ≤ 4d − 5 at the cost of having to
+deal with a more complicated set of operators introduced in the work of Milgram [15]:
+Theorem 3 (Pure state informational completeness – improved bound). Let α denote the
+number of 1’s in the binary expansion of d − 1. There exists a collection of m selfadjoint
+operators which is informationally complete w.r.t. pure states in Cd , if
+
+4d − 3 − α for odd d,
+m=
+(6)
+4d − 4 − α for even d ≥ 4.
+For odd d this upper bound can be worse than the previously derived 4d − 5, but for most
+dimensions it is below 4d − 5. Notice that α satisfies 1 ≤ α ≤ log2 (d). We will see later that
+this improvement is, in fact, nearly optimal. With this refined upper bound we can calculate
+the exact value of m [P1 ] for small dimensions d in Sec. 4.2.
+Proof. The construction of the operators is based on the work of Milgram [15]. We will only
+argue why this corresponds to a proper measurement scheme rather than reproducing the
+rather cumbersome construction.
+For m as in the proposition, Milgram constructed a set of m bilinear maps, i.e., matrices
+Aj ∈ Cd×d , j = 1, . . . m which have the following properties:
+(i) Vanishing real inner product in the sense that for all x ∈ Cd we have hx, Aj xiR = 0
+for the real inner product hx, yiR := 21 (hx, yi + hx, yi). That is, each Aj has to be skewsymmetric w.r.t. the real inner product and thus anti-selfadjoint w.r.t. to the standard
+10
+
+complex inner product, i.e., A†j = −Aj . In order to see the latter, note that every matrix A
+can be written as a sum A = As +Aa , where As = 12 (A+A† ) is selfadjoint and Aa = 12 (A−A† )
+is anti-selfadjoint. For each x ∈ Cd , we see that hx, As xi is real and hx, Aa xi is imaginary.
+Therefore, the condition hx, AxiR = 0 for all x ∈ Cd is equivalent to A = Aa .
+(ii) Completeness. We can define matrices Tj = iAj , which according to (i) are selfadjoint,
+and as noted by Mukherjee [16] such that the map f : Cd → Rm defined via f (x)j = hx, Tj xi
+has the property that f (x) = f (y) implies that x is proportional to y.
+The set of m selfadjoint matrices Tj therefore leads to a measurement scheme which is
+informationally complete w.r.t. the set of pure states.
+
+3.3. Generic bounds depending on fractal dimension. In this part we will discuss
+general upper bounds on m [P] which depend only on the dimensionality of P. To this end,
+it is useful to regard any measurement scheme as a linear map between real Euclidean vector
+2
+spaces. More precisely, we identify the set of selfadjoint operators on Cd with Rd and the
+2
+set of m-tuples of selfadjoint operators in L(Cd ) as linear maps from Rd into Rm .
+Let us assume that P is a closed subset of S(H). Then P can be identified with a compact
+2
+subset of Rd . The Minkowski dimension (also called box dimension) D(P) of P is obtained
+by considering the minimal number N (P) of -balls needed to cover P and taking the limit
+
+log N (P)
+D(P) := lim sup
+.
+log(1/)
+→0
+For instance, if P is a smooth manifold of real dimension d(P), then D(P) = d(P).
+By Mané’s theorem [17, 18] for a compact set P almost any (in the Lebesgue measure
+2
+sense) linear map Λ from Rd into Rm is injective on P if m > 2D(P). The injectivity of Λ
+is clearly equivalent to the property that the corresponding set of m selfadjoint operators is
+informational complete w.r.t. P. Hence, we conclude with the following result.
+Theorem 4 (Informational completeness of generic measurements). Let P ⊆ S(H) be a
+closed subset of the set of density matrices with Minkowski dimension D(P). Then almost
+any (in the Lebesgue measure sense) collection of m > 2D(P) selfadjoint operators is informationally complete w.r.t. P. In particular, m [P] ≤ 2D(P) + 1.
+Remark 3. In principle, this bound can be refined to m > δP−P , where δP−P is the Hausdorff
+dimension of the set P − P := {%1 − %2 |%i ∈ P} [19]. This bound is generally better since
+δP−P ≤ D(P − P) ≤ 2D(P), but it may be more difficult to handle. We also mention that
+for the inverse mappings Hölder continuity can be proven and the respective constants can
+be bounded [20, 18].
+Let us apply Theorem 4 to the case of pure states. This is a smooth manifold of real
+dimension 2d − 2, hence D(P1 ) = 2d − 2. Thus, almost any collection of 4d − 3 selfadjoint
+operators is informationally complete w.r.t. pure states.
+A related example for which it might be difficult to obtain good bounds by other means
+is the set of depolarized pure states. Let σ ∈ S(Cd ) be any mixed state and define Pσ :=
+{% ∈ S(Cd )|% ∈ λσ + (1 − λ)P1 , λ ∈ [0, 1]}. Then D(Pσ ) = D(P1 ) + 1 so that almost any
+set of 4d − 1 selfadjoint operators is informationally complete w.r.t. Pσ .
+11
+
+4. Lower bounds
+The main idea which in this section provides lower bounds on m is that an informationally
+complete measurement preserves the topology of P when we regard the measurement scheme
+as a mapping from P into the real vector space Rm corresponding to measurement outcomes
+or probabilities. More precisely, on its image in Rm this map has to be a homeomorphism
+or, with some additional assumptions, a diffeomorphism. For various manifolds P the existence of such maps, i.e., the possibility of a (differential) topological embedding into Rm
+is well studied and allows us to translate non-embedding results into lower bounds on m.
+Fortunately, in some cases of interest these bounds are very close to or even match the upper
+bounds obtained in the previous section.
+4.1. Measurements as homeomorphism. As before we will identify the set of selfadjoint
+2
+operators on Cd with Rd . In this way, we can regard the set S(H) of all states as well as any
+2
+of its closed subsets P ⊆ S(H) as a compact subset of Rd from which it inherits a natural
+topology.
+Let A be a POVM with m + 1 outcomes. This induces a map
+hA : S(H) → Rm ,
+
+hA (%) := (tr [%A1 ] , . . . , tr [%Am ]) ,
+
+(7)
+
+which is injective as a map from P iff A is informationally complete w.r.t. P. With a slight
+2
+abuse of notation we write hA for the map from P as well as for the extended map from Rd .
+Proposition 6 (Informational completeness and topological embeddings). Let P ⊆ S(H)
+be a closed subset. A POVM A is informationally complete w.r.t. P iff the map hA is a
+topological embedding of P into Rm .
+Proof. By definition a topological embedding is an injective continuous map which has a
+continuous inverse on its image, i.e., a homeomorphism onto its image. So injectivity of hA
+and thus informational completeness of A is implied by hA being a topological embedding.
+2
+For the converse note that hA is linear on Rd and thus continuous. Moreover, by assumption
+hA : P → hA (P) is a continuous bijection and as such has a continuous inverse since P is
+compact.
+
+The usefulness of Proposition 6 is that it gives a method to derive a lower bound for m [P].
+If we know that P does not admit a topological embedding into Rm , then m [P] > m.
+Remark 4 (Pure qubit states revisited). As a simple demonstration of Proposition 6, let
+us consider the subset of all pure qubit states. This subset is homeomorphic to the unit
+sphere S2 ⊂ R3 . Hence, any POVM with 3 outcomes defines a continuous map from S2
+into R2 . A measurement separating all pairs of distinct pure states has to map different
+initial states (=points on the sphere) to different points in R2 . A discontinuous mapping
+(option (b) in Fig.1) cannot arise from a measurement. Every continuous map into the plane,
+however, necessarily identifies different points of the sphere (option (a) in Fig.1). In fact,
+by the Borsuk-Ulam theorem every continuous map from Sn−1 into Rn maps some pair of
+antipodal points to the same point. Consequently, we recover the fact that any pure state
+informationally complete POVM on a qubit must have more than 3 outcomes.
+Remark 5 (Measurements on several copies). Although we do not discuss this scenario in
+other parts of this work, let us mention that Proposition 6 holds as well if we allow global
+12
+
+a)
+
+b)
+
+Figure 1. A mapping from the sphere S2 ⊂ R3 to the plane R2 is either (a)
+not injective, or (b) not continuous. When regarding the sphere as the manifold
+of pure qubit states and the mapping as a measurement with 3 outcomes (of
+which only two can have independent probabilities), this simple picture implies
+that a pure state informationally complete measurement requires 4 outcomes.
+measurements on multiple copies, i.e., if we replace % by %⊗n for some n ∈ N. The map hA
+then becomes non-linear but it is evidently still continuous, which is all we need. In this
+way, also the aforementioned qubit results generalizes to the multiple copy case.
+By a surface we mean a 2-dimensional topological manifold, i.e., a topological space with
+the property that every point has a neighborhood which is homeomorphic to an open subset
+of R2 . A surface is orientable or non-orientable. (We recall that a possible characterization
+of this distinction is that a surface is non-orientable if and only if it contains a homeomorphic
+image of the Möbius strip.)
+Corollary 2 (2-manifolds). If P ⊂ S(H) is a closed surface without boundary, then m [P] ≥
+3. Moreover, if P is non-orientable in addition, then m [P] ≥ 4.
+Proof. This follows from Prop.6 by noting that (i) a compact surface without boundary
+cannot be embedded into R2 (where any compact set does have a boundary) and (ii) by the
+classification of surfaces, non-orientability does not permit an embedding into R3 .
+
+We note that this type of purely topological reasoning cannot give better lower bounds
+since by Whitney’s embedding theorem every surface can be embedded in R4 [21].
+As an application of Corollary 2, let us consider the set of pure states in C3 with real amplitudes. That is, we fix an orthonormal basis {ϕj }3j=1 and the pure states under investigation
+P
+correspond to the vectors ψ = 3j=1 rj ϕj , rj ∈ R.
+Corollary 3 (Pure states with real amplitudes in C3 ). Let P ⊂ S(C3 ) be the set of pure
+states with real amplitudes w.r.t. a fixed basis in C3 . Then m [P] = 4.
+Proof. Due to normalization every state in P can be represented by a unit vector x ∈ S2 .
+Since x and −x, however, represent the same state, we have to identify antipodes so that P
+is homeomorphic with RP2 , the real projective plane. Since RP2 is non-orientable, it follows
+from Cor. 2 that m [RP2 ] ≥ 4. In order to see that in fact m [RP2 ] = 4 consider the map
+x 7→ (x1 x2 , x2 x3 , x3 x1 , x21 − x22 ). This is a topological embedding of RP2 in R4 which can
+13
+
+Figure 2. The Roman surface is a self-intersecting surface in R3 obtained
+by a mapping from the real projective plane RP2 . In our context it arises
+when the manifold of three-dimensional real, pure states is mapped onto the
+expectation values of three observables. Since the manifold is not orientable,
+every three-outcome measurement has to be non-injective—here reflected by
+the self-intersections of the surface.
+be realized by a measurement scheme; the four components are expectation values of the
+selfadjoint matrices (written in the fixed orthonormal basis {ϕj }3j=1 )
+
+
+
+
+
+
+
+
+1 0 0
+0 1 0
+0 0 0
+0 0 1
+1
+1 0 0 , 12 0 0 1 , 12 0 0 0 , 0 −1 0 ,
+(8)
+2
+0 0 0
+0 0 0
+0 1 0
+1 0 0
+respectively.
+
+
+
+Remark 6 (Roman surface). The first three matrices in (8) give rise to measurement results
+which form the Roman surface displayed in Fig.2. The failure of informational completeness
+(due to disregarding the necessary fourth measurement) is reflected by self-intersections of
+the surface.
+4.2. Measurements as diffeomorphisms. Manifolds of interest in quantum tomography
+often have a differentiable structure – they are smooth manifolds. In such a case we may
+resort to differential topology, which imposes more restrictive conditions on the existence of
+smooth embeddings. Before we apply these conditions to the concrete cases of pure states
+and states with general rank constraints we provide some general background.
+Suppose that P is a smooth manifold. A smooth embedding f of P into Rm is a smooth
+map which is a topological embedding (i.e. homeomorphism onto its image) and has the
+property that the derivative of f is everywhere injective. Although for most smooth manifolds
+the minimal embedding dimension m is not known exactly, quite narrow intervals have been
+determined for many cases of interest (see [22, 23] for an overview). One tool to derive
+14
+
+lower bounds on the minimal embedding dimension m is Chern’s result [24] that a smooth
+embedding into Rm requires that the dual Stiefel-Whitney classes vanish, i.e., W̄ (P)i = 0
+for all i ≥ m − D(P). Other bounds can be obtained from an index theorem due to Atiyah
+and Hirzebruch [25] and similar ideas [26, 27]. On the positive side a general upper bound
+is due to Whitney [21] who showed that a smooth embedding P → Rm always exists if
+m ≥ 2D(P) (actually m ≥ 2D(P) − 1 unless m is a power of 2). Whitney’s bound is known
+to be optimal, i.e., in the worst case the dimension of the Euclidean space has to be twice
+the dimension of the manifold.
+Again, for a POVM A with m + 1 outcomes, we denote by hA : S(H) → Rm the induced
+mapping defined in Eq.(7). In order to apply the known results on the lower bounds on
+dimensions for smooth embeddings, we have to show that for a P-informationally complete
+POVM A, the related map hA : P → hA (P) is a diffeomorphism. In Subsection 4.1 we saw
+already that it is a homeomorphism.
+2
+Throughout we will suppose that P is a compact embedded submanifold of Rd where we
+identify the latter with the space of selfadjoint matrices in Cd×d . With a slight abuse of
+2
+notation we will write P for both, the manifold and its inclusion in Rd . We denote by Tp (P)
+the tangent space of P at p ∈ P and by h∗ : Tp (P) → ThA (p) hA (P) the derivative, which
+is a linear map between the tangent spaces (sometimes call pushforward). The cone defined
+by
+2
+
+∆(P) := {X ∈ Rd |X = λ(M1 − M2 ) for some Mi ∈ P, λ > 0} .
+will play an important role in the following.
+2
+
+Theorem 5 (Smooth embeddings). Let P be a compact embedded submanifold of Rd ,
+where the latter is identified with the space of selfadjoint matrices in Cd×d . Suppose that
+hA : P → Rm is a mapping of the form in Eq.(7). Then hA (P) is a smooth embedding of P
+in Rm if hA is injective on P and for all p ∈ P the following inclusion holds:
+Tp (P) ⊆ ∆(P).
+
+(9)
+
+Proof. To show that hA is a smooth embedding we need to prove (i) that it is smooth, which
+follows from linearity, (ii) that it is a topological embedding, which follows from the assumed
+injectivity and Prop. 6 and (iii) that it has an injective derivative everywhere.
+2
+Due to the linearity of hA on Rd we have h∗ = hA but we have to be careful with the
+domains in order to argue that the injectivity of hA (as a mapping from P) implies the
+injectivity of h∗ (as a set of mappings from Tp (P) for any p ∈ P). By assumption, for
+any p ∈ P and X ∈ Tp (P) we have X ∈ ∆(P). Then indeed h∗ (X) = 0 together with the
+injectivity of hA implies X = 0 since h∗ (X) = λ h(M1 )−h(M2 ) is zero only if M1 = M2 . 
+We will now prove the inclusion (9) for the subset of states in S(Cd ) which are proportional
+to a projection of rank r ≤ d, i.e., states which are maximally mixed within a subspace of
+dimension r. This set forms a smooth manifold of real dimension 2r(d−r) which is isomorphic
+to the complex Grassmannian manifold G(r, d − r) [28]. G(1, d − 1) is the set of pure states.
+Lemma 1. The inclusion Tp (P) ⊆ ∆(P) holds for all p ∈ P if P is the complex Grassmannian manifold G(r, d − r) understood as the submanifold in the space of d × d selfadjoint
+matrices which consists of all orthogonal projections of rank r.
+15
+
+Proof. Let us first identify the tangent space at an arbitrary point P ∈ P which is now a
+selfadjoint projection with tr [P ] = r. Considering a curve within P through P given by the
+unitary orbit c(t) := eiHt P e−iHt for some selfadjoint matrix H and t ∈ R. The derivative
+∂t c(t) t=0 = i[H, P ]
+is an element of Tp (P) and in fact, such derivatives span the entire tangent space
+
+Tp (P) = X = X † |X = i[H, P ] for some H = H † .
+
+(10)
+
+In order to see this we have to show that they span a vector space which has the same
+dimension as the manifold (for which D(P) = 2r(d − r)). To this end, note that there is a
+one-to-one relation between commutators and block off-diagonal matrices in the sense that
+we can always write
+
+
+0 C
+i[H, P ] =
+, C ∈ Cr×(d−r) ,
+(11)
+C† 0
+in the basis where P = 1 ⊕ 0. So the dimensions match, which verifies Eq.(10).
+In a suitable basis any element X ∈ TP (P) is such that
+" r 
+#
+M 0 ci 
+X=
+⊕ 0d−2r , ci ≥ 0,
+ci 0
+
+(12)
+
+i=1
+
+since Eq.(11) allows us to work with the singular values {ci } of C by transforming X 7→
+(U ⊕ V )X(U ⊕ V )† with appropriate unitaries U and V . Setting λ := maxi ci equal to
+the operator norm of X we complete the proof if we show that every 2 × 2 matrix of the
+form cσx with c ∈ [0, 1] is a difference of two projections. This can seen to be true by
+taking
+√ the difference of two pure qubit states whose Bloch vectors are parameterized by
+(c, ± 1 − c2 , 0).
+
+A special case is the 2d − 2 dimensional manifold of pure states in Cd which can be
+identified with the complex projective space CPd−1 . The map from CPd−1 to selfadjoint
+rank-one projections is itself a smooth embedding. This together with Theorem 5 and the
+above Lemma implies that non-embedding results for CPd−1 provide lower bounds on m.
+The probably best non-embedding result in this case is by Mayer [26] from which we now
+obtain the following ([26], Sec. 4.6):
+Theorem 6 (Pure state informational completeness – lower bound). Informational completeness for the set of pure states in Cd requires
+
+∀d > 1,
+ 2D − 2α
+2D − 2α + 2 d odd, and α = 3mod4
+m>
+(13)
+
+2D − 2α + 1 d odd, and α = 2mod4,
+where α denotes the number of 1’s in the binary expansion of d − 1 and D = 2d − 2 is the
+real dimension of the manifold.
+If we now combine this non-embedding result with the upper bounds discussed in Subsection 3.2, we obtain a fairly comprehensive picture on the minimal number of measurements
+required to identify an element of the set of pure states. The bounds for the minimal number
+for the dimensions 2 − 10 are summarized in the table below.
+16
+
+d 4d − 5 m [P1 ]
+2
+3
+3
+3
+7
+7
+4
+11
+9 or 10
+5
+15
+15
+6
+19
+17 or 18
+7
+23
+22 or 23
+8
+27
+23 – 25
+9
+31
+31
+10
+35
+33 or 34
+Figure 3. The bounds for the minimal number of operators for the dimensions 2 − 10.
+For all dimensions d we can say that the difference between the upper and lower bounds
+is at most log2 (d), and that the minimal number differs from the best affine upper bound
+4d − 5 by at most 2 log2 (d). The lower and upper bounds up to d = 30 are presented in
+Fig.4.
+Remark 7 (Non-embedding results for Grassmannian manifolds). For the 2r(d − r) dimensional complex Grasmannian manifold G(r, d − r), i.e., states which are maximally mixed
+within a subspace of dimension r, again Theorem 5 and the subsequent Lemma assert that
+non-embedding results carry over to lower bounds on m. From [27] we obtain a bound for
+embeddings G(r, d − r) → Rm in
+P the form of Eq.(13) where D has to be set to D = 2r(d − r)
+and α has to be replaced by rj=1 β(d − j) − β(j − 1) where β(n) is the number of ones
+in the binary expansion of n. For r = 1 this coincides with the aforementioned bound for
+pure states. Note that this provides a lower bound for informationally complete measurement schemes w.r.t. all sets which includes such a “Grassmannian manifold”, like the set of
+density matrices with rank bounded by r.
+5. Summary
+How many measurement outcomes (i.e., POVM elements) are minimally needed in order
+to identify all quantum states from a given set? We have shown on the one hand that if
+the set is a manifold, then topological obstructions can increase the number of required
+measurements by a factor of two over the dimensionality of the manifold. On the other
+hand we have seen that this factor of two is sufficient even in a more general context where
+the considered set is not necessarily a manifold and its dimensionality is understood as its
+Minkowski dimension.
+We have considered two different types of examples: 2-manifolds, where (non-)orientability
+plays an important role, and Grassmannian manifolds, which contain the set of all pure states
+as a particular instance.
+For the latter case we have shown that upper and lower bounds—both obtained via topological embeddings—essentially match. In fact, they never differ by more than log2 (d). To
+be more precise, their difference is strictly less than the number of ones appearing in the
+binary expansion of d − 1.
+17
+
+m
+100
+80
+60
+40
+20
+5
+
+10
+
+15
+
+20
+
+25
+
+30
+
+d
+
+Figure 4. The derived upper (blue) and lower (red) bounds for the minimal
+number m for which informational completeness for pure states in Cd can be
+achieved. Note that the bounds differ by at most 3 until d = 30. The slope of
+the best affine upper bound is exactly 4.
+Points which are beyond the present work, albeit obviously of practical relevance, are the
+inversion algorithm and issues of robustness and certifiability. For instance, we do not know
+whether in the pure state case m ∼ 4d can be achieved in a way such that (i) the inversion is
+algorithmically efficient and (ii) the validity of the assumption behind the prior information
+is certifiable.
+Acknowledgements
+We thank Claudio Carmeli for pointing out an error in the earlier version of Theorem 3.
+MMW was supported by the EU-STREP projects COQUIT and QUEVADIS and the
+Alfried Krupp von Bohlen und Halbach-Stiftung. TH was supported by the Emil Aaltonen
+Foundation, Alfred Kordelin Foundation and Academy of Finland (grant no. 1381359). TH
+and MMW are both grateful for the hospitality and the inspiring working environment at
+the Institut Mittag-Leffler in Stockholm, where this work was partly done.
+References
+[1] S. Weigert. Pauli problem for a spin of arbitrary length: A simple method to determine its wave function.
+Phys. Rev. A, 45:7688–7696, 1992.
+[2] J.-P. Amiet and S. Weigert. Reconstructing a pure state of a spin s through three Stern-Gerlach measurements. J. Phys. A, 32:2777–2784, 1999.
+[3] J.-P. Amiet and S. Weigert. Reconstructing the density matrix of a spin s through Stern-Gerlach measurements. II. J. Phys. A, 32:L269–L274, 1999.
+[4] J. Finkelstein. Pure-state informationally complete and “really” complete measurements. Phys. Rev. A,
+70:052107, 2004.
+[5] S. Flammia, A. Silberfarb, and C. Caves. Minimal informationally complete measurements for pure
+states. Found. Phys., 35:1985–2006, 2005.
+18
+
+[6] D. Gross, Y.-K. Liu, S.T. Flammia, S. Becker, and J. Eisert. Quantum state tomography via compressed
+sensing. Phys. Rev. Lett., 105:150401, 2010.
+[7] A.S. Holevo. Probabilistic and Statistical Aspects of Quantum Theory. North-Holland Publishing Co.,
+Amsterdam, 1982.
+[8] P. Busch, M. Grabowski, and P.J. Lahti. Operational Quantum Physics. Springer-Verlag, Berlin, 1997.
+second corrected printing.
+[9] E. Prugovečki. Information-theoretical aspects of quantum measurements. Int. J. Theor. Phys., 16:321–
+331, 1977.
+[10] P. Busch. Informationally complete sets of physical quantities. Internat. J. Theoret. Phys., 30(9):1217–
+1227, 1991.
+[11] C.M. Caves, C.A. Fuchs, and R. Schack. Unknown quantum states: the quantum de Finetti representation. J. Math. Phys., 43:4537–4559, 2002.
+[12] T. Cubitt, A. Montanaro, and A. Winter. On the dimension of subspaces with bounded Schmidt rank.
+J. Math. Phys., 49:022107, 2008.
+[13] S.M. Fallat. Bidiagonal factorizations of totally nonnegative matrices. Amer. Math. Monthly, 108:697–
+712, 2001.
+[14] I.M. James. Some embeddings of projective spaces. Proc. Cambridge Philos. Soc., 55:294–298, 1959.
+[15] R.J. Milgram. Immersing projective spaces. Ann. of Math. (2), 85:473–482, 1967.
+[16] A. Mukherjee. Embedding complex projective spaces in Euclidean space. Bull. London Math. Soc.,
+13:323–324, 1981.
+[17] R. Mañé. On the dimension of the compact invariant sets of certain nonlinear maps. In Dynamical
+systems and turbulence, volume 898 of Lecture Notes in Math., pages 230–242. Springer, 1981.
+[18] B.R. Hunt and V.Y. Kaloshin. Regularity of embeddings of infinite-dimensional fractal sets into finitedimensional spaces. Nonlinearity, 12:1263–1275, 1999.
+[19] J.C. Robinson. Linear embeddings of finite-dimensional subsets of Banach spaces into Euclidean spaces.
+Nonlinearity, 22:711–728, 2009.
+[20] A. Ben-Artzi, A. Eden, C. Foias, and B. Nicolaenko. Hölder continuity for the inverse of Mañé’s projection. J. Math. Anal. Appl., 178:22–29, 1993.
+[21] H. Whitney. The self-intersections of a smooth n-manifold in 2n-space. Ann. of Math., 45:220–246, 1944.
+[22] I.M. James. Euclidean models of projective spaces. Bull. London Math. Soc., 3:257–276, 1971.
+[23] M. Adachi. Embeddings and immersions, volume 124 of Translations of Mathematical Monographs.
+American Mathematical Society, Providence, RI, 1993. Translated from the 1984 Japanese original by
+Kiki Hudson.
+[24] S. Chern. On the multiplication in the characteristic ring of a sphere bundle. Ann. of Math., 49:362–372,
+1948.
+[25] M.F. Atiyah and F. Hirzebruch. Quelques théorèmes de non-plongement pour les variétés différentiables.
+Bull. Soc. Math. France, 87:383–396, 1959.
+[26] K.H. Mayer. Elliptische Differentialoperatoren und Ganzzahligkeitssätze für charakteristische Zahlen.
+Topology, 4:295–313, 1965.
+[27] T. Sugawara. Nonimmersion and nonembedding theorems for complex Grassmann manifolds. Proc.
+Japan Acad. Ser. A Math. Sci., 55:59–64, 1979.
+[28] I. Dimitrić. A note on equivariant embeddings of Grassmannians. Publ. Inst. Math. (Beograd), 59:131–
+137, 1996.
+] Turku Centre for Quantum Physics, Department of Physics and Astronomy, University
+of Turku, Finland. Email: teiko.heinosaari@utu.fi.
+ Department of Information Engineering, University of Padova, Via Gradenigo 6/B,
+35131 Padova, Italy. Email: mazzarella@dei.unipd.it.
+‡ Department of Mathematics, Technische Universität München, 85748 Garching, Germany. Email: wolf@ma.tum.de.
+
+19
+
+

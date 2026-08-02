@@ -1,0 +1,12 @@
+{
+  "name": "chi0_empty_d7",
+  "d": 7,
+  "blocks": [
+    {"rho": "1", "samples": [-1, 7, 3, -8, 1, -7, 5, -2, -6]},
+    {"rho": "2", "samples": [4]}
+  ],
+  "expected_E": ["43316", "-46405", "3183", "-95", "1"],
+  "expected_mu": [2, 1, 1],
+  "expected_chi": 0,
+  "expected_gr24_discriminant": "-2574144"
+}

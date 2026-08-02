@@ -1,0 +1,2038 @@
+{
+  "status": "EXACT_COMBINATORIAL_CHECK_PASSED",
+  "dmax": 256,
+  "rows": [
+    {
+      "d": 3,
+      "dimension": 2,
+      "height": 2,
+      "required_bivector_rank": 3,
+      "first_zero_power": 3,
+      "n_fitting_shapes_at_first_zero": 0
+    },
+    {
+      "d": 4,
+      "dimension": 4,
+      "height": 2,
+      "required_bivector_rank": 3,
+      "first_zero_power": 3,
+      "n_fitting_shapes_at_first_zero": 1
+    },
+    {
+      "d": 5,
+      "dimension": 6,
+      "height": 6,
+      "required_bivector_rank": 7,
+      "first_zero_power": 7,
+      "n_fitting_shapes_at_first_zero": 0
+    },
+    {
+      "d": 6,
+      "dimension": 8,
+      "height": 6,
+      "required_bivector_rank": 7,
+      "first_zero_power": 7,
+      "n_fitting_shapes_at_first_zero": 1
+    },
+    {
+      "d": 7,
+      "dimension": 10,
+      "height": 6,
+      "required_bivector_rank": 7,
+      "first_zero_power": 7,
+      "n_fitting_shapes_at_first_zero": 2
+    },
+    {
+      "d": 8,
+      "dimension": 12,
+      "height": 6,
+      "required_bivector_rank": 7,
+      "first_zero_power": 7,
+      "n_fitting_shapes_at_first_zero": 3
+    },
+    {
+      "d": 9,
+      "dimension": 14,
+      "height": 14,
+      "required_bivector_rank": 15,
+      "first_zero_power": 15,
+      "n_fitting_shapes_at_first_zero": 0
+    },
+    {
+      "d": 10,
+      "dimension": 16,
+      "height": 14,
+      "required_bivector_rank": 15,
+      "first_zero_power": 15,
+      "n_fitting_shapes_at_first_zero": 1
+    },
+    {
+      "d": 11,
+      "dimension": 18,
+      "height": 14,
+      "required_bivector_rank": 15,
+      "first_zero_power": 15,
+      "n_fitting_shapes_at_first_zero": 2
+    },
+    {
+      "d": 12,
+      "dimension": 20,
+      "height": 14,
+      "required_bivector_rank": 15,
+      "first_zero_power": 15,
+      "n_fitting_shapes_at_first_zero": 3
+    },
+    {
+      "d": 13,
+      "dimension": 22,
+      "height": 14,
+      "required_bivector_rank": 15,
+      "first_zero_power": 15,
+      "n_fitting_shapes_at_first_zero": 4
+    },
+    {
+      "d": 14,
+      "dimension": 24,
+      "height": 14,
+      "required_bivector_rank": 15,
+      "first_zero_power": 15,
+      "n_fitting_shapes_at_first_zero": 5
+    },
+    {
+      "d": 15,
+      "dimension": 26,
+      "height": 14,
+      "required_bivector_rank": 15,
+      "first_zero_power": 15,
+      "n_fitting_shapes_at_first_zero": 6
+    },
+    {
+      "d": 16,
+      "dimension": 28,
+      "height": 14,
+      "required_bivector_rank": 15,
+      "first_zero_power": 15,
+      "n_fitting_shapes_at_first_zero": 7
+    },
+    {
+      "d": 17,
+      "dimension": 30,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 0
+    },
+    {
+      "d": 18,
+      "dimension": 32,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 1
+    },
+    {
+      "d": 19,
+      "dimension": 34,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 2
+    },
+    {
+      "d": 20,
+      "dimension": 36,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 3
+    },
+    {
+      "d": 21,
+      "dimension": 38,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 4
+    },
+    {
+      "d": 22,
+      "dimension": 40,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 5
+    },
+    {
+      "d": 23,
+      "dimension": 42,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 6
+    },
+    {
+      "d": 24,
+      "dimension": 44,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 7
+    },
+    {
+      "d": 25,
+      "dimension": 46,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 8
+    },
+    {
+      "d": 26,
+      "dimension": 48,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 9
+    },
+    {
+      "d": 27,
+      "dimension": 50,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 10
+    },
+    {
+      "d": 28,
+      "dimension": 52,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 11
+    },
+    {
+      "d": 29,
+      "dimension": 54,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 12
+    },
+    {
+      "d": 30,
+      "dimension": 56,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 13
+    },
+    {
+      "d": 31,
+      "dimension": 58,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 14
+    },
+    {
+      "d": 32,
+      "dimension": 60,
+      "height": 30,
+      "required_bivector_rank": 31,
+      "first_zero_power": 31,
+      "n_fitting_shapes_at_first_zero": 15
+    },
+    {
+      "d": 33,
+      "dimension": 62,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 0
+    },
+    {
+      "d": 34,
+      "dimension": 64,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 1
+    },
+    {
+      "d": 35,
+      "dimension": 66,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 2
+    },
+    {
+      "d": 36,
+      "dimension": 68,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 3
+    },
+    {
+      "d": 37,
+      "dimension": 70,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 4
+    },
+    {
+      "d": 38,
+      "dimension": 72,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 5
+    },
+    {
+      "d": 39,
+      "dimension": 74,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 6
+    },
+    {
+      "d": 40,
+      "dimension": 76,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 7
+    },
+    {
+      "d": 41,
+      "dimension": 78,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 8
+    },
+    {
+      "d": 42,
+      "dimension": 80,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 9
+    },
+    {
+      "d": 43,
+      "dimension": 82,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 10
+    },
+    {
+      "d": 44,
+      "dimension": 84,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 11
+    },
+    {
+      "d": 45,
+      "dimension": 86,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 12
+    },
+    {
+      "d": 46,
+      "dimension": 88,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 13
+    },
+    {
+      "d": 47,
+      "dimension": 90,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 14
+    },
+    {
+      "d": 48,
+      "dimension": 92,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 15
+    },
+    {
+      "d": 49,
+      "dimension": 94,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 16
+    },
+    {
+      "d": 50,
+      "dimension": 96,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 17
+    },
+    {
+      "d": 51,
+      "dimension": 98,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 18
+    },
+    {
+      "d": 52,
+      "dimension": 100,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 19
+    },
+    {
+      "d": 53,
+      "dimension": 102,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 20
+    },
+    {
+      "d": 54,
+      "dimension": 104,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 21
+    },
+    {
+      "d": 55,
+      "dimension": 106,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 22
+    },
+    {
+      "d": 56,
+      "dimension": 108,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 23
+    },
+    {
+      "d": 57,
+      "dimension": 110,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 24
+    },
+    {
+      "d": 58,
+      "dimension": 112,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 25
+    },
+    {
+      "d": 59,
+      "dimension": 114,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 26
+    },
+    {
+      "d": 60,
+      "dimension": 116,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 27
+    },
+    {
+      "d": 61,
+      "dimension": 118,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 28
+    },
+    {
+      "d": 62,
+      "dimension": 120,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 29
+    },
+    {
+      "d": 63,
+      "dimension": 122,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 30
+    },
+    {
+      "d": 64,
+      "dimension": 124,
+      "height": 62,
+      "required_bivector_rank": 63,
+      "first_zero_power": 63,
+      "n_fitting_shapes_at_first_zero": 31
+    },
+    {
+      "d": 65,
+      "dimension": 126,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 0
+    },
+    {
+      "d": 66,
+      "dimension": 128,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 1
+    },
+    {
+      "d": 67,
+      "dimension": 130,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 2
+    },
+    {
+      "d": 68,
+      "dimension": 132,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 3
+    },
+    {
+      "d": 69,
+      "dimension": 134,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 4
+    },
+    {
+      "d": 70,
+      "dimension": 136,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 5
+    },
+    {
+      "d": 71,
+      "dimension": 138,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 6
+    },
+    {
+      "d": 72,
+      "dimension": 140,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 7
+    },
+    {
+      "d": 73,
+      "dimension": 142,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 8
+    },
+    {
+      "d": 74,
+      "dimension": 144,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 9
+    },
+    {
+      "d": 75,
+      "dimension": 146,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 10
+    },
+    {
+      "d": 76,
+      "dimension": 148,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 11
+    },
+    {
+      "d": 77,
+      "dimension": 150,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 12
+    },
+    {
+      "d": 78,
+      "dimension": 152,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 13
+    },
+    {
+      "d": 79,
+      "dimension": 154,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 14
+    },
+    {
+      "d": 80,
+      "dimension": 156,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 15
+    },
+    {
+      "d": 81,
+      "dimension": 158,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 16
+    },
+    {
+      "d": 82,
+      "dimension": 160,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 17
+    },
+    {
+      "d": 83,
+      "dimension": 162,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 18
+    },
+    {
+      "d": 84,
+      "dimension": 164,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 19
+    },
+    {
+      "d": 85,
+      "dimension": 166,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 20
+    },
+    {
+      "d": 86,
+      "dimension": 168,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 21
+    },
+    {
+      "d": 87,
+      "dimension": 170,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 22
+    },
+    {
+      "d": 88,
+      "dimension": 172,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 23
+    },
+    {
+      "d": 89,
+      "dimension": 174,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 24
+    },
+    {
+      "d": 90,
+      "dimension": 176,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 25
+    },
+    {
+      "d": 91,
+      "dimension": 178,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 26
+    },
+    {
+      "d": 92,
+      "dimension": 180,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 27
+    },
+    {
+      "d": 93,
+      "dimension": 182,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 28
+    },
+    {
+      "d": 94,
+      "dimension": 184,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 29
+    },
+    {
+      "d": 95,
+      "dimension": 186,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 30
+    },
+    {
+      "d": 96,
+      "dimension": 188,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 31
+    },
+    {
+      "d": 97,
+      "dimension": 190,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 32
+    },
+    {
+      "d": 98,
+      "dimension": 192,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 33
+    },
+    {
+      "d": 99,
+      "dimension": 194,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 34
+    },
+    {
+      "d": 100,
+      "dimension": 196,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 35
+    },
+    {
+      "d": 101,
+      "dimension": 198,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 36
+    },
+    {
+      "d": 102,
+      "dimension": 200,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 37
+    },
+    {
+      "d": 103,
+      "dimension": 202,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 38
+    },
+    {
+      "d": 104,
+      "dimension": 204,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 39
+    },
+    {
+      "d": 105,
+      "dimension": 206,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 40
+    },
+    {
+      "d": 106,
+      "dimension": 208,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 41
+    },
+    {
+      "d": 107,
+      "dimension": 210,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 42
+    },
+    {
+      "d": 108,
+      "dimension": 212,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 43
+    },
+    {
+      "d": 109,
+      "dimension": 214,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 44
+    },
+    {
+      "d": 110,
+      "dimension": 216,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 45
+    },
+    {
+      "d": 111,
+      "dimension": 218,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 46
+    },
+    {
+      "d": 112,
+      "dimension": 220,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 47
+    },
+    {
+      "d": 113,
+      "dimension": 222,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 48
+    },
+    {
+      "d": 114,
+      "dimension": 224,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 49
+    },
+    {
+      "d": 115,
+      "dimension": 226,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 50
+    },
+    {
+      "d": 116,
+      "dimension": 228,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 51
+    },
+    {
+      "d": 117,
+      "dimension": 230,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 52
+    },
+    {
+      "d": 118,
+      "dimension": 232,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 53
+    },
+    {
+      "d": 119,
+      "dimension": 234,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 54
+    },
+    {
+      "d": 120,
+      "dimension": 236,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 55
+    },
+    {
+      "d": 121,
+      "dimension": 238,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 56
+    },
+    {
+      "d": 122,
+      "dimension": 240,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 57
+    },
+    {
+      "d": 123,
+      "dimension": 242,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 58
+    },
+    {
+      "d": 124,
+      "dimension": 244,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 59
+    },
+    {
+      "d": 125,
+      "dimension": 246,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 60
+    },
+    {
+      "d": 126,
+      "dimension": 248,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 61
+    },
+    {
+      "d": 127,
+      "dimension": 250,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 62
+    },
+    {
+      "d": 128,
+      "dimension": 252,
+      "height": 126,
+      "required_bivector_rank": 127,
+      "first_zero_power": 127,
+      "n_fitting_shapes_at_first_zero": 63
+    },
+    {
+      "d": 129,
+      "dimension": 254,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 0
+    },
+    {
+      "d": 130,
+      "dimension": 256,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 1
+    },
+    {
+      "d": 131,
+      "dimension": 258,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 2
+    },
+    {
+      "d": 132,
+      "dimension": 260,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 3
+    },
+    {
+      "d": 133,
+      "dimension": 262,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 4
+    },
+    {
+      "d": 134,
+      "dimension": 264,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 5
+    },
+    {
+      "d": 135,
+      "dimension": 266,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 6
+    },
+    {
+      "d": 136,
+      "dimension": 268,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 7
+    },
+    {
+      "d": 137,
+      "dimension": 270,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 8
+    },
+    {
+      "d": 138,
+      "dimension": 272,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 9
+    },
+    {
+      "d": 139,
+      "dimension": 274,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 10
+    },
+    {
+      "d": 140,
+      "dimension": 276,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 11
+    },
+    {
+      "d": 141,
+      "dimension": 278,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 12
+    },
+    {
+      "d": 142,
+      "dimension": 280,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 13
+    },
+    {
+      "d": 143,
+      "dimension": 282,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 14
+    },
+    {
+      "d": 144,
+      "dimension": 284,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 15
+    },
+    {
+      "d": 145,
+      "dimension": 286,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 16
+    },
+    {
+      "d": 146,
+      "dimension": 288,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 17
+    },
+    {
+      "d": 147,
+      "dimension": 290,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 18
+    },
+    {
+      "d": 148,
+      "dimension": 292,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 19
+    },
+    {
+      "d": 149,
+      "dimension": 294,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 20
+    },
+    {
+      "d": 150,
+      "dimension": 296,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 21
+    },
+    {
+      "d": 151,
+      "dimension": 298,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 22
+    },
+    {
+      "d": 152,
+      "dimension": 300,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 23
+    },
+    {
+      "d": 153,
+      "dimension": 302,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 24
+    },
+    {
+      "d": 154,
+      "dimension": 304,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 25
+    },
+    {
+      "d": 155,
+      "dimension": 306,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 26
+    },
+    {
+      "d": 156,
+      "dimension": 308,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 27
+    },
+    {
+      "d": 157,
+      "dimension": 310,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 28
+    },
+    {
+      "d": 158,
+      "dimension": 312,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 29
+    },
+    {
+      "d": 159,
+      "dimension": 314,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 30
+    },
+    {
+      "d": 160,
+      "dimension": 316,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 31
+    },
+    {
+      "d": 161,
+      "dimension": 318,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 32
+    },
+    {
+      "d": 162,
+      "dimension": 320,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 33
+    },
+    {
+      "d": 163,
+      "dimension": 322,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 34
+    },
+    {
+      "d": 164,
+      "dimension": 324,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 35
+    },
+    {
+      "d": 165,
+      "dimension": 326,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 36
+    },
+    {
+      "d": 166,
+      "dimension": 328,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 37
+    },
+    {
+      "d": 167,
+      "dimension": 330,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 38
+    },
+    {
+      "d": 168,
+      "dimension": 332,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 39
+    },
+    {
+      "d": 169,
+      "dimension": 334,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 40
+    },
+    {
+      "d": 170,
+      "dimension": 336,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 41
+    },
+    {
+      "d": 171,
+      "dimension": 338,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 42
+    },
+    {
+      "d": 172,
+      "dimension": 340,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 43
+    },
+    {
+      "d": 173,
+      "dimension": 342,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 44
+    },
+    {
+      "d": 174,
+      "dimension": 344,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 45
+    },
+    {
+      "d": 175,
+      "dimension": 346,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 46
+    },
+    {
+      "d": 176,
+      "dimension": 348,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 47
+    },
+    {
+      "d": 177,
+      "dimension": 350,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 48
+    },
+    {
+      "d": 178,
+      "dimension": 352,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 49
+    },
+    {
+      "d": 179,
+      "dimension": 354,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 50
+    },
+    {
+      "d": 180,
+      "dimension": 356,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 51
+    },
+    {
+      "d": 181,
+      "dimension": 358,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 52
+    },
+    {
+      "d": 182,
+      "dimension": 360,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 53
+    },
+    {
+      "d": 183,
+      "dimension": 362,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 54
+    },
+    {
+      "d": 184,
+      "dimension": 364,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 55
+    },
+    {
+      "d": 185,
+      "dimension": 366,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 56
+    },
+    {
+      "d": 186,
+      "dimension": 368,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 57
+    },
+    {
+      "d": 187,
+      "dimension": 370,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 58
+    },
+    {
+      "d": 188,
+      "dimension": 372,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 59
+    },
+    {
+      "d": 189,
+      "dimension": 374,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 60
+    },
+    {
+      "d": 190,
+      "dimension": 376,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 61
+    },
+    {
+      "d": 191,
+      "dimension": 378,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 62
+    },
+    {
+      "d": 192,
+      "dimension": 380,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 63
+    },
+    {
+      "d": 193,
+      "dimension": 382,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 64
+    },
+    {
+      "d": 194,
+      "dimension": 384,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 65
+    },
+    {
+      "d": 195,
+      "dimension": 386,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 66
+    },
+    {
+      "d": 196,
+      "dimension": 388,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 67
+    },
+    {
+      "d": 197,
+      "dimension": 390,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 68
+    },
+    {
+      "d": 198,
+      "dimension": 392,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 69
+    },
+    {
+      "d": 199,
+      "dimension": 394,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 70
+    },
+    {
+      "d": 200,
+      "dimension": 396,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 71
+    },
+    {
+      "d": 201,
+      "dimension": 398,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 72
+    },
+    {
+      "d": 202,
+      "dimension": 400,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 73
+    },
+    {
+      "d": 203,
+      "dimension": 402,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 74
+    },
+    {
+      "d": 204,
+      "dimension": 404,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 75
+    },
+    {
+      "d": 205,
+      "dimension": 406,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 76
+    },
+    {
+      "d": 206,
+      "dimension": 408,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 77
+    },
+    {
+      "d": 207,
+      "dimension": 410,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 78
+    },
+    {
+      "d": 208,
+      "dimension": 412,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 79
+    },
+    {
+      "d": 209,
+      "dimension": 414,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 80
+    },
+    {
+      "d": 210,
+      "dimension": 416,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 81
+    },
+    {
+      "d": 211,
+      "dimension": 418,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 82
+    },
+    {
+      "d": 212,
+      "dimension": 420,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 83
+    },
+    {
+      "d": 213,
+      "dimension": 422,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 84
+    },
+    {
+      "d": 214,
+      "dimension": 424,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 85
+    },
+    {
+      "d": 215,
+      "dimension": 426,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 86
+    },
+    {
+      "d": 216,
+      "dimension": 428,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 87
+    },
+    {
+      "d": 217,
+      "dimension": 430,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 88
+    },
+    {
+      "d": 218,
+      "dimension": 432,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 89
+    },
+    {
+      "d": 219,
+      "dimension": 434,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 90
+    },
+    {
+      "d": 220,
+      "dimension": 436,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 91
+    },
+    {
+      "d": 221,
+      "dimension": 438,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 92
+    },
+    {
+      "d": 222,
+      "dimension": 440,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 93
+    },
+    {
+      "d": 223,
+      "dimension": 442,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 94
+    },
+    {
+      "d": 224,
+      "dimension": 444,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 95
+    },
+    {
+      "d": 225,
+      "dimension": 446,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 96
+    },
+    {
+      "d": 226,
+      "dimension": 448,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 97
+    },
+    {
+      "d": 227,
+      "dimension": 450,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 98
+    },
+    {
+      "d": 228,
+      "dimension": 452,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 99
+    },
+    {
+      "d": 229,
+      "dimension": 454,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 100
+    },
+    {
+      "d": 230,
+      "dimension": 456,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 101
+    },
+    {
+      "d": 231,
+      "dimension": 458,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 102
+    },
+    {
+      "d": 232,
+      "dimension": 460,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 103
+    },
+    {
+      "d": 233,
+      "dimension": 462,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 104
+    },
+    {
+      "d": 234,
+      "dimension": 464,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 105
+    },
+    {
+      "d": 235,
+      "dimension": 466,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 106
+    },
+    {
+      "d": 236,
+      "dimension": 468,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 107
+    },
+    {
+      "d": 237,
+      "dimension": 470,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 108
+    },
+    {
+      "d": 238,
+      "dimension": 472,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 109
+    },
+    {
+      "d": 239,
+      "dimension": 474,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 110
+    },
+    {
+      "d": 240,
+      "dimension": 476,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 111
+    },
+    {
+      "d": 241,
+      "dimension": 478,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 112
+    },
+    {
+      "d": 242,
+      "dimension": 480,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 113
+    },
+    {
+      "d": 243,
+      "dimension": 482,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 114
+    },
+    {
+      "d": 244,
+      "dimension": 484,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 115
+    },
+    {
+      "d": 245,
+      "dimension": 486,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 116
+    },
+    {
+      "d": 246,
+      "dimension": 488,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 117
+    },
+    {
+      "d": 247,
+      "dimension": 490,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 118
+    },
+    {
+      "d": 248,
+      "dimension": 492,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 119
+    },
+    {
+      "d": 249,
+      "dimension": 494,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 120
+    },
+    {
+      "d": 250,
+      "dimension": 496,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 121
+    },
+    {
+      "d": 251,
+      "dimension": 498,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 122
+    },
+    {
+      "d": 252,
+      "dimension": 500,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 123
+    },
+    {
+      "d": 253,
+      "dimension": 502,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 124
+    },
+    {
+      "d": 254,
+      "dimension": 504,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 125
+    },
+    {
+      "d": 255,
+      "dimension": 506,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 126
+    },
+    {
+      "d": 256,
+      "dimension": 508,
+      "height": 254,
+      "required_bivector_rank": 255,
+      "first_zero_power": 255,
+      "n_fitting_shapes_at_first_zero": 127
+    }
+  ]
+}

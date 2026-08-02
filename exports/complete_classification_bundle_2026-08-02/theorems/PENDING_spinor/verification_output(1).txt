@@ -1,0 +1,22 @@
+EXACT-PASS
+Theta_d coefficients checked by Fraction arithmetic
+full expansions: every even d=4,...,128
+2-adic power sequence: d=2^s+2 for s=1,...,12
+
+ d   d-2 pow2?   all integral?   top coefficient
+ 4         True           False   -1/2
+ 6         True           False   -3/2
+ 8        False            True   9
+10         True           False   55/2
+12        False            True   -195
+14        False            True   -595
+16        False            True   4522
+18         True           False   27531/2
+34         True           False   10163315955/2
+
+d=4: v2(A)=1, v2(dB)=4, fractional part=1/2
+d=6: v2(A)=1, v2(dB)=4, fractional part=1/2
+d=10: v2(A)=1, v2(dB)=5, fractional part=1/2
+d=18: v2(A)=1, v2(dB)=6, fractional part=1/2
+d=34: v2(A)=1, v2(dB)=7, fractional part=1/2
+wrote /mnt/data/spinor_integrality_breakthrough_2026-08-02/spinor_obstruction_table.json

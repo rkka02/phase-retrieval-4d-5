@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper below."
+title: "Complex phase retrieval with 4d-5 measurements: a complete classification of dimensions"
+type: software
+authors:
+  - family-names: "Kim"
+    given-names: "Minwook"
+    email: "brian10kim22@gmail.com"
+date-released: "2026-08-03"
+repository-code: "https://github.com/rkka02/phase-retrieval-4d-5"
+license: MIT
+doi: 10.5281/zenodo.21764848
+keywords:
+  - phase retrieval
+  - frame theory
+  - Lean 4
+  - formal verification
+  - K-theory
+preferred-citation:
+  type: article
+  title: "Complex phase retrieval with 4d-5 measurements: a complete classification of dimensions"
+  authors:
+    - family-names: "Kim"
+      given-names: "Minwook"
+  year: 2026
+  doi: 10.5281/zenodo.21764848
+  notes: "Preprint; artifacts archived at Zenodo under the same DOI."

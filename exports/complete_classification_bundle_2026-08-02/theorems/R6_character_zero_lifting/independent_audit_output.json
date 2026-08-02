@@ -1,0 +1,210 @@
+{
+  "combined_first_jet_identity": {
+    "basis_invariance_checks": 5,
+    "e_max": 7,
+    "e_min": 3,
+    "instances_checked": 5
+  },
+  "d11_characters": {
+    "chi_(4,4)(1^8)": 14,
+    "chi_(4,4)(2,1^6)": 4
+  },
+  "d13_lower_binary_characters_q_pairs_0_to_5": [
+    42,
+    14,
+    6,
+    2,
+    2,
+    -10
+  ],
+  "examples": [
+    {
+      "C_coefficients_ascending": [
+        "34560/11",
+        "-4368",
+        "1340",
+        "-114",
+        "0",
+        "2/11"
+      ],
+      "E_coefficients_ascending": [
+        "576",
+        "-820",
+        "273",
+        "-30",
+        "1"
+      ],
+      "base_forcing_rank": 6,
+      "chi_frobenius": 2,
+      "conjugate_pairs": 0,
+      "gr24_complex_regular_value": true,
+      "gr24_discriminant": "7641",
+      "interpolation_rank": 10,
+      "kernel_dimension": 1,
+      "matching_pairs": [
+        {
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "1"
+        },
+        {
+          "rho_minus": "1",
+          "rho_plus": "2",
+          "s": "2"
+        },
+        {
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "3"
+        },
+        {
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "4"
+        }
+      ],
+      "mu": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "name": "natural_d7_bundle_geometry",
+      "real_fibre_count": 2,
+      "real_root_count_sturm": 4,
+      "squarefree": true
+    },
+    {
+      "C_coefficients_ascending": [
+        "24192",
+        "-143508/5",
+        "23983/5",
+        "-1491/5",
+        "57/5",
+        "-1/5"
+      ],
+      "E_coefficients_ascending": [
+        "31176/5",
+        "-36944/5",
+        "6069/5",
+        "-306/5",
+        "1"
+      ],
+      "base_forcing_rank": 6,
+      "chi_frobenius": 0,
+      "conjugate_pairs": 1,
+      "gr24_complex_regular_value": true,
+      "gr24_discriminant": "4788729/25",
+      "interpolation_rank": 10,
+      "kernel_dimension": 1,
+      "matching_pairs": [
+        {
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "1"
+        },
+        {
+          "rho_minus": "1",
+          "rho_plus": "2",
+          "s": "3"
+        }
+      ],
+      "mu": [
+        2,
+        1,
+        1
+      ],
+      "name": "chi0_nonempty_d7",
+      "real_fibre_count": 2,
+      "real_root_count_sturm": 2,
+      "squarefree": true
+    },
+    {
+      "C_coefficients_ascending": [
+        "517440",
+        "-1913672/3",
+        "380330/3",
+        "-6442",
+        "350/3",
+        "-2/3"
+      ],
+      "E_coefficients_ascending": [
+        "43316",
+        "-46405",
+        "3183",
+        "-95",
+        "1"
+      ],
+      "base_forcing_rank": 6,
+      "chi_frobenius": 0,
+      "conjugate_pairs": 1,
+      "gr24_complex_regular_value": true,
+      "gr24_discriminant": "-2574144",
+      "interpolation_rank": 10,
+      "kernel_dimension": 1,
+      "matching_pairs": [
+        {
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "1"
+        },
+        {
+          "rho_minus": "1",
+          "rho_plus": "1",
+          "s": "7"
+        }
+      ],
+      "mu": [
+        2,
+        1,
+        1
+      ],
+      "name": "chi0_empty_d7",
+      "real_fibre_count": 0,
+      "real_root_count_sturm": 2,
+      "squarefree": true
+    }
+  ],
+  "inverse_dictionary": {
+    "rank": 10,
+    "samples": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "slopes": [
+      "-1/31008",
+      "-1/460560",
+      "-1/3599520",
+      "-1/19050360",
+      "-1/77445312",
+      "-1/260110368",
+      "-1/755824320",
+      "-1/1960196040",
+      "-1/4638263520",
+      "-1/10176724272"
+    ]
+  },
+  "python": "3.13.5",
+  "root_budget_d7_defect1": [
+    [
+      0,
+      0,
+      7
+    ],
+    [
+      0,
+      1,
+      6
+    ]
+  ],
+  "script_sha256": "163fea982da4c6bedde38d8f25fb44e30687ba27533887d4cee054ec3de537aa",
+  "status": "INDEPENDENT_STDLIB_AUDIT_PASSED"
+}

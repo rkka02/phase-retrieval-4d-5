@@ -1,0 +1,288 @@
+{
+  "title": "D=4 to d=7 squaring-lift seed",
+  "lower_dimension": 4,
+  "higher_dimension": 7,
+  "lower_exact_points": [
+    {
+      "s": -3,
+      "re": "21/25",
+      "im": "-72/25"
+    },
+    {
+      "s": -2,
+      "re": "14/25",
+      "im": "-48/25"
+    },
+    {
+      "s": -1,
+      "re": "7/25",
+      "im": "-24/25"
+    },
+    {
+      "s": 1,
+      "re": "-7/25",
+      "im": "24/25"
+    }
+  ],
+  "imaginary_axis_block": [
+    {
+      "re": "0",
+      "im": "1"
+    },
+    {
+      "re": "0",
+      "im": "2"
+    },
+    {
+      "re": "0",
+      "im": "3"
+    },
+    {
+      "re": "0",
+      "im": "4"
+    },
+    {
+      "re": "0",
+      "im": "5"
+    },
+    {
+      "re": "0",
+      "im": "6"
+    }
+  ],
+  "square_root_block_decimal": [
+    {
+      "re": 1.3856406460551018,
+      "im": -1.0392304845413263,
+      "square_re": 0.8400000000000001,
+      "square_im": -2.88
+    },
+    {
+      "re": 1.131370849898476,
+      "im": -0.848528137423857,
+      "square_re": 0.56,
+      "square_im": -1.92
+    },
+    {
+      "re": 0.8,
+      "im": -0.6,
+      "square_re": 0.28,
+      "square_im": -0.96
+    },
+    {
+      "re": 0.6,
+      "im": 0.8,
+      "square_re": -0.28,
+      "square_im": 0.96
+    }
+  ],
+  "seed_count": 10,
+  "expected_count": 10,
+  "rational_perturbation_candidates": [
+    {
+      "denominator": 64,
+      "points": [
+        {
+          "re": "0",
+          "im": "1"
+        },
+        {
+          "re": "0",
+          "im": "127/64"
+        },
+        {
+          "re": "0",
+          "im": "97/32"
+        },
+        {
+          "re": "0",
+          "im": "257/64"
+        },
+        {
+          "re": "0",
+          "im": "319/64"
+        },
+        {
+          "re": "0",
+          "im": "193/32"
+        },
+        {
+          "re": "11/8",
+          "im": "-69/64"
+        },
+        {
+          "re": "37/32",
+          "im": "-7/8"
+        },
+        {
+          "re": "49/64",
+          "im": "-9/16"
+        },
+        {
+          "re": "41/64",
+          "im": "13/16"
+        }
+      ],
+      "ell_linear_rank_Q": 10,
+      "number_of_hyperplanes": 10,
+      "ambient_plucker_coordinates": 21,
+      "max_displacement_from_seed": 0.050871314362811594,
+      "minimum_pairwise_point_separation": 0.29851520585223124,
+      "status": "SEARCH-SEED ONLY; run exact (P_d,F_d) audit"
+    },
+    {
+      "denominator": 128,
+      "points": [
+        {
+          "re": "0",
+          "im": "1"
+        },
+        {
+          "re": "0",
+          "im": "255/128"
+        },
+        {
+          "re": "0",
+          "im": "193/64"
+        },
+        {
+          "re": "0",
+          "im": "513/128"
+        },
+        {
+          "re": "0",
+          "im": "639/128"
+        },
+        {
+          "re": "0",
+          "im": "385/64"
+        },
+        {
+          "re": "11/8",
+          "im": "-135/128"
+        },
+        {
+          "re": "147/128",
+          "im": "-111/128"
+        },
+        {
+          "re": "25/32",
+          "im": "-75/128"
+        },
+        {
+          "re": "5/8",
+          "im": "103/128"
+        }
+      ],
+      "ell_linear_rank_Q": 10,
+      "number_of_hyperplanes": 10,
+      "ambient_plucker_coordinates": 21,
+      "max_displacement_from_seed": 0.025435657181405804,
+      "minimum_pairwise_point_separation": 0.29408640976122985,
+      "status": "SEARCH-SEED ONLY; run exact (P_d,F_d) audit"
+    },
+    {
+      "denominator": 257,
+      "points": [
+        {
+          "re": "0",
+          "im": "1"
+        },
+        {
+          "re": "0",
+          "im": "513/257"
+        },
+        {
+          "re": "0",
+          "im": "773/257"
+        },
+        {
+          "re": "0",
+          "im": "1029/257"
+        },
+        {
+          "re": "0",
+          "im": "1284/257"
+        },
+        {
+          "re": "0",
+          "im": "1544/257"
+        },
+        {
+          "re": "355/257",
+          "im": "-269/257"
+        },
+        {
+          "re": "293/257",
+          "im": "-220/257"
+        },
+        {
+          "re": "204/257",
+          "im": "-152/257"
+        },
+        {
+          "re": "157/257",
+          "im": "207/257"
+        }
+      ],
+      "ell_linear_rank_Q": 10,
+      "number_of_hyperplanes": 10,
+      "ambient_plucker_coordinates": 21,
+      "max_displacement_from_seed": 0.012180915052528093,
+      "minimum_pairwise_point_separation": 0.30749148793977193,
+      "status": "SEARCH-SEED ONLY; run exact (P_d,F_d) audit"
+    },
+    {
+      "denominator": 509,
+      "points": [
+        {
+          "re": "0",
+          "im": "1"
+        },
+        {
+          "re": "0",
+          "im": "1017/509"
+        },
+        {
+          "re": "0",
+          "im": "1529/509"
+        },
+        {
+          "re": "0",
+          "im": "2037/509"
+        },
+        {
+          "re": "0",
+          "im": "2544/509"
+        },
+        {
+          "re": "0",
+          "im": "3056/509"
+        },
+        {
+          "re": "704/509",
+          "im": "-531/509"
+        },
+        {
+          "re": "578/509",
+          "im": "-434/509"
+        },
+        {
+          "re": "405/509",
+          "im": "-303/509"
+        },
+        {
+          "re": "308/509",
+          "im": "408/509"
+        }
+      ],
+      "ell_linear_rank_Q": 10,
+      "number_of_hyperplanes": 10,
+      "ambient_plucker_coordinates": 21,
+      "max_displacement_from_seed": 0.006396393161532318,
+      "minimum_pairwise_point_separation": 0.3124019216480145,
+      "status": "SEARCH-SEED ONLY; run exact (P_d,F_d) audit"
+    }
+  ],
+  "theorem_status": "The exact lift theorem proves a full-empty seed. Generic rational perturbations satisfying (P_d) exist arbitrarily close; a listed candidate becomes a certificate only after exact partial and full-real audits."
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "deleted": -5,
+  "status": "ok",
+  "degree": 14,
+  "real": 0
+ },
+ {
+  "deleted": -4,
+  "status": "ok",
+  "degree": 14,
+  "real": 0
+ },
+ {
+  "deleted": -3,
+  "status": "ok",
+  "degree": 14,
+  "real": 0
+ },
+ {
+  "deleted": -2,
+  "status": "ok",
+  "degree": 14,
+  "real": 0
+ },
+ {
+  "deleted": -1,
+  "status": "ok",
+  "degree": 14,
+  "real": 0
+ },
+ {
+  "deleted": 1,
+  "status": "ok",
+  "degree": 14,
+  "real": 0
+ },
+ {
+  "deleted": 3,
+  "status": "ok",
+  "degree": 14,
+  "real": 0
+ },
+ {
+  "deleted": 4,
+  "status": "ok",
+  "degree": 14,
+  "real": 0
+ }
+]

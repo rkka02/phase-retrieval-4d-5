@@ -1,0 +1,978 @@
+{
+ "bundle": "complete_classification_bundle_2026-08-02",
+ "version": "v5.1 (008/review3 반영: CONVENTION v2.8 추기 스냅샷·frontier·로그 27건)",
+ "generated": "2026-08-02T18:25:17",
+ "file_count": 194,
+ "files": [
+  {
+   "path": "CONVENTION_v2.8_snapshot.md",
+   "sha256": "396e78a7d2099c91f66369f972682ad8ddb345705dfa95c01d42263076be8261",
+   "bytes": 96134
+  },
+  {
+   "path": "README.md",
+   "sha256": "7cb0a75e494f754653d1a146019d42bda5a7534bb9bf964a2a8e2e8df3c0e082",
+   "bytes": 7708
+  },
+  {
+   "path": "frontier_snapshot.md",
+   "sha256": "7f04c0d809608acfc1983172e3b4ee8008cf87197d660eb5855756d8b928a40d",
+   "bytes": 14688
+  },
+  {
+   "path": "selftest.py",
+   "sha256": "56f8cefb83b2861fc4ff28ce732dd96bbfd73979b63d228f1fa30ff73445858b",
+   "bytes": 2227
+  },
+  {
+   "path": "theorems/R1_R2_reduction/GENERAL_D_TWO_LINE_REDUCTION.md",
+   "sha256": "c6547e2c2be1108bff192706976419f823326f640afe8d2f8d50187f57449128",
+   "bytes": 16455
+  },
+  {
+   "path": "theorems/R1_R2_reduction/GENERAL_TWO_LINE_REDUCTION.md",
+   "sha256": "6e6fac06aebedfdc4aaf392b7ee19bc8256aa8e9376de63035fb482e73b2cf7e",
+   "bytes": 11964
+  },
+  {
+   "path": "theorems/R1_R2_reduction/NINE_PLUS_ONE_RECURSIVE_BRIDGE.md",
+   "sha256": "40517856188451f98c546ee2efd3f4a1437bb55ca1b841e0bc782ff265549b7b",
+   "bytes": 12785
+  },
+  {
+   "path": "theorems/R5_fold_lift_quotient/CHECKSUMS.sha256",
+   "sha256": "d9807d8d9bb839a9a3bce24616ec4baca2c865bd0232596a638e9dc1635019eb",
+   "bytes": 545
+  },
+  {
+   "path": "theorems/R5_fold_lift_quotient/DYADIC_FOLD_LIFT_QUOTIENT_THEOREM.md",
+   "sha256": "3bea8f6640e3b7289aa2b507e65c1a8f1beb5d1ccc8f21abb88c50f10eb33d1d",
+   "bytes": 34518
+  },
+  {
+   "path": "theorems/R5_fold_lift_quotient/dyadic_fold_lift_tableaux_check.json",
+   "sha256": "4eeb693513e8c948e90b0ab319c319236802a481c7c687791f1a877aa3d89491",
+   "bytes": 24509
+  },
+  {
+   "path": "theorems/R5_fold_lift_quotient/our_rerun_check.json",
+   "sha256": "4eeb693513e8c948e90b0ab319c319236802a481c7c687791f1a877aa3d89491",
+   "bytes": 24509
+  },
+  {
+   "path": "theorems/R5_fold_lift_quotient/verify_dyadic_fold_lift_tableaux.py",
+   "sha256": "1f6428c4686fbdd5b3a5afc86f8015ac62e97d78f1f5e19d0eb42b6a657fe72c",
+   "bytes": 31948
+  },
+  {
+   "path": "theorems/PENDING_spinor/RESOLVED_BY_T9.md",
+   "sha256": "90e044f5c4daa8755d6c518e6f82d5487ffc5a27dcc9c7814bf925f404643998",
+   "bytes": 252
+  },
+  {
+   "path": "theorems/PENDING_spinor/spinor_obstruction_table.json",
+   "sha256": "15528e65fd805a94c2007aec1ac428edd782757150323448af18f0cdfba49c5e",
+   "bytes": 17401
+  },
+  {
+   "path": "theorems/PENDING_spinor/verification_output(1).txt",
+   "sha256": "b2fd109c92511e91ad41cf515c34447a049aa7ca6479b96d7cbfb86fc357305d",
+   "bytes": 872
+  },
+  {
+   "path": "theorems/PENDING_spinor/verify_spinor_obstruction.py",
+   "sha256": "a6fbaf1115c1cff680cbedf1e8e821e48ce1189d0bc75824ec4c0b42d1210b34",
+   "bytes": 7664
+  },
+  {
+   "path": "theorems/L3_staircase/CATALAN_PARTIAL_FLIP_STAIRCASE.md",
+   "sha256": "cc8d185b3b1a62fa4b1599c07e445158aa5741f37ac9c4b92f3df31dcefcaf60",
+   "bytes": 9515
+  },
+  {
+   "path": "theorems/L3_staircase/check_staircase.py",
+   "sha256": "e504cc19fbe80bccc0867a325d3939e65c044ce5ccb9559c03827a4634669ad9",
+   "bytes": 1736
+  },
+  {
+   "path": "theorems/L3_staircase/check_staircase_output.json",
+   "sha256": "553e957cf8e0bb1e37d62243d3c965df339f36833b28dc6006c5b0747680d279",
+   "bytes": 967
+  },
+  {
+   "path": "theorems/L2_w1_height/REAL_FORM_W1_HEIGHT_OBSTRUCTION.md",
+   "sha256": "c83008336ce306f652b36de0769b2c893f1b684ead5f7ce1d2d12c7d523c2aa9",
+   "bytes": 6188
+  },
+  {
+   "path": "theorems/L2_w1_height/verify_real_form_height.py",
+   "sha256": "0d9baa31d6fdb21b39e277831086d200a479b1293202d63befed69a50dab64b6",
+   "bytes": 3413
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/GENERAL_RANK_ONE_SPINOR_OBSTRUCTION.md",
+   "sha256": "8f64b43da15100809ec909d6cc8de1347a7f41ee39c96032f5ac34430047fde4",
+   "bytes": 19599
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/PAPER_INSERTION_EN.md",
+   "sha256": "955f227bd5e6a47a25d54a6e3ff5d16b64eb78ae1081a58cb6848b7e03205a7e",
+   "bytes": 6341
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/PROOF_AUDIT.md",
+   "sha256": "06e369ddc3aa3982f8b49ef39279c89745bb5a64cef9d61946c68abbbd4c7d15",
+   "bytes": 6263
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/REGISTRY_ENTRY_CANDIDATE.md",
+   "sha256": "c1c8734e687b04cf65de0e9a106fd81012ab40dc8a65b0b67385205332c54bf7",
+   "bytes": 1932
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/SHA256SUMS",
+   "sha256": "b10782fcadc43573aa73ca96c00620f92d5819e15652b77b3e44a69ed7fa481d",
+   "bytes": 1442
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/audit_top_coefficient_2adic.py",
+   "sha256": "7344a1b78dd1a5c12d03630e44762ccf99ca1f7637bbb8eec00f5efe5c1d9f49",
+   "bytes": 5890
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/certificate.json",
+   "sha256": "d5098a457b93edab2894fb5d4282dfb1ac98a063ee7f25fb012c1c03e761e3c1",
+   "bytes": 3082
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/rerun_spinor_exact_report.json",
+   "sha256": "3500f410a83366587e4faf548ccae1c0252c090e4158cda77da77e9ca5f9b7c5",
+   "bytes": 30175
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/rerun_two_adic_report.json",
+   "sha256": "1e6529d152501cb214f7a86a302e6bf37d2c063d903276efa9f7af02dd0b8577",
+   "bytes": 23413
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/spinor_exact_report.json",
+   "sha256": "3500f410a83366587e4faf548ccae1c0252c090e4158cda77da77e9ca5f9b7c5",
+   "bytes": 30175
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/two_adic_audit_report.json",
+   "sha256": "1e6529d152501cb214f7a86a302e6bf37d2c063d903276efa9f7af02dd0b8577",
+   "bytes": 23413
+  },
+  {
+   "path": "theorems/T9_spinor_exact_minimality/verify_spinor_obstruction_exact.py",
+   "sha256": "dfedb148e235c1540010befe19f2c4aef25846a3013772caa32aa7456ba49e26",
+   "bytes": 12477
+  },
+  {
+   "path": "theorems/NEXT_character_killing/character_compiler.py",
+   "sha256": "0ac7dcc3b11f14ddfa26b463743ef10257536ceb4a733f3e7b226ca1faed1755",
+   "bytes": 2683
+  },
+  {
+   "path": "theorems/NEXT_character_killing/character_compiler_output.json",
+   "sha256": "fe5f0bc8665091018ed7076ba321052c0a80c6a26c4ea9337327c02ac04ac989",
+   "bytes": 2668
+  },
+  {
+   "path": "theorems/NEXT_character_killing/handoff.md",
+   "sha256": "a8331230e8dfc44e50ca0a4916221cbdc25ff0f1dfc3818b7837a6d901358901",
+   "bytes": 15042
+  },
+  {
+   "path": "theorems/T10_alpha2_exact/README.md",
+   "sha256": "0a2cf8da9c467a2e90a3fb5316b06652793864acb9aba4a7302be2b1c04609de",
+   "bytes": 526
+  },
+  {
+   "path": "theorems/T10_alpha2_exact/cehv.txt",
+   "sha256": "df21f7b85cb7e490ab77590a253bb15795b8838cd229c2ab3c6f6601da22a14a",
+   "bytes": 33639
+  },
+  {
+   "path": "theorems/T10_alpha2_exact/hmw.txt",
+   "sha256": "bf64ac0067dc58af2a3dc3ed0f3b79910b98e8f34f89edb1b892d5fefe8b3e5c",
+   "bytes": 55265
+  },
+  {
+   "path": "theorems/T10_alpha2_exact/wx.txt",
+   "sha256": "0cf7e05f37dfa2a1691c5a08a6a410ff2e012a8dc55cb4c70df923122084e0a4",
+   "bytes": 77785
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/ALL_EVEN_AUDIT.md",
+   "sha256": "fab9e6c97de78894cbc2b4f1ccfe602d8980f266847b66f3681c5132b4ab00cf",
+   "bytes": 1605
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/CORRECTION_v2.8_no_722.md",
+   "sha256": "d506f3bb2296da4c807c6afef21ee130b46c65fd143948e823c27c93400fa948",
+   "bytes": 277
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/DEFICIT2_SQUARING_LIFT.md",
+   "sha256": "c4b8e0fb014e0f7babae57ca3097f2d42cbef487ab0da0da4c13a257851b14dd",
+   "bytes": 8092
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/SQUARING_LIFT_AND_CLASSIFICATION.md",
+   "sha256": "c21f8ab9473380ee2673c640454df3202d32faa3f34c2a855328c7034c851321",
+   "bytes": 14969
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/audit_deficit2_lift.py",
+   "sha256": "2edeffc450f4703a6e8561e93a56b03edf679f2888b0280955b0537e853360d4",
+   "bytes": 3427
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/audit_report.json",
+   "sha256": "30e977fcb98c8ef23fef92ae63306b904624c869d6232f8e88a4fc68c48c436b",
+   "bytes": 8270
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/audit_squaring_lift.py",
+   "sha256": "e94c6fd6645c8c4c9f195874e442c8d53e4f9cf78c08685a7ba188444d9641ec",
+   "bytes": 9948
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/d7_squaring_lift_seed.json",
+   "sha256": "230d135e5057eb37b8b3a300349e4ea8161ef85f1efbbd536b3f41d1cb2ec6a9",
+   "bytes": 5728
+  },
+  {
+   "path": "theorems/R4_deficit2_squaring/deficit2_audit_report.json",
+   "sha256": "e87baebf478dc2e4a6c704329e68fbcbc056b31dce0d7cca8a049330e8fdf653",
+   "bytes": 15339
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/CHARACTER_ZERO_LIFTING_THEOREM.md",
+   "sha256": "3c2b1022d0ac8c012228dc967b35c933b0828a692ee76a20356a3dd95ed99e6f",
+   "bytes": 47507
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/MANIFEST.sha256",
+   "sha256": "f201c36c9690b10e46ee115f84af55cf379c267931a767a617c1eccc2d976c62",
+   "bytes": 1520
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/audit_character_zero_lifting_stdlib.py",
+   "sha256": "163fea982da4c6bedde38d8f25fb44e30687ba27533887d4cee054ec3de537aa",
+   "bytes": 17916
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/compare_audit_outputs.py",
+   "sha256": "76b3556cc25ca4ca42ca2e2a64a3b41558208a8eb3837d22b0dd7ee7f238c86c",
+   "bytes": 4581
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/cross_audit_consistency.json",
+   "sha256": "213d73e3cf23cef08b2364a4be0c2f816c1d4f01e43d82765bd8feaebbce8c26",
+   "bytes": 1559
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/independent_audit_output.json",
+   "sha256": "254b5932fe0232effec50d37e88d00227b646b8370e702977d582eb743b72d07",
+   "bytes": 3967
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/our_rerun_cross_audit.json",
+   "sha256": "6750923c60481cb214059f753e35b2e25babee235bb4b6c05070a01c6e643ab2",
+   "bytes": 1560
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/verification_output.json",
+   "sha256": "863c16d62f36be4d823b6f1a0a8935cf688b302f4119644f278e1adfb8506df0",
+   "bytes": 12253
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/verify_character_zero_lifting.py",
+   "sha256": "b8789cffc2beac3b8883e51179f1c8eba7d786320c15d41af6eb8dd421c78222",
+   "bytes": 29002
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/examples/d7_chi0_empty.json",
+   "sha256": "667dd83093cd22267a68554f14a24ae9c9fb45f1c5da033e58ecfc26ad98742e",
+   "bytes": 305
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/examples/d7_chi0_nonempty.json",
+   "sha256": "85e5c2eeb0b85616678f3688012f02114515fd481323f67620ddf31eb0914082",
+   "bytes": 319
+  },
+  {
+   "path": "theorems/R6_character_zero_lifting/examples/d7_natural_bundle.json",
+   "sha256": "f9e4c4661cc2a879156dd0bdbefb03330db836526acd44cdb135522e4196211b",
+   "bytes": 313
+  },
+  {
+   "path": "theorems/T6_even_resonance/ALL_EVEN_RESONANT_THEOREM.md",
+   "sha256": "b06a66008909c6e1204e81dd22f4eb97b515533dd98d2967078ccc372cfd3342",
+   "bytes": 16513
+  },
+  {
+   "path": "theorems/T6_even_resonance/EVEN_RESONANCE_ESCAPE_THEOREM.md",
+   "sha256": "6878a49b9981da7e34d6b042534061b4959bb1412d86b00119195a2631f82684",
+   "bytes": 12238
+  },
+  {
+   "path": "theorems/T6_even_resonance/generate_all_even_family.py",
+   "sha256": "659fb2a055020e838083c2402f04e9822658d882ca6a5a320fefc71dd9ee234f",
+   "bytes": 5789
+  },
+  {
+   "path": "theorems/T6_even_resonance/verify_even_resonance_escape.py",
+   "sha256": "d82736fc1ce3a60bf4c033df00439a3c9ef4fbffa7667f2834fe4f7d20fb4cd7",
+   "bytes": 8605
+  },
+  {
+   "path": "theorems/T6_even_resonance/verify_resonant_factorization.py",
+   "sha256": "a0a8a03bbcb1bc854b8d75fbf23c12c11e36f5e6b39558ee9841d8f744bf08e2",
+   "bytes": 3897
+  },
+  {
+   "path": "theorems/T7_parity_2q1/PARITY_2Q1_LOWER_BOUND.md",
+   "sha256": "b21eb03cb6b037d418cf8863322fb013bff3f6490d41e9e6c205423975aa8cdb",
+   "bytes": 8187
+  },
+  {
+   "path": "theorems/T7_parity_2q1/check_parity_2q1.py",
+   "sha256": "b2c7c02b1db5356ca504826566a06931a9a9d600fa3ffc418ab9e6e243dbf638",
+   "bytes": 1458
+  },
+  {
+   "path": "theorems/T7_parity_2q1/check_parity_2q1_output.json",
+   "sha256": "7723748df982b40e1e7d93f64a8ec39683dbae038c8cec2c0c56144231bfc1ce",
+   "bytes": 560
+  },
+  {
+   "path": "theorems/T7_parity_2q1/handoff.md",
+   "sha256": "4c3b6ba1eea3c999982a7f41e6fdfc9d28b0bb9a5d01900ded186cc23b899f1c",
+   "bytes": 9228
+  },
+  {
+   "path": "theorems/R3_T8_dyadic_separator/DYADIC_SEPARATOR_THEOREM.md",
+   "sha256": "e93acf01d9185baec510ebe773de5fe633ec6f7e2d0bf7edcff09d926f12c159",
+   "bytes": 16125
+  },
+  {
+   "path": "theorems/R3_T8_dyadic_separator/PROOF_AUDIT.md",
+   "sha256": "d691e2ae0c243881102606cd98fa7cfed4a9065edd5475740c191546b3195e6a",
+   "bytes": 5717
+  },
+  {
+   "path": "theorems/R3_T8_dyadic_separator/dyadic_identity_audit.json",
+   "sha256": "28f81dcc5b3858d53b64cfd5056cfd21c176a06201410287273762747c799900",
+   "bytes": 7465
+  },
+  {
+   "path": "theorems/R3_T8_dyadic_separator/verify_dyadic_separator_identities.py",
+   "sha256": "d42b5bfc489e8055a8144920600072cd57d1235a5a0c798405023fdc92afc855",
+   "bytes": 7019
+  },
+  {
+   "path": "frames/frame_d10_m35_twoline.json",
+   "sha256": "d18b63aa395283945195971c010fb4bba03d0f84e6f0bbfcdd63df4b9e38d209",
+   "bytes": 11550
+  },
+  {
+   "path": "frames/frame_d4_m11_twoline.json",
+   "sha256": "656d64923d6dd3286bb791901a8a7a451463e7e19a61bb41a0184e3d32e013fd",
+   "bytes": 1554
+  },
+  {
+   "path": "frames/frame_d8_m27_twoline.json",
+   "sha256": "91430446e1b520ca97fb38d64dda81a08b9900bac52cd768cdf9d2f6df9b3db3",
+   "bytes": 6396
+  },
+  {
+   "path": "certificates/006_checks/audit_deficit2_lift_rerun_tail.txt",
+   "sha256": "d4dcba8f37c29722d1529c0bc7914a4ebe0961f58382102ae7d261aa22eea1b4",
+   "bytes": 27
+  },
+  {
+   "path": "certificates/006_checks/audit_squaring_lift_rerun_tail.txt",
+   "sha256": "cde60e3b063aa965b4de51da4343a314e28183cd9c2ff5dfd69f96008d00ce49",
+   "bytes": 34
+  },
+  {
+   "path": "certificates/006_checks/spinor_rerun.json",
+   "sha256": "15528e65fd805a94c2007aec1ac428edd782757150323448af18f0cdfba49c5e",
+   "bytes": 17401
+  },
+  {
+   "path": "certificates/even_escape_theoremE/canon_cmp.py",
+   "sha256": "02dec2623a681ae4db9544c0128ddd085c8d6b201e0aec2c20e10544249c7908",
+   "bytes": 2153
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N1.ms",
+   "sha256": "75e1f6e42cb0f35bc99da7c23a4163d5b40be321acaa0175f646f1162b7633ba",
+   "bytes": 269
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N1.msout",
+   "sha256": "a9ec8f75eefda82e701dc1dd073d3fbff70d9d1811940b061d4a493d158dd84e",
+   "bytes": 6440
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N2.ms",
+   "sha256": "44808e668550d04ec21445ed03684a6855289f3e04fbe4fe408ed08da246bca3",
+   "bytes": 312
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N2.msout",
+   "sha256": "cef6ab00ecb1f5d7f0cee3794239fc35a63e4c96021a6bab734348f131dcdbd7",
+   "bytes": 1636
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N3.ms",
+   "sha256": "8a302d239d47dd641b167ecf501be11d9d6a2c99508073d3ed33f79a9fe170a9",
+   "bytes": 297
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N3.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N4.ms",
+   "sha256": "424365640d132529e110820363e40625a716f7070dae3c4da0490672e76635c5",
+   "bytes": 341
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N4.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N5.ms",
+   "sha256": "e93b0bb85ccd9e2b6ef56f3e54db2f4e79b6926546c450d2f389215d3bf0bef9",
+   "bytes": 352
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N5.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N6.ms",
+   "sha256": "cf55b9297e356610c1e5e67b7f2836de8a3b76f24c090d8e1037aa5de90cea60",
+   "bytes": 336
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N6.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N7.ms",
+   "sha256": "4f8e174cae720ec26da67a902ccf717f4ea58711b4291fe35f69eb3dab443750",
+   "bytes": 367
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N7.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N8.ms",
+   "sha256": "a2da5f6b5ce7b8ebb5bc1da50a899950eb8efc9ea036bc230fe405d51ef9e768",
+   "bytes": 355
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_N8.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d6_summary.json",
+   "sha256": "1c55365dcfde4c0968e3415cafa5a8f67423acaca418b2309bf118ebc455b620",
+   "bytes": 1064
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N3.ms",
+   "sha256": "1d3d756c41a5df9689438e967710fce7d68408aa048309e6e22f0bb5d20b81e7",
+   "bytes": 840
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N3.msout",
+   "sha256": "ee09198d617527993d5be4e4cb7832d26ca2ba17fb515258aee2860f17cbf314",
+   "bytes": 5040
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N4.ms",
+   "sha256": "e7c4804e61f12687b783d86cc68b8ca096fc2881815bb998ca4f1b336734d396",
+   "bytes": 911
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N4.msout",
+   "sha256": "583f0845b8dcdf2effabdc2c0784fa1a6b505bf83f67ad0bedef19cf716c680e",
+   "bytes": 2420
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N5.ms",
+   "sha256": "3386dd6714e422212efe1c25a30e9c090cee56ba9dce5d84bbbf61c86bfeb9ab",
+   "bytes": 948
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N5.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N6.ms",
+   "sha256": "f585f3970a4333a08c307497b80f207b2c56da362a3f713a34d077c59135b7c2",
+   "bytes": 940
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N6.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N7.ms",
+   "sha256": "3ed0694fbecfe61f190468e4ea09da9c95028fbfb7ed6fadd49c661dddcb8f62",
+   "bytes": 998
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N7.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N8.ms",
+   "sha256": "9248cade6efaf1b4cbca9aaa74b5a5a235e3a44ec59a831662368b7846862cfc",
+   "bytes": 988
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_N8.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_d8_summary.json",
+   "sha256": "1a5fac72db8cdc9e59a527e076f049a4cc0b02268420daa5467b170686517dd2",
+   "bytes": 802
+  },
+  {
+   "path": "certificates/even_escape_theoremE/ladder_walk.py",
+   "sha256": "c01ce5581bc232b0d340562b3a87d8f802a18d0c900fd1ecb1cbfae8acba196e",
+   "bytes": 2954
+  },
+  {
+   "path": "certificates/even_escape_theoremE/rebuild_split_p12.py",
+   "sha256": "9988f16be7cfea3f5830ec5c65077901d1fe96fee245be15e9bbfd91befbf18f",
+   "bytes": 4360
+  },
+  {
+   "path": "certificates/even_escape_theoremE/regress_d8_N6.ms",
+   "sha256": "f585f3970a4333a08c307497b80f207b2c56da362a3f713a34d077c59135b7c2",
+   "bytes": 940
+  },
+  {
+   "path": "certificates/even_escape_theoremE/verify_even_resonance_escape.json",
+   "sha256": "418285c2dcfb14bbba967f4a042c33633c486d288efba12852635863f59e6389",
+   "bytes": 716073
+  },
+  {
+   "path": "certificates/005_approach5_checks/dyadic_identities_rerun.txt",
+   "sha256": "b863578bee3ee293ef57614efb4bc01147ea860776aed52e802ba2b9bce007d1",
+   "bytes": 220
+  },
+  {
+   "path": "certificates/d10_m35_discovery/d10_negctrl_4_5.ms",
+   "sha256": "a2ff5d7d048357bb6e91081bd6ec6e4b63f78459e2e1910e7b3af5592937ec9f",
+   "bytes": 1714
+  },
+  {
+   "path": "certificates/d10_m35_discovery/d10_negctrl_4_5.msout",
+   "sha256": "74a3e195df21ff6f07a39e81f66de12d5f470dfcb6af5616bb1d0cc338a41ce1",
+   "bytes": 534341
+  },
+  {
+   "path": "certificates/d10_m35_discovery/d10_standard.ms",
+   "sha256": "2dbe7f6cb2b466d3463d31d70d41987e89c99fa53fac5285c35bb78916504a87",
+   "bytes": 2350
+  },
+  {
+   "path": "certificates/d10_m35_discovery/d10_standard.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/d10_m35_discovery/d10_sympy_rebuild.ms",
+   "sha256": "3d2bd1ca925ffc6bc3c1e4f50447134cda3d4946214b56a7b4fde473ee32034e",
+   "bytes": 2184
+  },
+  {
+   "path": "certificates/d10_m35_discovery/d10_sympy_rebuild.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/d6_m19_theorem/PROOF.md",
+   "sha256": "6d9a90ac207af8add7d0ef621c55aa48f701d4bf1f6a11a1959d8f8fd0333f81",
+   "bytes": 5997
+  },
+  {
+   "path": "certificates/d6_m19_theorem/README.md",
+   "sha256": "45e906a3640dbdb633faf452d2f501e1b6baa88d9319310e4a6921f5126a9ec8",
+   "bytes": 2240
+  },
+  {
+   "path": "certificates/d6_m19_theorem/certificate.json",
+   "sha256": "a9b134a5e902b413684b3ea2ecbb16bc7ce0286d76554e8195efe2958b6cd9bc",
+   "bytes": 33110
+  },
+  {
+   "path": "certificates/d6_m19_theorem/frame_gaussian_integer.json",
+   "sha256": "f12a8dffdc92ed28689c3b6849c10ccfbd5fc11f3aa22666f2fd9b6f54b14518",
+   "bytes": 3329
+  },
+  {
+   "path": "certificates/d6_m19_theorem/verification_output.txt",
+   "sha256": "389808f0d848c2cdfa95dae064f86365eb5842628625ea3e25cf3e8f41fbfed9",
+   "bytes": 428
+  },
+  {
+   "path": "certificates/d6_m19_theorem/verify_exact.py",
+   "sha256": "307151c823d591363691287f5dc085b64f69d5285285c0f6a20de7b17098808e",
+   "bytes": 9348
+  },
+  {
+   "path": "certificates/005_approach2_checks/a2gen_d8_N6.ms",
+   "sha256": "9e34f99f02a12e844d90de41661e95c2db4370f382c122feb0d3653c141398c0",
+   "bytes": 1018
+  },
+  {
+   "path": "certificates/005_approach2_checks/my_emitter_d12_N20.ms",
+   "sha256": "624a475962ebcda41e5fff97a0b1ee0b444a257969f6eeba73cb5f76daf0d8d1",
+   "bytes": 4759
+  },
+  {
+   "path": "certificates/005_approach2_checks/resonant_factorization_rerun.json",
+   "sha256": "60e0e9c9acf0301b3c8c376939f00977ae8f8408193807bf1503cdda1e223391",
+   "bytes": 2970
+  },
+  {
+   "path": "certificates/005_approach2_checks/w1_height_rerun.json",
+   "sha256": "4cc9b9279f87859acc8d0fe03c62bf9b28e1afd817d345a36dcddb576f2228e3",
+   "bytes": 46685
+  },
+  {
+   "path": "certificates/d8_m27_discovery/d8_certify.py",
+   "sha256": "c4578dfb4925abfd517dbec5dab95360797f8a5e8813aa46ceacacb098506d74",
+   "bytes": 6581
+  },
+  {
+   "path": "certificates/d8_m27_discovery/d8_certify_CDE.json",
+   "sha256": "a8b23b0093104c70f960f047e80c2abe30d2a148ead358b8ca972168ed490e59",
+   "bytes": 8462
+  },
+  {
+   "path": "certificates/d8_m27_discovery/d8_export.py",
+   "sha256": "cb64fc2484a469b5ab07f15603df5dc17017916afe803842c92e6807509485c8",
+   "bytes": 3536
+  },
+  {
+   "path": "certificates/d8_m27_discovery/d8_verify.py",
+   "sha256": "db87bd7e275b9924f7e3a43b40c1889747acacb04d49d755300d18721a1adab4",
+   "bytes": 2923
+  },
+  {
+   "path": "certificates/d8_m27_discovery/d8_verify_A_B.json",
+   "sha256": "eb402ea45ec6ba8dd5a8295251364f29c872d7d45451bc17b68f187f918ca445",
+   "bytes": 3703
+  },
+  {
+   "path": "certificates/d8_m27_discovery/tl_sweep_84_85neg.ms",
+   "sha256": "f52cf7c36d5aa0f06660c204930b2a625b2b391cc6d3da9c55613fda2be71fca",
+   "bytes": 1102
+  },
+  {
+   "path": "certificates/d8_m27_discovery/tl_sweep_84_85neg.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/d8_m27_discovery/twoline_d8_84_85neg_m7_m6_m5_m4_m3_m2_m1_1_3_4_6_7.ms",
+   "sha256": "ae1420c81dfd9c84135fa2e35fa693aba8d82b056b56b2a4f58732c8b1e9851a",
+   "bytes": 1024
+  },
+  {
+   "path": "certificates/d8_m27_discovery/twoline_d8_84_85neg_m7_m6_m5_m4_m3_m2_m1_1_3_4_6_7.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/d7_m23_discovery/full_p12.ms",
+   "sha256": "52a4fef9174ae3cf3f097da1abdc9aa6d50f90165d086aa894e8e82959d70bbc",
+   "bytes": 1288
+  },
+  {
+   "path": "certificates/d7_m23_discovery/full_p12.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/d7_m23_discovery/full_p13_boundary.ms",
+   "sha256": "cb0473271ec31ebf64dd480cbe778bc73ee8971aca5d158dd4049b5b2ca9b231",
+   "bytes": 946
+  },
+  {
+   "path": "certificates/d7_m23_discovery/full_p13_boundary.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/manifest.json",
+   "sha256": "4cf7bdfa5415a14a7c12d4c7b853da477eab2824e51ff97d325c60fea1a7f1d1",
+   "bytes": 4634
+  },
+  {
+   "path": "certificates/d7_m23_discovery/our_full_p12_fixed.ms",
+   "sha256": "a2fac1a85d1ec2606683ea9441a11b7841bfd77cc5861e198ea5bf6baaf66acb",
+   "bytes": 1157
+  },
+  {
+   "path": "certificates/d7_m23_discovery/our_full_p12_fixed.msout",
+   "sha256": "c79c368a52f2c20f2c1f093e118a18cdc5f1399d3403469e5f09057055e76b97",
+   "bytes": 15
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_01_s_-6.ms",
+   "sha256": "960d98daa0dd80bd2c88125cda49f1adbd34233af9935f59ec9bf9e38a915852",
+   "bytes": 688
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_01_s_-6.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_02_s_-5.ms",
+   "sha256": "8478bbbe639fef8d4416ee09544294dd46d4385cc2ed1dbeb60c2c0162847155",
+   "bytes": 708
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_02_s_-5.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_03_s_-4.ms",
+   "sha256": "dfcbbb97b421af60c498035006ef8caf380257266e64f657f8b32cc306bd75ab",
+   "bytes": 690
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_03_s_-4.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_04_s_-3.ms",
+   "sha256": "9efa199c0ebd2b08a9007aa187ffad21b98614dc7aa91213eee126e32f0a1541",
+   "bytes": 692
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_04_s_-3.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_05_s_-2.ms",
+   "sha256": "d4227df670cf455d7ace15dc59d301f402031b9093e6bb7ea7c7b0e6343d564d",
+   "bytes": 710
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_05_s_-2.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_06_s_-1.ms",
+   "sha256": "4213c91dbd53440ee27c708385daaa34cf63e4a30336765136f215011de3fcb2",
+   "bytes": 700
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_06_s_-1.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_07_s_1.ms",
+   "sha256": "ffb5d25cbe0f167a1161fc13cd4cc845c17bbfd7aa3c7ec8f22fab38e73cf73e",
+   "bytes": 701
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_07_s_1.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_08_s_3.ms",
+   "sha256": "b535b16bef49c0ec93f83c5d22198d6686ee92bbcb1ede2aabc6f4724c8fbf36",
+   "bytes": 695
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_08_s_3.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_09_s_4.ms",
+   "sha256": "35cabc2af3ca1cac33fec5d7595a049aa6558989c27b53bbf63821865bb99a9f",
+   "bytes": 701
+  },
+  {
+   "path": "certificates/d7_m23_discovery/partial_delete_09_s_4.msout",
+   "sha256": "0333251e6ebb3890ef547f522ec55f27f0cef9a860998757e31f3e1b819e7490",
+   "bytes": 6
+  },
+  {
+   "path": "certificates/d7_m23_discovery/split_partial_cert.json",
+   "sha256": "e2322f6b5e477cb19ba138f8c17216c3a77a09811efc01f508a7943783cbf93a",
+   "bytes": 8776
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0010_claude-code_신경망-차선-10개-구현.md",
+   "sha256": "24c43a98c51b63f26f7c7c6b240b621c4b1d4310c897fc03196214d834384f13",
+   "bytes": 3274
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0035_claude-code_d4-후보-exact-3중-인증.md",
+   "sha256": "49edde2103ebdabd2c12d2a9bbf470a2e9cef84b28fb6fe46ffcfaee14fe13ea",
+   "bytes": 2445
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0122_codex_채굴-일시중단-백신-DB잠금.md",
+   "sha256": "fe65b725da0c26e53a8a9d6646f061895f8b37f88c6f8d4410518fd00fb3b7b0",
+   "bytes": 1771
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0129_codex_백신-DB잠금-수정.md",
+   "sha256": "b1a803bde7a677b121cca03c2f1f56edadb1dc8ad1aeba9ebea4f49cfd0d41bb",
+   "bytes": 2214
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0130_claude-code_신경망-차선-사후분석.md",
+   "sha256": "12c746c0bf6c86b414e86310a400e8809cd4746eddfdeae7b0c1553235965c74",
+   "bytes": 4271
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0140_claude-code_앙상블-적합도-백신-데몬-가동.md",
+   "sha256": "ac277ffb09fd002107b1e364cc3a2cb498d444ce7cfefcadf26fbf3373e168d2",
+   "bytes": 3273
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0213_claude-code_v4-revert-점검-채굴-재가동.md",
+   "sha256": "b16be5e64344b4711c4f1ee3c31f69516d99c8d0bddb148b9447cda697aab106",
+   "bytes": 2195
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0230_claude-code_축적데이터-구조스캔.md",
+   "sha256": "8be912e54a36466eb13068657c8483152be7e0de22729b2d722f5a278cae0329",
+   "bytes": 4037
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0420_claude-code_관문AB-신인인증-군도발견.md",
+   "sha256": "e15281607b3e75b1152f3e2ec78ba81307afc7112a7694bed9a4105670f2f31e",
+   "bytes": 3589
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0600_claude-code_003-d6-증명-4중-독립검증.md",
+   "sha256": "4a5b32b69c13a1a183626f3049552b4f633b30874f76cce25d145331ddf8f615",
+   "bytes": 3581
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0730_claude-code_4d-5-일반화-프로그램-1차전.md",
+   "sha256": "33b591e4b59fdf583a39c748d9853adbc6b7cf5875a63a8374446dc52bf6c491",
+   "bytes": 4200
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0800_claude-code_규약v2-인수인계번들-추측자유투.md",
+   "sha256": "09c10c755504296cc929adefe823e96fb21f419dfc7850f04d82a9b3ac27aa9c",
+   "bytes": 4195
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0830_claude-code_d8-표준시스템-인증-바닥2붕괴.md",
+   "sha256": "e8337d453d4604835c940bf32b88f953e13ab80d78e38f1b505198b5c2ab4b7d",
+   "bytes": 3777
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_0900_claude-code_004-판독-d7-개통-d8-정리화.md",
+   "sha256": "d7a68d1a444a7b646cd60b2264fd8bae5f47b8c436c58dfc5335e7ba2785c535",
+   "bytes": 6194
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1030_claude-code_d10-표준시스템-실해0.md",
+   "sha256": "f8084112de7924064c8d62235c95fa344a3faa5c4edf355b4ec755dfdc211e31",
+   "bytes": 1783
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1130_claude-code_등재-R1R2-T3T4T5.md",
+   "sha256": "e3ffdad30ffc873cda79a299cafc3e0bc62b207e6e8a631e67025b136c8a42fd",
+   "bytes": 3640
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1230_claude-code_005-짝수-공명탈출-정리-검증.md",
+   "sha256": "929c1d81964ecb76d745b432dc858e14e6a4f0e7a400c99c192f910b565c5cd5",
+   "bytes": 5586
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1330_claude-code_005-approach2-판독-T7-L2-등재.md",
+   "sha256": "8b3a3d0222ae355321a0b67a4b91b18cbd8333a206e8f4ea068fa827fbf6c38d",
+   "bytes": 5929
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1430_claude-code_005-a4a5-판독-R3-T8-완전분류-등재.md",
+   "sha256": "e0989ae2e268c42f5d2ed1456e5120cf8f9c7233b6c3a31dac96c7aefc834e3c",
+   "bytes": 4081
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1600_claude-code_006-판독-L3-R4-등재-최소성-전선.md",
+   "sha256": "460ea1a711577468350f481df0b366559e6ee461a2ba938e4d8e367c2161c298",
+   "bytes": 3308
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1700_claude-code_007-스피너-기하-완성-T9-등재.md",
+   "sha256": "e9c143e40bd30b326e48cdfc52e9374dfa055788c483d086e4a358e21896817c",
+   "bytes": 5150
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1730_claude-code_007-03-fold-lift-quotient-R5-등재.md",
+   "sha256": "b55d0780e4673df0b353bbef88883f50c1468a696ecc3d1953bedd774a84c9df",
+   "bytes": 3913
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1733_codex_Lean-v1.1-conditional-formalization-008-sync.md",
+   "sha256": "597adcc3b15ac32682927ddb15a5b76e3421bc62ec241e8e0fb5d690f2bf02e0",
+   "bytes": 3160
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1800_claude-code_007-02-character-zero-lifting-R6-등재.md",
+   "sha256": "a13ca40103399ab641ac29352841eda2a6d1ca9e8c6cce96f6c077b766eeed8a",
+   "bytes": 5131
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_1830_claude-code_007-04-d7-seed-계산-판독-등재보류.md",
+   "sha256": "f81112eebbad8ba21c8351ee62b2c0e0eae13774f360feb39c150497c7a1596c",
+   "bytes": 3617
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_2000_claude-code_008-review2-반영-T10-등재-T7-재귀속.md",
+   "sha256": "0f93adb04f67bfa7f783b49fa1be9b3c8f74b0e6c334e4e4052f8a9562e1fa00",
+   "bytes": 5952
+  },
+  {
+   "path": "logs_of_the_day/2026-08-02_2100_claude-code_008-review3-반영.md",
+   "sha256": "ba284f3027d8d1c73f9f8f4d5a3d922f3ec8e1ab674c170e613b598762725cad",
+   "bytes": 9109
+  }
+ ]
+}

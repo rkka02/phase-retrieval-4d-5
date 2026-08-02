@@ -1,0 +1,38 @@
+{
+ "frame": "certificate_d4_m11_twoline/frame_d4_m11_twoline.json",
+ "charts": {
+  "12": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.03148794174194336
+  },
+  "13": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.035819053649902344
+  },
+  "14": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.031066179275512695
+  },
+  "23": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.05141115188598633
+  },
+  "24": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.04165291786193848
+  },
+  "34": {
+   "dim_flag": 0,
+   "n_real": 0,
+   "wall_s": 0.030786752700805664
+  }
+ },
+ "all_pass": true,
+ "verdict": "ALL_CHARTS_PASS: REAL_COUNT=0 (exact)",
+ "status": "EXACT-CERTIFIED"
+}

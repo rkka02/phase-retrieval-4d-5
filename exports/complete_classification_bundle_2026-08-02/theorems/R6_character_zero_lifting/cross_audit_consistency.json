@@ -1,0 +1,64 @@
+{
+  "examples_compared": {
+    "chi0_empty_d7": [
+      "C_coefficients",
+      "E_coefficients",
+      "base_forcing_rank",
+      "character",
+      "conjugate_pairs",
+      "gr24_discriminant",
+      "gr24_regular",
+      "interpolation_rank",
+      "kernel_dimension",
+      "mu",
+      "real_fibre_count",
+      "real_root_count",
+      "squarefree"
+    ],
+    "chi0_nonempty_d7": [
+      "C_coefficients",
+      "E_coefficients",
+      "base_forcing_rank",
+      "character",
+      "conjugate_pairs",
+      "gr24_discriminant",
+      "gr24_regular",
+      "interpolation_rank",
+      "kernel_dimension",
+      "mu",
+      "real_fibre_count",
+      "real_root_count",
+      "squarefree"
+    ],
+    "natural_d7_bundle_geometry": [
+      "C_coefficients",
+      "E_coefficients",
+      "base_forcing_rank",
+      "character",
+      "conjugate_pairs",
+      "gr24_discriminant",
+      "gr24_regular",
+      "interpolation_rank",
+      "kernel_dimension",
+      "mu",
+      "real_fibre_count",
+      "real_root_count",
+      "squarefree"
+    ]
+  },
+  "independent_sha256": "254b5932fe0232effec50d37e88d00227b646b8370e702977d582eb743b72d07",
+  "primary_sha256": "863c16d62f36be4d823b6f1a0a8935cf688b302f4119644f278e1adfb8506df0",
+  "python": "3.13.5",
+  "script_sha256": "76b3556cc25ca4ca42ca2e2a64a3b41558208a8eb3837d22b0dd7ee7f238c86c",
+  "shared_character_tables": [
+    "d11",
+    "d13"
+  ],
+  "shared_first_jet_fields": [
+    "e_min",
+    "e_max",
+    "instances_checked",
+    "basis_invariance_checks"
+  ],
+  "status": "CROSS_AUDIT_CONSISTENCY_PASSED"
+}

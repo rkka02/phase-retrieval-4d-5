@@ -1,0 +1,659 @@
+⚠ [8656/8682] Replayed PhaseRetrieval.ZeroFlip
+warning: PhaseRetrieval/ZeroFlip.lean:123:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/ZeroFlip.lean:49:28: Variable name `hg` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseRetrieval/ZeroFlip.lean:337:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/ZeroFlip.lean:416:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8657/8682] Replayed PhaseRetrieval.Frame
+warning: PhaseRetrieval/Frame.lean:149:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseRetrieval/Frame.lean:343:10: Try `simp at this` instead of `simpa using this`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/Frame.lean:347:41: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/Frame.lean:348:41: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/Frame.lean:366:20: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/Frame.lean:363:21: This simp argument is unused:
+  mirror_natDegree
+
+Hint: Omit it from the simp argument list.
+  simp [k,̵ ̵m̵i̵r̵r̵o̵r̵_̵n̵a̵t̵D̵e̵g̵r̵e̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/Frame.lean:402:31: Variable name `hR` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseRetrieval/Frame.lean:472:4: `simp at hj ⊢` is a flexible tactic modifying `hj`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhaseRetrieval/Frame.lean:472:4: Try this:
+  [apply] simp only [coeff_add, coeff_smul, smul_eq_mul, coeff_zero] at hj ⊢
+info: PhaseRetrieval/Frame.lean:473:4: `calc
+  (1 - ω) * Uc.coeff j + (-Complex.I - ω * Complex.I) * Vc.coeff j =
+      (Uc.coeff j - Complex.I * Vc.coeff j) - (ω * Uc.coeff j + ω * (Complex.I * Vc.coeff j)) :=
+    by ring
+  _ = 0 := sub_eq_zero.mpr hj`
+uses `hj`, which was modified by the flexible tactic `simp` on line 472!
+warning: PhaseRetrieval/Frame.lean:472:4: `simp at hj ⊢` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhaseRetrieval/Frame.lean:472:4: Try this:
+  [apply] simp only [coeff_add, coeff_smul, smul_eq_mul, coeff_zero] at hj ⊢
+info: PhaseRetrieval/Frame.lean:473:4: `calc
+  (1 - ω) * Uc.coeff j + (-Complex.I - ω * Complex.I) * Vc.coeff j =
+      (Uc.coeff j - Complex.I * Vc.coeff j) - (ω * Uc.coeff j + ω * (Complex.I * Vc.coeff j)) :=
+    by ring
+  _ = 0 := sub_eq_zero.mpr hj`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 472!
+⚠ [8658/8682] Replayed PhaseRetrieval.Doubling
+warning: PhaseRetrieval/Doubling.lean:29:37: This simp argument is unused:
+  Polynomial.eval_comp
+
+Hint: Omit it from the simp argument list.
+  simp [evalC, Polynomial.aeval_def,̵ ̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵c̵o̵m̵p̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/Doubling.lean:39:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhaseRetrieval/Doubling.lean:303:29: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/Doubling.lean:438:10: Try `simp at this` instead of `simpa using this`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/Doubling.lean:266:21: This simp argument is unused:
+  rootReal
+
+Hint: Omit it from the simp argument list.
+  simp only [r̵o̵o̵t̵R̵e̵a̵l̵,̵ ̵Option.some.injEq, Sum.inl.injEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/Doubling.lean:298:35: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhaseRetrieval/Doubling.lean:298:35: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseRetrieval/Doubling.lean:246:4: Try this: intro U V hU hV hall hlin
+⚠ [8659/8682] Replayed PhaseRetrieval.Parity
+warning: PhaseRetrieval/Parity.lean:42:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8660/8682] Replayed PhaseRetrieval.SpinorArithmetic
+warning: PhaseRetrieval/SpinorArithmetic.lean:108:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhaseRetrieval/SpinorArithmetic.lean:112:62: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhaseRetrieval/SpinorArithmetic.lean:248:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8661/8682] Replayed PhaseRetrieval.IntensityGeometry
+warning: PhaseRetrieval/IntensityGeometry.lean:70:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8662/8682] Replayed PhaseRetrieval.SpinorObstruction
+warning: PhaseRetrieval/SpinorObstruction.lean:66:26: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8663/8682] Replayed PhaseRetrieval.EvenEscape
+warning: PhaseRetrieval/EvenEscape.lean:194:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseRetrieval/EvenEscape.lean:283:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseRetrieval/EvenEscape.lean:351:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseRetrieval/EvenEscape.lean:366:6: `Finset.filter_card_add_filter_neg_card_eq_card` has been deprecated: Use `Finset.card_filter_add_card_filter_not` instead
+warning: PhaseRetrieval/EvenEscape.lean:314:5: Variable name `hRt` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8664/8682] Replayed PhaseRetrieval.Extraction
+warning: PhaseRetrieval/Extraction.lean:45:6: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: PhaseRetrieval/Extraction.lean:54:10: This simp argument is unused:
+  this.mp
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵t̵h̵i̵s̵.̵m̵p̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/Extraction.lean:54:4: `simp [this.mp]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhaseRetrieval/Extraction.lean:54:4: Try this:
+  [apply] simp only [mul_ite, mul_one, mul_zero, ite_eq_right_iff]
+info: PhaseRetrieval/Extraction.lean:55:4: `intro h`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 54!
+warning: PhaseRetrieval/Extraction.lean:54:4: `simp [this.mp]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhaseRetrieval/Extraction.lean:54:4: Try this:
+  [apply] simp only [mul_ite, mul_one, mul_zero, ite_eq_right_iff]
+info: PhaseRetrieval/Extraction.lean:56:4: `exact absurd (Fin.ext h.symm) hjk`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 54!
+warning: PhaseRetrieval/Extraction.lean:63:6: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: PhaseRetrieval/Extraction.lean:84:8: This simp argument is unused:
+  Polynomial.aeval_C
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵a̵e̵v̵a̵l̵_̵C̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/Extraction.lean:172:6: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+warning: PhaseRetrieval/Extraction.lean:175:6: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+warning: PhaseRetrieval/Extraction.lean:200:6: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: PhaseRetrieval/Extraction.lean:203:6: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: PhaseRetrieval/Extraction.lean:221:8: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: PhaseRetrieval/Extraction.lean:224:8: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: PhaseRetrieval/Extraction.lean:548:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhaseRetrieval/Extraction.lean:804:4: `simp [Polynomial.eval_comp]` is a flexible tactic modifying `⊢`. Try `simp?` and use the suggested `simp only [...]`. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhaseRetrieval/Extraction.lean:804:4: Try this:
+  [apply] simp only [eval_add, eval_pow, eval_comp, eval_neg, eval_X, eval_mul]
+info: PhaseRetrieval/Extraction.lean:805:4: `positivity`
+modifies the current goal, which was modified by the flexible tactic `simp` on line 804!
+warning: PhaseRetrieval/Extraction.lean:831:36: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.cons_val_one,̵ ̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/Extraction.lean:850:38: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵Matrix.cons_val_zero] at haE
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/Extraction.lean:855:38: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵Matrix.cons_val_zero] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8665/8682] Replayed PhaseRetrieval.JetIdentity
+warning: PhaseRetrieval/JetIdentity.lean:106:6: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+warning: PhaseRetrieval/JetIdentity.lean:116:31: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+warning: PhaseRetrieval/JetIdentity.lean:298:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8666/8682] Replayed PhaseRetrieval.VandermondeBound
+warning: PhaseRetrieval/VandermondeBound.lean:113:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8667/8682] Replayed PhaseRetrieval.ExtractionSupport
+warning: PhaseRetrieval/ExtractionSupport.lean:61:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhaseRetrieval/ExtractionSupport.lean:66:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhaseRetrieval/ExtractionSupport.lean:139:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8668/8682] Replayed PhaseRetrieval.Orthonormalization
+warning: PhaseRetrieval/Orthonormalization.lean:210:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8669/8682] Replayed PhaseRetrieval.StiefelCompact
+warning: PhaseRetrieval/StiefelCompact.lean:79:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8670/8682] Replayed PhaseRetrieval.FailureSequence
+warning: PhaseRetrieval/FailureSequence.lean:131:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8671/8682] Replayed PhaseRetrieval.ExtractionContinuity
+warning: PhaseRetrieval/ExtractionContinuity.lean:123:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8672/8682] Replayed PhaseRetrieval.ExtractionAssembly
+warning: PhaseRetrieval/ExtractionAssembly.lean:112:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8673/8682] Replayed PhaseRetrieval.ExtractionLimit
+warning: PhaseRetrieval/ExtractionLimit.lean:58:17: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/ExtractionLimit.lean:112:22: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/ExtractionLimit.lean:112:22: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhaseRetrieval/ExtractionLimit.lean:367:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+⚠ [8674/8682] Replayed PhaseRetrieval.LineBPF
+warning: PhaseRetrieval/LineBPF.lean:126:19: Variable name `hB0` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseRetrieval/LineBPF.lean:278:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseRetrieval/LineBPF.lean:305:36: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [pow_zero, one_mul,̵ ̵m̵u̵l̵_̵o̵n̵e̵] at hscalar
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/LineBPF.lean:314:27: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [pow_zero, o̵n̵e̵_̵m̵u̵l̵,̵ ̵mul_one] at hscalar
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/LineBPF.lean:529:6: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_im, Complex.I_im, Complex.I_re, Complex.ofReal_re, Complex.ofReal_im,
+  ̲  ̲ ̲ ̲ ̲ ̲mul_one, mul_zero, z̵e̵r̵o̵_̵m̵u̵l̵,̵ ̵add_zero, zero_add] at him
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/LineBPF.lean:529:26: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_im, Complex.I_im, Complex.I_re, Complex.ofReal_re, Complex.ofReal_im,
+  ̲  ̲ ̲ ̲ ̲ ̲mul_one, mul_zero, zero_mul, a̵d̵d̵_̵z̵e̵r̵o̵,̵ ̵z̵e̵r̵o̵_̵a̵d̵d̵]̵a̲d̲d̲_̲z̲e̲r̲o̲]̲ at him
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8675/8682] Replayed PhaseRetrieval.PluckerDecomp
+warning: PhaseRetrieval/PluckerDecomp.lean:43:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhaseRetrieval/PluckerDecomp.lean:47:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhaseRetrieval/PluckerDecomp.lean:49:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhaseRetrieval/PluckerDecomp.lean:51:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhaseRetrieval/PluckerDecomp.lean:53:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhaseRetrieval/PluckerDecomp.lean:76:6: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+⚠ [8676/8682] Replayed PhaseRetrieval.SeparatorOpen
+warning: PhaseRetrieval/SeparatorOpen.lean:261:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8677/8682] Replayed PhaseRetrieval.PolyMatrixSurj
+warning: PhaseRetrieval/PolyMatrixSurj.lean:53:0: `surjective_of_submatrix_isUnit` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/PolyMatrixSurj.lean:69:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhaseRetrieval/PolyMatrixSurj.lean:85:0: `finite_not_surjective_eval` does not use the following hypotheses in its type:
+  • [DecidableEq ι'] (#5)
+  • [DecidableEq ι] (#6)
+
+Consider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/PolyMatrixSurj.lean:85:0: `finite_not_surjective_eval` does not use the following hypothesis in its type:
+  • [Fintype ι'] (#3)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+⚠ [8678/8682] Replayed PhaseRetrieval.MvSliceMatrix
+warning: PhaseRetrieval/MvSliceMatrix.lean:23:0: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:37:0: automatically included section variable(s) unused in theorem `PhaseRetrieval.eval_smul_of_isHomogeneous`:
+  [Fintype σ]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype σ] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:35:0: `eval_smul_of_isHomogeneous` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:35:0: `eval_smul_of_isHomogeneous` does not use the following hypothesis in its type:
+  • [Fintype σ] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:85:0: automatically included section variable(s) unused in theorem `PhaseRetrieval.ParamSystem.at_isHomogeneous`:
+  [Fintype σ]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype σ] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:85:0: `ParamSystem.at_isHomogeneous` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:85:0: `ParamSystem.at_isHomogeneous` does not use the following hypothesis in its type:
+  • [Fintype σ] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:93:0: `ParamSystem.sol_smul` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:93:0: `ParamSystem.sol_smul` does not use the following hypothesis in its type:
+  • [Fintype σ] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:101:0: automatically included section variable(s) unused in theorem `PhaseRetrieval.ParamSystem.eval_eq_zero_of_mem_span`:
+  [Fintype σ]
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype σ] [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:100:0: `ParamSystem.eval_eq_zero_of_mem_span` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:100:0: `ParamSystem.eval_eq_zero_of_mem_span` does not use the following hypothesis in its type:
+  • [Fintype σ] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:116:0: automatically included section variable(s) unused in theorem `PhaseRetrieval.ParamSystem.exists_pow_mem`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:114:0: `ParamSystem.exists_pow_mem` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:114:0: `ParamSystem.exists_pow_mem` does not use the following hypothesis in its type:
+  • [Fintype σ] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:152:0: automatically included section variable(s) unused in theorem `PhaseRetrieval.BoxIdx.exp_apply`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:152:0: `BoxIdx.exp_apply` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:155:0: automatically included section variable(s) unused in theorem `PhaseRetrieval.BoxIdx.exp_injective`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:155:0: `BoxIdx.exp_injective` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:165:0: automatically included section variable(s) unused in theorem `PhaseRetrieval.degree_eq_univ_sum`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:165:0: `degree_eq_univ_sum` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:171:0: `BoxIdx.degree_exp` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:180:0: automatically included section variable(s) unused in theorem `PhaseRetrieval.fromExp_exp`:
+  [DecidableEq σ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq σ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:180:0: `fromExp_exp` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:196:30: Variable name `hD` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:256:0: `support_bound_of_totalDegree_le` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:256:0: `support_bound_of_totalDegree_le` does not use the following hypothesis in its type:
+  • [Fintype σ] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:372:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseRetrieval/MvSliceMatrix.lean:486:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:606:0: `ParamSystem.cofinite_sol_trivial` does not use the following hypothesis in its type:
+  • [DecidableEq σ] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhaseRetrieval/MvSliceMatrix.lean:606:0: `ParamSystem.cofinite_sol_trivial` does not use the following hypothesis in its type:
+  • [Fintype σ] (#2)
+
+Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
+
+Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
+⚠ [8679/8682] Replayed PhaseRetrieval.StrongCompletion
+warning: PhaseRetrieval/StrongCompletion.lean:25:0: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+warning: PhaseRetrieval/StrongCompletion.lean:144:8: This simp argument is unused:
+  MvPolynomial.eval_sum
+
+Hint: Omit it from the simp argument list.
+  simp only [ParamSystem.at, strongSystem, map_mul, MvPolynomial.map_C, MvPolynomial.map_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲map_sum, M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵s̵u̵m̵,̵ ̵MvPolynomial.eval_mul, MvPolynomial.eval_C, MvPolynomial.eval_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.coe_evalRingHom, zPathPoly_eval_real,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲wPathPoly_eval_real] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/StrongCompletion.lean:144:31: This simp argument is unused:
+  MvPolynomial.eval_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [ParamSystem.at, strongSystem, map_mul, MvPolynomial.map_C, MvPolynomial.map_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲map_sum, MvPolynomial.eval_sum, M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵m̵u̵l̵,̵MvPolynomial.eval_C, MvPolynomial.eval_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.coe_evalRingHom, zPathPoly_eval_real,
+          wPathPoly_eval_real] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/StrongCompletion.lean:145:50: This simp argument is unused:
+  Polynomial.eval_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [ParamSystem.at, strongSystem, map_mul, MvPolynomial.map_C, MvPolynomial.map_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲map_sum, MvPolynomial.eval_sum, MvPolynomial.eval_mul, MvPolynomial.eval_C,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲MvPolynomial.eval_X, P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵m̵u̵l̵,̵Polynomial.eval_pow, Polynomial.coe_evalRingHom, zPathPoly_eval_real,
+          wPathPoly_eval_real] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/StrongCompletion.lean:159:8: This simp argument is unused:
+  MvPolynomial.eval_sum
+
+Hint: Omit it from the simp argument list.
+  simp only [ParamSystem.at, strongSystem, map_mul, MvPolynomial.map_C, MvPolynomial.map_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲map_sum, M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵s̵u̵m̵,̵ ̵MvPolynomial.eval_mul, MvPolynomial.eval_C, MvPolynomial.eval_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.coe_evalRingHom, zPathPoly_eval_real,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲wPathPoly_eval_real]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/StrongCompletion.lean:159:31: This simp argument is unused:
+  MvPolynomial.eval_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [ParamSystem.at, strongSystem, map_mul, MvPolynomial.map_C, MvPolynomial.map_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲map_sum, MvPolynomial.eval_sum, M̵v̵P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵m̵u̵l̵,̵MvPolynomial.eval_C, MvPolynomial.eval_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.coe_evalRingHom, zPathPoly_eval_real,
+          wPathPoly_eval_real]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/StrongCompletion.lean:160:50: This simp argument is unused:
+  Polynomial.eval_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [ParamSystem.at, strongSystem, map_mul, MvPolynomial.map_C, MvPolynomial.map_X,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲map_sum, MvPolynomial.eval_sum, MvPolynomial.eval_mul, MvPolynomial.eval_C,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲MvPolynomial.eval_X, P̵o̵l̵y̵n̵o̵m̵i̵a̵l̵.̵e̵v̵a̵l̵_̵m̵u̵l̵,̵Polynomial.eval_pow, Polynomial.coe_evalRingHom, zPathPoly_eval_real,
+          wPathPoly_eval_real]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseRetrieval/StrongCompletion.lean:229:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseRetrieval/StrongCompletion.lean:417:4: Try this: intro k hk1 hkn I hIcard U V hU hV hvals hlin
+⚠ [8680/8682] Replayed PhaseRetrieval.Classification
+warning: PhaseRetrieval/Classification.lean:70:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseRetrieval/Classification.lean:102:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Build completed successfully (8682 jobs).

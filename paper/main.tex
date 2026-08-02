@@ -1,0 +1,2294 @@
+% ============================================================
+% Paper 1: Complex phase retrieval with 4d-5 measurements —
+%          a complete classification, and exact minimal numbers
+%          for two infinite families.
+% Source of truth: CONVENTION.md v2.6 §1.2 (T1–T9, R1–R5, L1–L3)
+% Style contract (owner, 2026-08-02): friendly and concise;
+%   standard terms only where they do work; open every section
+%   with plain language; no ornamental jargon.
+% Status markers: [TO EXPAND: ...] = full transcription from the
+%   verified project document remains; statement is final.
+% ============================================================
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{mdframed}
+\definecolor{certbg}{gray}{0.965}
+\definecolor{certline}{gray}{0.45}
+\newmdenv[backgroundcolor=certbg,linecolor=certline,linewidth=0.7pt,
+  roundcorner=2.5pt,innerleftmargin=10pt,innerrightmargin=10pt,
+  innertopmargin=8pt,innerbottommargin=3pt,skipabove=10pt,
+  skipbelow=10pt]{certbox}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Wr}{\operatorname{Wr}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\mc}[1]{m_{\C}(#1)}
+\newcommand{\mch}[1]{m_{\C}^{\mathrm{Herm}}(#1)}
+
+\title[Phase retrieval with $4d-5$ measurements]{Complex phase retrieval with $4d-5$ measurements:\\ a complete classification of dimensions}
+
+\author{Minwook Kim}
+\address{Independent researcher, Daejeon, South Korea}
+\email{brian10kim22@gmail.com}
+
+\date{August 2026}
+
+\begin{document}
+
+\begin{abstract}
+Phase retrieval asks for the recovery of a vector $x\in\C^d$, up to a global
+phase factor, from the intensities $|\langle a_j,x\rangle|^2$ of finitely many
+linear measurements. For every $d$, some $4d-4$ generic measurement vectors
+suffice, and for a while $4d-4$ was conjectured to be optimal, until Vinzant
+found $11=4\cdot4-5$ vectors that work in $\C^4$. This left a basic question
+open in every dimension: do $4d-5$ vectors suffice?
+
+We answer this question completely: for every $d\ge2$, a phase-retrieving
+family of $4d-5$ vectors in $\C^d$ exists if and only if $d-1$ is not a
+power of two.
+The proof runs through a reduction to real polynomial algebra, a one-line
+family of frames (explicit up to an eventual rotation threshold) in every
+even dimension, a doubling operation that transports constructions from
+dimension $d$ to dimension $2d-1$, and a parity obstruction from the degree
+of a determinantal variety in the exceptional dimensions $d=2^k+1$.
+
+Combining the classification with a topological obstruction of independent
+interest --- a spin bundle on $\CP^{d-2}$ manufactured from a hypothetical
+frame, whose $K$-theory class must be integral but is not --- we also determine
+the minimal measurement number exactly for an infinite family: for
+$d=2^s+2$ $(s\geq 1)$, exactly $4d-5$ measurements are needed. This
+generalizes the recent result $\mc{4}=11$ of Huang from $d=4$ to
+$d=4,6,10,18,34,\ldots$, and complements the classical exceptional family
+$\mc{2^k+1}=4d-4$, established sharply by Conca, Edidin, Hering and
+Vinzant after the earlier topological lower bounds of Heinosaari,
+Mazzarella and Wolf.
+
+All constructions in small dimensions come with exact, machine-verifiable
+certificates (rational arithmetic, Gr\"obner bases, real-root counting),
+archived with the paper. The main chain is additionally formalized in
+Lean: the classification is machine-checked conditional on two declared
+classical inputs, and its central new ingredients --- the even-dimensional
+escape theorem and the strong completion of separators --- are
+kernel-checked with no assumptions beyond Lean's standard axioms.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+\subsection{The problem}
+A camera sensor, an X-ray detector, or a photon counter measures how much
+light arrives --- never the phase of the wave that carried it. Mathematically,
+one fixes measurement vectors $a_1,\dots,a_m\in\C^d$ and observes
+\[
+\Phi_A(x)=\bigl(|\langle a_1,x\rangle|^2,\dots,|\langle a_m,x\rangle|^2\bigr),
+\qquad x\in\C^d .
+\]
+Since $\Phi_A(x)=\Phi_A(\omega x)$ for any unimodular $\omega$, the best one
+can hope for is to recover $x$ up to a global phase. The family
+$A=(a_1,\dots,a_m)$ \emph{does phase retrieval} if this hope is realized:
+$\Phi_A(x)=\Phi_A(y)$ forces $y=\omega x$ with $|\omega|=1$.
+
+The basic question is how small $m$ can be. Write $\mc{d}$ for the minimal
+$m$ for which some family of $m$ vectors in $\C^d$ does phase retrieval.
+Three facts frame the problem.
+\begin{itemize}
+\item \emph{Upper bound.} Generic $4d-4$ vectors do phase retrieval
+  \cite{ConcaEdidinHeringVinzant2015}, so $\mc{d}\le 4d-4$.
+\item \emph{Lower bound.} For $d>4$,
+  \[
+  \mc{d}\;\ge\;4d-2-2\alpha(d-1)+\epsilon_\alpha,
+  \qquad
+  \epsilon_\alpha=
+  \begin{cases}
+  2,&d\text{ odd},\ \alpha\equiv3\ (\mathrm{mod}\ 4),\\
+  1,&d\text{ odd},\ \alpha\equiv2\ (\mathrm{mod}\ 4),\\
+  0,&\text{otherwise},
+  \end{cases}
+  \]
+  where $\alpha=\alpha(d-1)$ counts the ones in the binary expansion of
+  $d-1$ \cite[Theorem 5.2]{WangXu2019}. The bound there is proved for
+  \emph{generalized} measurements: writing $\mch{d}$ for the minimal
+  number of arbitrary Hermitian-matrix measurements (same counting
+  normalization as ours), one has
+  \[
+  \mc{d}\;\ge\;\mch{d}\;\ge\;4d-2-2\alpha+\epsilon_\alpha,
+  \]
+  the first inequality because rank-one frames are a subclass of Hermitian
+  measurements. We keep the two symbols separate throughout: $\mc{d}$
+  always means the rank-one (frame) minimum, $\mch{d}$ the generalized
+  one. (The earlier topological bound of Heinosaari--Mazzarella--Wolf
+  \cite{HeinosaariMazzarellaWolf2013} reads $\mc{d}\ge4d-3-2\alpha$ in
+  this normalization; see Remark~\ref{rem:convention} for the conversion
+  between vector counts and their observable counts.)
+\item \emph{The gap.} The conjecture that $4d-4$ is optimal
+  \cite{BandeiraCahillMixonNelson2014} failed: Vinzant constructed $11=4\cdot 4-5$
+  vectors doing phase retrieval in $\C^4$ \cite{Vinzant2015}. Very recently,
+  Huang \cite{Huang2026} proved $\mc{4}=11$: eleven is not just possible but
+  optimal in $\C^4$.
+\end{itemize}
+Between the general bounds there is a genuine no-man's-land, and the first
+step into it is the value $m=4d-5$. Say that \emph{$\PR(d)$ holds} if some
+family of exactly $4d-5$ vectors does phase retrieval in $\C^d$. Before this
+work, $\PR(d)$ was known for $d=4$ (Vinzant) and known to fail for
+$d=2^k+1$ (Conca--Edidin--Hering--Vinzant
+\cite[Proposition 5.4]{ConcaEdidinHeringVinzant2015}); every other dimension
+was open.
+
+\begin{remark}[Counting conventions]\label{rem:convention}
+We count measurement \emph{vectors} $a_j$; \cite{WangXu2019} counts
+measurement \emph{matrices} $A_j$, which is the same normalization. The
+bounds of \cite{HeinosaariMazzarellaWolf2013} are stated for numbers of
+independent self-adjoint observables; a phase-retrieving family
+$a_1,\dots,a_N$ Parseval-normalizes to an $N$-outcome rank-one POVM whose
+outcome probabilities have $N-1$ independent coordinates, so observable
+counts and vector counts differ by bookkeeping. To avoid any off-by-one
+ambiguity we quote their bound in the frame normalization used by
+\cite[Remark 5.6]{ConcaEdidinHeringVinzant2015} and \cite{Huang2026}.
+\end{remark}
+
+\subsection{Main results}
+
+\begin{theorem}[Complete classification]\label{thm:classification}
+Let $d\ge2$. Then $\PR(d)$ holds if and only if $d-1$ is not a power of two
+\textup{(}$1=2^0$ included\textup{)}. Equivalently: $4d-5$ measurements
+suffice in every dimension except $d=2,3,5,9,17,33,\dots,2^k+1,\dots$,
+where they do not.
+\end{theorem}
+
+The exceptional dimensions were known ($d=2,3$ classically, $d=2^k+1$ with
+$k\ge2$ by \cite{ConcaEdidinHeringVinzant2015}; the parity proof of
+Section~\ref{sec:parity} covers all of them uniformly); the content of
+Theorem~\ref{thm:classification} is the existence half, and it closes the
+$4d-5$ question in all dimensions at once.
+
+\begin{theorem}[Exact minimal numbers for three families]\label{thm:exact}
+\
+\begin{enumerate}
+\item[(i)] If $d=2^k+1$ $(k\ge0)$, then $\mc{d}=4d-4$
+  \emph{(known: \cite[Proposition 5.4]{ConcaEdidinHeringVinzant2015} for
+  the lower bound at $k\ge2$, generic $4d-4$ for the upper; the values
+  $\mc2=4$ and $\mc3=8$ are classical, and the proof of
+  Theorem~\ref{thm:parity} covers every $k\ge0$ uniformly)}.
+\item[(ii)] If $d=2^s+2$ $(s\ge1)$, then $\mc{d}=4d-5$. \emph{(New for
+  $s\ge2$; the case $d=4$ is \cite{Huang2026}.)}
+\item[(iii)] If $d$ is odd and $\alpha(d-1)=2$ --- that is,
+  $d=2^k+2^j+1$ with $k>j\ge1$, so $d=7,11,13,19,21,25,\dots$ --- then
+  $\mc{d}=4d-5$. \emph{(Lower bound: \cite[Theorem 5.2]{WangXu2019};
+  upper bound: Theorem~\ref{thm:classification}. For $d=7$ the optimum is
+  attained by the explicit certified frame of
+  Section~\ref{sec:certificates}.)}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Rank one is strictly harder than higher rank]
+\label{rem:separation}
+For $d=2^s+2$ with $s\ge2$, Wang--Xu also determine the generalized
+minimal number: $\mch{d}=4d-6$
+\cite[Theorem 5.3]{WangXu2019}. Combined with (ii), the family
+$d=6,10,18,34,\dots$ therefore \emph{separates} rank-one from higher-rank
+phase retrieval: $\mc{d}=\mch{d}+1$ --- rank-one frames need exactly one
+more measurement than Hermitian matrix measurements, in every dimension
+of this infinite family.
+The spinor obstruction behind (ii) is genuinely rank-one --- and this
+separation shows that no rank-blind argument could have proved it.
+\end{remark}
+
+Part (ii) is where topology enters. The Wang--Xu bound gives
+$\mc{d}\ge\mch{d}\ge 4d-6$ for $d=2^s+2$; we must rule out equality, i.e.\ rule out
+phase retrieval with $m=4d-6$. A hypothetical such family embeds $\CP^{d-1}$
+into $\R^{4d-7}$ by its intensities; over the hyperplane cut out by one
+measurement vector, the normal geometry produces an oriented spin bundle
+$\eta$ on $\CP^{d-2}$ with Euler class zero, and the class of its half-spinor
+bundle can be computed exactly:
+\[
+[S^+(\eta)]
+=2^{d-4}(1+\mu)^{d/2}\Bigl(1+\tfrac\mu2\Bigr)^{-d}
+\in K^0(\CP^{d-2})=\Z[\mu]/(\mu^{d-1}).
+\]
+When $d-2=2^s$ the top coefficient of this class is a half-integer --- but
+$K$-classes of honest vector bundles have integer coordinates. The
+contradiction kills $m=4d-6$.
+
+Two further groups of results round out the picture.
+
+\emph{Explicit certificates.} The classification is an existence theorem;
+independently of it, we exhibit concrete phase-retrieving families with
+$4d-5$ vectors for $d=4,6,7,8,10$, each certified by exact computation
+(Section~\ref{sec:certificates}). The certificates are not decorative: they
+anchor the general machinery at its base cases, and every general-purpose
+constant in the paper (degrees, root counts, parities) is cross-checked
+against them.
+
+\emph{Structure.} The two engines of the existence proof --- an analytic
+degeneration in even dimensions and an algebraic doubling of constructions ---
+turn out to be the descending and ascending halves of one identity,
+$U(t)V(-t)=U(-t)V(t)$, and their combinatorial shadow is a Catalan number
+that counts domino tableaux (Section~\ref{sec:structure}). We record this
+because it explains \emph{why} the same powers of two govern both halves of
+the classification.
+
+\subsection{Nineteen vectors, before any proofs}\label{subsec:nineteen}
+The claims above are falsifiable in minutes, and we invite the reader to
+try. The rows of the following list are $19=4\cdot6-5$ measurement vectors
+in $\C^6$ that do phase retrieval; by Theorem~\ref{thm:exact}(ii)
+\textup{(}$6=2^2+2$\textup{)}, \emph{no eighteen vectors can}. Every entry
+is a Gaussian integer --- no decimals, no approximation. (The first eleven
+rows are $(1,r,\dots,r^5)$ for $r=-5,\dots,5$; the last eight are the
+moment-curve vectors of $\zeta s$, $\zeta=\frac{-7+24i}{25}$,
+$s\in\{-5,\dots,-1,1,3,4\}$, cleared of denominators: scaling a
+measurement vector by a nonzero constant scales the intensity
+$|\langle a,x\rangle|^2$ by a positive constant and changes nothing about
+recoverability.)
+
+\begin{certbox}
+\noindent{\small\textbf{The frame $A_6$} --- nineteen measurement vectors
+for $\C^6$; eighteen are impossible
+\textup{(}Theorem~\ref{thm:exact}\textup{(ii)}\textup{)}.}
+{\scriptsize\begin{verbatim}
+A6 = [
+ [1, -5, 25, -125, 625, -3125],
+ [1, -4, 16, -64, 256, -1024],
+ [1, -3, 9, -27, 81, -243],
+ [1, -2, 4, -8, 16, -32],
+ [1, -1, 1, -1, 1, -1],
+ [1, 0, 0, 0, 0, 0],
+ [1, 1, 1, 1, 1, 1],
+ [1, 2, 4, 8, 16, 32],
+ [1, 3, 9, 27, 81, 243],
+ [1, 4, 16, 64, 256, 1024],
+ [1, 5, 25, 125, 625, 3125],
+ [9765625, 13671875+46875000j, -205859375+131250000j,
+  -918203125-804375000j, 2575515625-5533500000j, 30166521875+4615575000j],
+ [9765625, 10937500+37500000j, -131750000+84000000j,
+  -470120000-411840000j, 1054931200-2266521600j, 9884965888+1512431616j],
+ [9765625, 8203125+28125000j, -74109375+47250000j,
+  -198331875-173745000j, 333786825-717141600j, 2345748741+358907112j],
+ [9765625, 5468750+18750000j, -32937500+21000000j,
+  -58765000-51480000j, 65933200-141657600j, 308905184+47263488j],
+ [9765625, 2734375+9375000j, -8234375+5250000j,
+  -7345625-6435000j, 4120825-8853600j, 9653287+1476984j],
+ [9765625, -2734375-9375000j, -8234375+5250000j,
+  7345625+6435000j, 4120825-8853600j, -9653287-1476984j],
+ [9765625, -8203125-28125000j, -74109375+47250000j,
+  198331875+173745000j, 333786825-717141600j, -2345748741-358907112j],
+ [9765625, -10937500-37500000j, -131750000+84000000j,
+  470120000+411840000j, 1054931200-2266521600j, -9884965888-1512431616j],
+]
+\end{verbatim}}
+\end{certbox}
+
+\noindent
+A thirty-second check: the $19\times36$ real matrix with rows
+$\operatorname{Re}\otimes\operatorname{Im}$ of $\bar a_j a_j^{\top}$ has
+rank $19$, so no displayed measurement is linearly redundant in the
+lifted Hermitian measurement map --- a necessary sanity check only. The
+substance is the certified
+statement --- that the associated polynomial system has \emph{no real
+solutions}, hence that these rows separate every pair $x\not\sim y$ ---
+is an exact computation that the reader can rerun from the archived
+scripts \cite{ProjectArtifacts2026} in seconds for this
+frame; Theorem~\ref{thm:oneline} (Appendix~\ref{app:reduction}) is the
+statement that this computation proves phase retrieval. Section
+\ref{sec:certificates} lists such data for
+$d=4,6,7,8,10$, and the impossibility of the same at $d=5$ and $d=9$ is
+Theorem~\ref{thm:parity}.
+
+\subsection{How the proof goes}\label{subsec:overview}
+The path from measurement vectors to polynomial algebra is short, and
+everything else happens on the polynomial side.
+
+\emph{Step 1: a dictionary (Section~\ref{sec:dictionary}).}
+Sample all measurement vectors from the moment curve
+$a(z)=(1,\bar z,\dots,\bar z^{d-1})$; then $\langle a(z),x\rangle=f_x(z)$
+where $f_x$ is the polynomial with coefficient vector $x$. Recovering $x$ up
+to phase becomes: recovering a polynomial of degree $\le d-1$, up to phase,
+from $|f(z)|^2$ at chosen points. Real sample points are cheap but blind ---
+$f$ and its ``mirror'' $f^{\#}$ (conjugate coefficients) satisfy
+$|f(r)|=|f^{\#}(r)|$ for every real $r$ --- so the whole game is played by
+few non-real points against the mirror ambiguity and its variants
+$f=hu\mapsto \omega h u^{\#}$.
+
+\emph{Step 2: separators (Section~\ref{sec:separators}).}
+For a non-real point $z$ and real polynomials $U,V$ set
+\[
+\Delta_z(U,V)=\tfrac1{2i}\bigl(U(z)V(\bar z)-U(\bar z)V(z)\bigr),
+\]
+a real linear form in the Pl\"ucker coordinates of the plane spanned by
+$U,V$. If $u=U+iV$, then $|u(z)|^2-|u^{\#}(z)|^2=4\Delta_z(U,V)$: the form
+$\Delta_z$ measures exactly how well the point $z$ distinguishes $u$ from
+its mirror. Call $2n-2$ non-real points an \emph{$n$-separator} if no real
+$2$-plane of polynomials of degree $\le n$ satisfies all $2n-2$ equations
+$\Delta_z=0$. The frame-building theorem (Theorem~\ref{thm:frame}) says:
+a (slightly reinforced) $n$-separator plus $2n+1$ real points is a
+phase-retrieving family of $4d-5$ vectors, $d=n+1$.
+
+\emph{Step 3: two sources of separators (Sections~\ref{sec:even} and
+\ref{sec:doubling}).}
+For even $d$ we produce separators by a degeneration argument: as the
+line of sample points rotates onto the imaginary axis, all separator
+equations collapse onto one \emph{half-turn} identity with a large kernel;
+the first derivative in the rotation parameter is an explicit Wronskian
+one level down, and summing the derivative over the $\pm$ pairs of the
+sample pattern leaves a polynomial constraint that overdetermines it ---
+by exactly one, thanks to a parity gap that exists precisely for even $d$
+(Theorem~\ref{thm:evenescape}).
+For the doubling, if $2n-2$ points separate in degree $n$, then $2n$ points
+on the imaginary axis together with square roots of the old points separate
+in degree $2n$ (Theorem~\ref{thm:doubling}): the imaginary axis forces an
+even-function factorization, and taking square roots undoes it. Iterating
+doubling from even base cases reaches every $n$ that is not a power of two.
+
+\emph{Step 4: the obstruction at $n=2^k$ (Section~\ref{sec:parity}).}
+The locus of $d\times d$ matrices of rank $\le2$ has projective dimension
+$4d-5$ and degree
+\[
+\Delta_d=\binom{2d-3}{d-1}\,C_{d-2},
+\qquad C_{m}=\tfrac1{m+1}\binom{2m}{m},
+\]
+and the 2-adic valuation of $\Delta_d$ is $2(\alpha(d-1)-1)$. So $\Delta_d$
+is odd exactly when $d-1$ is a power of two --- and a conjugation-stable
+variety of odd degree meets every real linear space of complementary
+dimension in a real point. Applied to the kernel of the measurement map,
+this real point is a nonzero Hermitian matrix of rank $\le2$, i.e.\ a
+phase-retrieval failure. This proves the impossibility half of
+Theorem~\ref{thm:classification} for \emph{all} frames, not only ours.
+
+\emph{Step 5: exactness for $d=2^s+2$ (Section~\ref{sec:spinor}).}
+Independent of Steps 1--4, the spinor obstruction described after
+Theorem~\ref{thm:exact} eliminates $m=4d-6$ when $d-2$ is a power of two.
+
+\subsection{Relation to earlier work}
+The impossibility half of Theorem~\ref{thm:classification} is not new:
+Heinosaari--Mazzarella--Wolf \cite{HeinosaariMazzarellaWolf2013} first
+excluded $4d-6$ measurements at $d=2^k+1$ by topological embedding
+results, and Conca--Edidin--Hering--Vinzant proved the sharp exclusion of
+$4d-5$ --- Theorem~\ref{thm:exact}(i) --- by the determinantal-parity
+argument that Section~\ref{sec:parity} presents in streamlined form
+\cite[Proposition~5.4, Lemma~5.5, Remark~5.6]{ConcaEdidinHeringVinzant2015}.
+What is new in this paper is the \emph{existence} half in every
+non-exceptional dimension, the exact valuation
+$\nu_2(\Delta_d)=2(\alpha(d-1)-1)$ linking that parity to the
+constructive obstruction, the spinor bound of Section~\ref{sec:spinor},
+and the resulting exact values (ii)--(iii) of Theorem~\ref{thm:exact}.
+The generic $4d-4$ upper bound and the rank-$2$ criterion we use
+throughout are also from \cite{ConcaEdidinHeringVinzant2015} (see
+\cite{BalanCasazzaEdidin2006,BandeiraCahillMixonNelson2014}); the
+lower bounds feeding Theorem~\ref{thm:exact}(ii)--(iii) are Wang--Xu's
+\cite[Theorem~5.2]{WangXu2019}, whose Theorem~5.3 also determines the
+generalized minimal numbers appearing in
+Remark~\ref{rem:separation}. The $d=4$ construction is Vinzant's
+\cite{Vinzant2015}; the exact value $\mc4=11$ and the idea that normal
+bundles of the intensity embedding obstruct phase retrieval are Huang's
+\cite{Huang2026}, whose argument Section~\ref{sec:spinor} generalizes
+from Pontryagin classes in one dimension to spinor $K$-theory in an
+infinite family. The real Wronski results used in
+Section~\ref{sec:structure} are due to Mukhin--Tarasov--Varchenko
+\cite{MukhinTarasovVarchenko2009}, with tableau context from Purbhoo
+\cite{Purbhoo2013}.
+
+\subsection{Verification and provenance}\label{subsec:verification}
+The mathematics in this paper was developed collaboratively by AI systems
+under human direction. The proofs are printed in full and stand or fall
+on their own; where finite computation is invoked, it was performed in
+exact rational arithmetic, and the inputs, scripts, and hashes are
+archived (Appendix~\ref{app:artifacts}). A machine formalization of the
+main chain, conditional on exactly two declared classical inputs,
+accompanies the archive. To keep the scope of each verification claim
+exact, every formally backed statement in this paper falls into one of
+three categories, and we say which where it matters:
+\begin{itemize}
+\item \emph{conditional formalization} --- the derivation is
+  machine-checked in Lean from two explicitly declared assumptions,
+  each a published classical input stated with its full hypotheses
+  so that the machine must discharge every application condition: the
+  odd-degree real-section principle with the Pl\"ucker degree of
+  $\Gr(2,n+1)$, and the rank-two Hermitian kernel criterion with the
+  determinantal degree formula. \emph{No statement original to this
+  paper is assumed.} What is machine-checked over these two inputs
+  includes the polynomial dictionary, the zero-flip normal form, the
+  separator-to-frame theorem, the doubling step, and the assembly of
+  Theorem~\ref{thm:classification}. This is a conditional
+  formalization, not a complete formal proof of the classification.
+\item \emph{axiom-free formalization} --- proved in Lean with no
+  declared assumptions at all. This covers the arithmetic core (the
+  Catalan and binomial $2$-adic valuations of Lemma~\ref{lem:nu2} and
+  the half-integrality of Proposition~\ref{prop:integrality}, for all
+  $s$); \emph{the whole of Theorem~\ref{thm:evenescape}}, analytic
+  extraction included (Remark~\ref{rem:escapelean}); and the strong
+  completion of separators
+  (Lemmas~\ref{lem:genericempty}--\ref{lem:strongcompletion} in their
+  registered existence form), proved in Lean by a constructive route
+  through the non-resonant line of Appendix~\ref{app:reduction} and a
+  Macaulay-type elimination (Remark~\ref{rem:stronglean}).
+\item \emph{exact finite certificates} --- rational-arithmetic
+  computations for the concrete frames of
+  Section~\ref{sec:certificates}, rerunnable from the archive.
+\end{itemize}
+The geometric and $K$-theoretic construction of
+Section~\ref{sec:spinor} (the embedding, the bundles, the Gysin
+argument) is \emph{not} formalized in the accompanying package: of the
+spinor argument, only the coefficient arithmetic is
+(Remark~\ref{rem:formal}).
+Appendix~\ref{app:ai} states the collaboration and
+responsibility model.
+
+% ============================================================
+\section{From vectors to polynomials}\label{sec:dictionary}
+% ============================================================
+
+This section sets up the only translation step in the paper. Nothing in it
+is difficult, but the classification lives or dies by the bookkeeping here,
+so we spell it out.
+
+\begin{definition}[Moment-curve frames]\label{def:frame}
+Our inner product $\langle a,x\rangle=\sum_j\bar a_jx_j$ is
+conjugate-linear in the first argument; this is why the moment curve
+carries conjugated powers. For $z\in\C$ let
+$a(z)=(1,\bar z,\bar z^2,\dots,\bar z^{d-1})^{\top}\in\C^d$.
+Given distinct reals $r_1,\dots,r_{2d-1}$ and distinct non-real points
+$z_1,\dots,z_q$ (no two equal or conjugate), let
+\[
+A(R,Z)=\bigl[a(r_1),\dots,a(r_{2d-1}),\,a(z_1),\dots,a(z_q)\bigr]
+\in\C^{d\times(2d-1+q)} .
+\]
+With $q=2d-4$ this has $4d-5$ columns; that is the only budget we use for
+constructions.
+\end{definition}
+
+\begin{definition}[Dictionary]\label{def:dictionary}
+For $x\in\C^d$ let $f_x(z)=\sum_{k=0}^{d-1}x_{k+1}z^k$, so
+$\langle a(z),x\rangle=f_x(z)$. For a polynomial
+$f(z)=\sum c_kz^k$ write $f^{\#}(z)=\sum \bar c_kz^k$. For real $r$,
+$f^{\#}(r)=\overline{f(r)}$, hence $|f(r)|^2=f(r)f^{\#}(r)$; in general
+$|f(z)|^2 = f(z)\,f^{\#}(\bar z)$.
+\end{definition}
+
+Thus $x\mapsto f_x$ converts measurement questions about vectors into
+evaluation questions about polynomials of degree $\le d-1$. The mirror
+$f\mapsto f^{\#}$ fixes exactly the real-coefficient polynomials, and
+$|f|$ and $|f^{\#}|$ agree on the whole real line. The first lemma says that
+after enough real samples, mirroring \emph{parts} of $f$ is the only
+ambiguity left.
+
+\begin{lemma}[Zero-flip normal form]\label{lem:zeroflip}
+Let $f,g$ have degree $\le d-1$ and suppose $ff^{\#}=gg^{\#}$ as polynomials
+--- which holds as soon as $|f|=|g|$ at $2d-1$ distinct real points. Then
+there are polynomials $h,u$ and a unimodular $\omega$ with
+\[
+f=hu,\qquad g=\omega\,h\,u^{\#},\qquad \deg h+\deg u\le d-1 .
+\]
+\end{lemma}
+
+\begin{proof}
+If $f=0$ then $gg^{\#}=0$, so $g=0$, and the conclusion holds trivially
+(take $h=0$, $u=1$, $\omega=1$); symmetrically for $g=0$. So assume
+$f,g\neq0$. The polynomial
+$p=ff^{\#}=gg^{\#}$ has degree $\le 2d-2$; at $2d-1$ real points $p$ is
+determined by the stated equalities, and $ff^{\#}-gg^{\#}$ vanishes there,
+so it vanishes identically. Now compare root multisets in $\C$. Roots of
+$f^{\#}$ are conjugates of roots of $f$ (with the same multiplicities), so
+$Z(f)\sqcup \overline{Z(f)}=Z(g)\sqcup\overline{Z(g)}$ as multisets. Let
+$h$ be the monic gcd of $f$ and $g$ (any scalar ambiguity is absorbed into
+$u$ and $\omega$ below) and write $f=hu$, $g=hv$ with $\gcd(u,v)=1$.
+Cancelling $h\,h^{\#}$ from $ff^{\#}=gg^{\#}$ gives $uu^{\#}=vv^{\#}$; since
+$u,v$ share no root, every root of $v$ is a root of $u^{\#}$ and conversely,
+with multiplicities, so $v=\lambda u^{\#}$ for a scalar $\lambda$. Comparing
+$uu^{\#}=vv^{\#}=|\lambda|^2u^{\#}u$ forces $|\lambda|=1$. Degrees add up as
+claimed.
+\end{proof}
+
+Geometrically: $g$ is obtained from $f$ by keeping the factor $h$ and
+mirroring the factor $u$ --- flipping some roots of $f$ across the real
+axis. Real samples cannot see the flip; non-real samples can, and the next
+definition quantifies how.
+
+\begin{definition}[Secant forms]\label{def:secant}
+For non-real $z$ and real polynomials $U,V$ set
+\[
+\Delta_z(U,V)=\tfrac1{2i}\bigl(U(z)V(\bar z)-U(\bar z)V(z)\bigr)\in\R .
+\]
+For $u=U+iV$ a direct expansion gives
+\begin{equation}\label{eq:fourdelta}
+|u(z)|^2-|u^{\#}(z)|^2=4\,\Delta_z(U,V).
+\end{equation}
+$\Delta_z$ is a real \emph{linear} form in the Pl\"ucker coordinates
+$U_aV_b-U_bV_a$ of the real $2$-plane $\langle U,V\rangle$, and the
+function $z\mapsto\Delta_z(U,V)$ vanishes for \emph{every} non-real $z$
+iff $U,V$ are proportional.
+\end{definition}
+
+Identity \eqref{eq:fourdelta} is the pivot of the whole paper: the failure
+of the point $z$ to distinguish $u$ from $u^{\#}$ is a \emph{linear}
+condition on the plane spanned by the real and imaginary parts of $u$. One
+non-real point kills one plane's worth of mirror ambiguities; the question
+becomes how few points kill them all, and that is a question about linear
+sections of a Grassmannian.
+
+\begin{remark}[The full reduction]\label{rem:reduction}
+For moment-curve frames whose non-real points lie on one or two lines
+through the origin, the criterion sharpens to an exact equivalence: the
+frame does phase retrieval \emph{if and only if} one explicit polynomial
+system has no real solutions. This is what makes the certificates of
+Section~\ref{sec:certificates} possible, and it is proved in full in
+Appendices~\ref{app:reduction} (one line) and \ref{app:deficit} (two
+lines). The main chain of Sections~\ref{sec:separators}--\ref{sec:parity}
+does not depend on it.
+\end{remark}
+
+% ============================================================
+\section{Separators and the frame theorem}\label{sec:separators}
+% ============================================================
+
+Here is the exact combinatorial object the constructions must produce.
+
+\begin{definition}[Separator]\label{def:separator}
+Let $n\ge2$. A list $Z=(z_1,\dots,z_{2n-2})$ of non-real points, no two
+equal or conjugate, is an \emph{$n$-separator} if no real $2$-plane
+$\langle U,V\rangle\subset\R[t]_{\le n}$ satisfies
+$\Delta_{z_j}(U,V)=0$ for all $j$. It is a \emph{strong} $n$-separator if,
+in addition, for every $1\le k<n$ and every subset $I\subset Z$ of size
+$2k-1$, the corresponding linear section of the \emph{complex} Grassmannian
+$\Gr(2,\C[t]_{\le k})$ is empty.
+\end{definition}
+
+The count $2n-2$ matches the dimension of $\Gr(2,\R[t]_{\le n})$: it is
+the complementary-dimension threshold suggested by the complex geometry.
+(We do not claim fewer conditions could never work --- real sections of
+positive-dimensional complex varieties can be empty --- only that this is
+the natural budget, and Section~\ref{sec:doubling} determines exactly when
+it is achievable.)
+
+Three lemmas make separators robust. The proofs are short.
+
+\begin{lemma}[No common zero at all points]\label{lem:bpf}
+No $2$-plane of polynomials --- real or complex --- satisfies
+$\Delta_z=0$ for \emph{every} non-real $z$.
+\end{lemma}
+
+\begin{proof}
+$B(z,w)=U(z)V(w)-U(w)V(z)$ is a polynomial in two variables vanishing on
+$\{(z,\bar z):z\in\C\setminus\R\}$. In the real coordinates $z=x+iy$,
+$w=x-iy$, this set is the locus $\{y\neq0\}\subset\R^2$ of a totally real
+$2$-plane in $\C^2$; a polynomial vanishing on a nonempty Euclidean-open
+subset of $\R^2$ vanishes on $\R^2$, and a holomorphic polynomial
+vanishing on the totally real $\R^2\subset\C^2$ vanishes identically
+(its coefficients are iterated derivatives along real directions). Hence
+$U(z)V(w)\equiv U(w)V(z)$, and comparing coefficients forces $U,V$
+proportional.
+\end{proof}
+
+\begin{lemma}[Generic overdetermined sections are empty]\label{lem:genericempty}
+Let $k\ge1$ and $r=2k-1$. For a generic list of $r$ non-real points, the
+corresponding forms have empty common zero locus on
+$X_k:=\Gr(2,\C[t]_{\le k})$ (of complex dimension $2k-2$); the exceptional
+lists are contained in a proper Zariski-closed subset of the parameter
+space below.
+\end{lemma}
+
+\begin{proof}
+The form $\Delta_z$ involves both $z$ and $\bar z$, so it is not algebraic
+in the single complex parameter $z$; we complexify the real and imaginary
+parts instead. Let $P=(\mathbb A^2_{\C})^{r}$ with coordinates
+$(x_j,y_j)$, and for $W=\langle U,V\rangle\in X_k$ define the
+Pl\"ucker-linear form
+\[
+s_{x,y}(W)=\tfrac1{2i}\bigl(U(x+iy)V(x-iy)-U(x-iy)V(x+iy)\bigr)
+\in\C[x,y],
+\]
+which on the real locus $(x,y)\in\R^2$ is exactly $\Delta_{x+iy}(W)$.
+Consider the incidence variety
+\[
+I=\{(W,p)\in X_k\times P:\ s_{x_j,y_j}(W)=0\ \text{for }j=1,\dots,r\}.
+\]
+For fixed $W$ the polynomial $s_{x,y}(W)$ is not identically zero: if it
+were, its vanishing on the real locus would give $\Delta_z(W)=0$ for every
+non-real $z$, contradicting Lemma~\ref{lem:bpf}. Hence its zero set in
+$\mathbb A^2$ has dimension at most one, and the fiber $I_W$, a product of
+$r$ such conditions, has dimension at most $r$. Therefore
+\[
+\dim I\le(2k-2)+r=4k-3<4k-2=\dim P .
+\]
+Since $X_k$ is projective, the projection $X_k\times P\to P$ is proper, so
+$\pi(I)\subset P$ is Zariski closed, and by the dimension estimate it is a
+proper subset. Its complement is a nonempty Zariski-open set of parameter
+lists with empty common section; intersecting with the Zariski-open
+conditions $y_j\ne0$, $z_j\ne z_\ell$, $z_j\ne\bar z_\ell$ and using that
+real points are Zariski-dense in $P$, the good real lists are nonempty and
+Euclidean-dense.
+\end{proof}
+
+\begin{lemma}[Strong completion]\label{lem:strongcompletion}
+If an $n$-separator exists, then a strong $n$-separator with rational real
+and imaginary parts exists arbitrarily close to it.
+\end{lemma}
+
+\begin{proof}
+Three kinds of conditions are combined, and it helps to keep them
+separate. \emph{First}, the bad-separator locus is Euclidean-closed: it is
+the image of a closed set under the projection from the product of the
+\emph{compact} real Grassmannian with the parameter space, so ``some real
+plane satisfies all $2n-2$ closed conditions'' survives limits of point
+lists; hence the separator lists form a Euclidean-open set, nonempty by
+hypothesis. \emph{Second}, for each degree $k<n$ and each of the finitely
+many $(2k-1)$-element index subsets, Lemma~\ref{lem:genericempty} gives a
+nonempty Zariski-open strongness condition; their finite intersection is
+Zariski-open dense, hence Euclidean-dense. \emph{Third}, distinctness and
+non-conjugacy are Zariski-open and dense as well. The intersection of a
+nonempty Euclidean-open set with finitely many Euclidean-dense open sets
+is nonempty and open, and therefore contains points whose real and
+imaginary parts are rational.
+\end{proof}
+
+\begin{remark}[Formalization interface]\label{rem:stronglean}
+The accompanying Lean development proves the strong completion in its
+registered existence form (\texttt{strong\_completion}: a strong
+$n$-separator exists whenever an $n$-separator does) with no declared
+assumptions, by a constructive substitute for the dimension count of
+Lemma~\ref{lem:genericempty}: the given separator is moved along the
+pencil towards a line of points on a non-resonant direction
+(Appendix~\ref{app:reduction}); on that line every strong clause holds
+by the root count of Lemma~\ref{lem:linebpf}; each clause is a
+homogeneous linear--Pl\"ucker system in the pencil parameter, and a
+Macaulay-type slice elimination (Nullstellensatz certificates moved
+along the pencil through a polynomial determinant) confines its failure
+to finitely many parameters; the separator property itself persists
+near the start by the first, compactness step of the proof above. The
+machine-checked statement omits the ``arbitrarily close'' and
+``rational coordinates'' conclusions, which the assembly does not use.
+\end{remark}
+
+\begin{theorem}[Frame from a separator]\label{thm:frame}
+Let $n=d-1\geq 3$ and let $Z$ be a strong $n$-separator. Then the
+moment-curve family with $2n+1$ distinct real anchors and the $2n-2$ points
+of $Z$ --- a total of $4d-5$ vectors --- does phase retrieval in $\C^d$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\Phi_A(x)=\Phi_A(y)$, i.e.\ $|f(z)|=|g(z)|$ at all sample points,
+where $f=f_x,g=f_y$ have degree $\le n$. If $f=0$, the anchor equalities
+force $g$ to vanish at $2n+1>n$ points, so $g=0$ and $x=y=0$; likewise
+with the roles reversed. Assume from now on $f,g\ne0$. The $2n+1$ real
+anchors give
+$ff^{\#}=gg^{\#}$ (Lemma~\ref{lem:zeroflip}), so $f=hu$, $g=\omega hu^{\#}$
+with $h\neq0$, and $b:=\deg h$, $k:=\deg u$, $b+k\le n$ are well defined.
+
+If $u$ and $u^{\#}$ are proportional then $g$ is a unimodular multiple of
+$f$ and we are done. Otherwise write $u=U+iV$; properness of the plane
+$\langle U,V\rangle$ is exactly non-proportionality of $u,u^{\#}$. At each
+separator point $z_j$ with $h(z_j)\ne0$, dividing
+$|f(z_j)|=|g(z_j)|$ by $|h(z_j)|\neq 0$ and using \eqref{eq:fourdelta} gives
+$\Delta_{z_j}(U,V)=0$. The factor $h$ has at most $b$ roots, so at least
+$(2n-2)-b$ separator equations survive.
+
+If $k=n$ then $b=0$: all $2n-2$ equations survive, and
+$\langle U,V\rangle$ is a real plane in $\R[t]_{\le n}$ satisfying all of
+them --- contradicting the separator property. If $k<n$, then
+\[
+(2n-2)-b\;\ge\;(2n-2)-(n-k)\;=\;n+k-2\;\ge\;2k-1 ,
+\]
+the last step because $k\le n-1$. Choose any $2k-1$ surviving equations:
+the strong condition says these have \emph{no common solution even in the
+complex Grassmannian} $\Gr(2,\C[t]_{\le k})$, while $\langle U,V\rangle$
+would be one. Contradiction. Hence $u\parallel u^{\#}$, i.e.\ $y=\omega x$.
+\end{proof}
+
+The reader should notice what was used: real anchors to force the normal
+form, the separator to kill full-degree mirrors, and the strong (complex,
+lower-degree) conditions to kill partial mirrors whose common factor $h$ ate
+some of the equations. This division of labor recurs in the doubling proof.
+
+% ============================================================
+\section{Even dimensions: resonance and escape}\label{sec:even}
+% ============================================================
+
+We now build separators for even $d$ --- equivalently, in odd degree
+$n=d-1$. The construction is a one-parameter family of point lists that
+starts at a degenerate position and escapes it at first order.
+
+Throughout this section fix an even $d\ge4$ and a \emph{hole pair}
+$a<b$ in $\{1,\dots,d-1\}$, and take the $2d-4$ real parameters
+\begin{equation}\label{eq:pattern}
+S \;=\; \{-(d-1),\dots,-1\}\;\cup\;\bigl(\{1,\dots,d-1\}\setminus\{a,b\}\bigr),
+\end{equation}
+so that every absolute value $1,\dots,d-1$ occurs, the $d-3$ values
+$s\notin\{a,b\}$ occur \emph{in pairs} $\pm s$, and $-a,-b$ occur alone.
+(The choice of hole pair is immaterial: only the \emph{count} $d-3$ of
+paired values enters the proof. The Lean development fixes
+$\{a,b\}=\{d-2,\,d-1\}$.)
+Put all non-real points on one rotating line: with
+$\zeta_c=c+i\sqrt{1-c^2}$ ($|c|<1$), the list is $\{\zeta_c\,s:s\in S\}$.
+For $0<|c|<1$ these points are distinct, non-real, and pairwise
+non-conjugate ($\zeta_c s=\overline{\zeta_c}\,s'$ would force
+$\zeta_c^2\in\R$).
+
+All $2d-4$ separator equations are values of one polynomial. For real
+$U,V$ set
+\[
+\mathcal W_c(U,V)(t)\;=\;\tfrac1{2i}\Bigl(
+U(\zeta_ct)\,V(\overline{\zeta_c}t)-U(\overline{\zeta_c}t)\,V(\zeta_ct)
+\Bigr),
+\]
+a polynomial in $t$ with real coefficients, of degree $\le 2d-3$ when
+$\deg U,\deg V\le d-1$, and with $\mathcal W_c(U,V)(0)=0$ always. By
+construction
+\begin{equation}\label{eq:wvalues}
+\Delta_{\zeta_c s}(U,V)=\mathcal W_c(U,V)(s)\qquad(s\in\R).
+\end{equation}
+At $c=0$ the line is the imaginary axis and $\mathcal W_0$ is the
+\emph{half-turn} form
+\[
+\mathcal W_0(U,V)(t)=\tfrac1{2i}\bigl(U(it)V(-it)-U(-it)V(it)\bigr),
+\]
+which is an odd polynomial: substituting $t\mapsto-t$ negates it. This
+simultaneous degeneration is the \emph{resonance}; the theorem of this
+section is that any small $c\ne0$ escapes it.
+
+\begin{lemma}[Resonant kernel]\label{lem:baselocus}
+For real independent $U,V$ (of any degrees), $\mathcal W_0(U,V)\equiv0$
+iff
+\[
+U=h\,E(t^2),\qquad V=h\,F(t^2)
+\]
+with $h=\gcd(U,V)$ real and $E,F$ coprime (and then $E,F$ are
+independent).
+\end{lemma}
+
+\begin{proof}
+$\mathcal W_0(U,V)\equiv0$ says $U(it)V(-it)=U(-it)V(it)$; replacing $it$
+by $t$, this is the identity $U(t)V(-t)=U(-t)V(t)$. Write $U=hA$, $V=hB$
+with $\gcd(A,B)=1$; the identity descends to $A(t)B(-t)=A(-t)B(t)$. Then
+$A(t)$ divides $A(-t)B(t)$ and is coprime to $B(t)$, so $A(t)\mid A(-t)$;
+equal degrees give $A(-t)=\varepsilon A(t)$ with $\varepsilon^2=1$, and the
+identity forces $B(-t)=\varepsilon B(t)$ with the same sign. If
+$\varepsilon=-1$ both $A,B$ are odd, so $t$ divides both, contradicting
+coprimality. Hence both are even: $A=E(t^2)$, $B=F(t^2)$. Independence of
+$U,V$ passes to $E,F$. The converse is a substitution.
+\end{proof}
+
+\begin{lemma}[First jet]\label{lem:firstjet}
+On the kernel of Lemma~\ref{lem:baselocus},
+\[
+\frac{\partial}{\partial c}\Big|_{c=0}\mathcal W_c(U,V)(t)
+\;=\;2\,t^2\,N_h(t^2)\,\bigl(E'F-EF'\bigr)(-t^2),
+\]
+where $N_h\in\R[x]$ is the polynomial with $h(it)h(-it)=N_h(t^2)$; it
+satisfies $\deg N_h=\deg h$ and $N_h(x)=|h(i\sqrt x)|^2\ge0$ for $x\ge0$.
+\end{lemma}
+
+\begin{proof}
+Write $\zeta_c=e^{i\phi}$, $c=\cos\phi$, and $z_\pm=e^{\pm i\phi}t$, so
+$2i\,\mathcal W_c=U(z_+)V(z_-)-U(z_-)V(z_+)$. On the kernel this bracket
+factors as
+\[
+h(z_+)h(z_-)\bigl(E(z_+^2)F(z_-^2)-E(z_-^2)F(z_+^2)\bigr).
+\]
+At $\phi=\pi/2$ both arguments $z_\pm^2=e^{\pm2i\phi}t^2$ collapse to
+$-t^2$, so the second factor vanishes; by the product rule only its own
+$\phi$-derivative survives. With $a=z_+^2$, $b=z_-^2$ one has
+$a'=2ia=-2it^2$ and $b'=-2ib=2it^2$ at $\phi=\pi/2$, so
+\[
+\frac{d}{d\phi}\Bigl(E(a)F(b)-E(b)F(a)\Bigr)\Big|_{\phi=\pi/2}
+=(a'-b')\,(E'F-EF')(-t^2)
+=-4it^2\,(E'F-EF')(-t^2).
+\]
+Multiplying by $h(it)h(-it)=N_h(t^2)$ and by $\tfrac1{2i}$ gives
+$d\mathcal W/d\phi|_{\pi/2}=-2t^2N_h(t^2)(E'F-EF')(-t^2)$; finally
+$dc/d\phi=-\sin\phi=-1$ at $\phi=\pi/2$ converts the $\phi$-derivative to
+the stated $c$-derivative. For the properties of $N_h$: writing
+$h(t)=h_e(t^2)+t\,h_o(t^2)$ gives
+$h(it)h(-it)=h_e(-t^2)^2+t^2h_o(-t^2)^2$, so
+$N_h(x)=h_e(-x)^2+xh_o(-x)^2$, which is $|h(i\sqrt x)|^2$ for $x\ge0$ and
+has degree $\deg h$ (its leading term comes from the leading term of $h$
+squared, with a sign absorbed by $(-x)$).
+\end{proof}
+
+\begin{theorem}[Even resonance escape]\label{thm:evenescape}
+Let $d\ge4$ be even and let $S$ be the pattern \eqref{eq:pattern}. There is
+$\varepsilon>0$ such that for every $c$ with $0<|c|<\varepsilon$, the list
+$\{\zeta_c\,s:s\in S\}$ is a $(d-1)$-separator. Consequently
+\textup{(}via Lemma~\ref{lem:strongcompletion} and
+Theorem~\ref{thm:frame}\textup{)} $\PR(d)$ holds for every even $d\ge4$.
+\end{theorem}
+
+\begin{proof}
+Suppose not. Then there are $c_j\to0$, $c_j\ne0$, and real independent
+pairs $(U_j,V_j)$, $\deg\le d-1$, with
+$\mathcal W_{c_j}(U_j,V_j)(s)=0$ for all $s\in S$. The equations depend
+only on the plane $W_j=\langle U_j,V_j\rangle$: a change of basis
+multiplies $\mathcal W_c$, which is bilinear and alternating in $(U,V)$,
+by the determinant of the change. So choose an \emph{ordered orthonormal}
+basis $(U_j,V_j)$ of each $W_j$. The real Stiefel manifold of orthonormal
+$2$-frames in the coefficient space is compact, so after passing to a
+subsequence $(U_j,V_j)\to(U,V)$ with $(U,V)$ again orthonormal --- in
+particular independent. (Normalizing each vector separately would not do:
+independent pairs can converge to parallel ones.) The maps
+$(c,U,V)\mapsto\mathcal W_c(U,V)$ are smooth in $c\in(-1,1)$ and bilinear
+in $(U,V)$, so all estimates below are uniform on the product of this
+compact Stiefel manifold with a fixed neighborhood of $c=0$.
+
+\emph{Step 1: the limit lies in the resonant kernel.}
+By continuity $\mathcal W_0(U,V)(s)=0$ for all $s\in S$. Since
+$\mathcal W_0(U,V)$ is odd of degree $\le 2d-3$, it equals $tR(t^2)$ with
+$\deg R\le d-2$; the equations say $sR(s^2)=0$, and $S$ realizes the $d-1$
+distinct values $s^2\in\{1^2,\dots,(d-1)^2\}$. A polynomial of degree
+$\le d-2$ with $d-1$ distinct roots vanishes: $\mathcal W_0(U,V)\equiv0$.
+By Lemma~\ref{lem:baselocus}, $U=hE(t^2)$, $V=hF(t^2)$ with $E,F$ coprime
+and independent. Write $b=\deg h$ and $k=\max(\deg E,\deg F)$, so
+$b+2k\le d-1$.
+
+\emph{Step 2: the resonant part decays at speed $c_j$.}
+Taylor-expand in $c$ at $c=0$, applied to the pair $(U_j,V_j)$:
+\[
+0=\mathcal W_{c_j}(U_j,V_j)(s)
+=\mathcal W_0(U_j,V_j)(s)
++c_j\,\partial_c\mathcal W_0(U_j,V_j)(s)+O(c_j^2)
+\qquad(s\in S),
+\]
+with $O$ uniform. Write $\mathcal W_0(U_j,V_j)=tR_j(t^2)$,
+$\deg R_j\le d-2$. Evaluating at one representative $s$ of each of the
+$d-1$ distinct squares and dividing by $s\neq 0$, the invertible
+Vandermonde system in the $d-1$ coefficients of $R_j$ gives
+$\|R_j\|\le C|c_j|$. Hence $R_j/c_j$ is bounded; pass to a further
+subsequence with $R_j/c_j\to\widetilde R$, $\deg\widetilde R\le d-2$.
+
+\emph{Step 3: divide by $c_j$ and take the limit.}
+For each $s\in S$,
+\[
+0=\frac{sR_j(s^2)}{c_j}+\partial_c\mathcal W_0(U_j,V_j)(s)+O(c_j)
+\;\longrightarrow\;
+s\widetilde R(s^2)+\partial_c\mathcal W_0(U,V)(s).
+\]
+By Lemma~\ref{lem:firstjet},
+$\partial_c\mathcal W_0(U,V)(s)=2s^2N_h(s^2)G(-s^2)$ with $G=E'F-EF'$.
+So
+\begin{equation}\label{eq:jetrelation}
+s\,\widetilde R(s^2)+2s^2\,N_h(s^2)\,G(-s^2)=0\qquad(s\in S).
+\end{equation}
+
+\emph{Step 4: paired values kill the unknown term.}
+For each of the $d-3$ paired values $s\in\{1,\dots,d-1\}\setminus\{a,b\}$,
+both $s$ and $-s$ lie in $S$. Adding \eqref{eq:jetrelation} at $s$ and at
+$-s$, the first (odd) terms cancel and the second (even) terms double:
+\[
+N_h(s^2)\,G(-s^2)=0\qquad\text{for the }d-3\text{ paired values }s .
+\]
+
+\emph{Step 5: degree budget, split by the parity of $b$.}
+Suppose $G\not\equiv0$, and let $e$ be the number of paired values with
+$N_h(s^2)=0$. Since $N_h\ge0$ on $[0,\infty)$, each such $s^2>0$ is a root
+of even multiplicity, so
+\[
+2e\;\le\;\deg N_h\;=\;b .
+\]
+At the remaining $d-3-e$ paired values $G(-s^2)=0$, so
+$d-3-e\le\deg G\le 2k-2$; and $b+2k\le d-1$.
+
+If $b$ is \emph{even}, then $d-1-b$ is odd (here evenness of $d$ enters),
+so the even number $2k$ satisfies $2k\le d-2-b$ and
+$\deg G\le d-4-b$. Then $d-3-e\le d-4-b$ gives $e\ge b+1$, contradicting
+$2e\le b$.
+
+If $b$ is \emph{odd}, then $b\ge1$, and already the raw bound
+$2k\le d-1-b$ gives $\deg G\le d-3-b$. Then $d-3-e\le d-3-b$ gives
+$e\ge b$, again contradicting $2e\le b$.
+
+Hence $G=E'F-EF'\equiv0$ in either case, so the Wronskian of $E,F$
+vanishes and $E,F$ are linearly dependent (characteristic zero) ---
+contradicting Step~1. This proves that for all small $c\ne0$ no
+independent real pair solves all the equations, i.e.\ the list is a
+$(d-1)$-separator.
+
+Finally, Lemma~\ref{lem:strongcompletion} upgrades one such list to a
+strong $(d-1)$-separator and Theorem~\ref{thm:frame} builds from it a
+phase-retrieving family of $4d-5$ vectors.
+\end{proof}
+
+The escape is in fact \emph{first-order}: the compactness argument yields
+a quantitative margin, linear in $c$, uniform over all planes.
+
+\begin{proposition}[Separator margin]\label{prop:margin}
+Let $d\ge4$ be even, let $S$ be the pattern \eqref{eq:pattern}, let
+$\mathcal V$ be the compact Stiefel manifold of ordered orthonormal pairs
+$(U,V)$ in $\R[t]_{\le d-1}$, and set
+\[
+F_c(U,V)=\bigl(\mathcal W_c(U,V)(s)\bigr)_{s\in S}\in\R^{2d-4}.
+\]
+There are $C>0$ and $\varepsilon>0$ such that
+\[
+\|F_c(U,V)\|_2\;\ge\;C\,|c|
+\qquad\text{for all }(U,V)\in\mathcal V,\ 0<|c|<\varepsilon .
+\]
+\end{proposition}
+
+\begin{proof}
+If not, there are $c_j\to0$, $c_j\neq0$, and $(U_j,V_j)\in\mathcal V$ with
+$\|F_{c_j}(U_j,V_j)\|=o(|c_j|)$. Pass to a subsequence
+$(U_j,V_j)\to(U,V)\in\mathcal V$. Since $F_0(U,V)=\lim F_{c_j}(U_j,V_j)=0$,
+Step~1 of Theorem~\ref{thm:evenescape} puts the limit in the resonant
+kernel: $U=hE(t^2)$, $V=hF(t^2)$ with $E,F$ coprime and independent.
+Write $\mathcal W_0(U_j,V_j)=tR_j(t^2)$. The uniform Taylor expansion of
+Step~2 now reads
+\[
+F_{c_j}(U_j,V_j)
+=\bigl(sR_j(s^2)\bigr)_{s\in S}
++c_j\bigl(\partial_c\mathcal W_0(U_j,V_j)(s)\bigr)_{s\in S}
++O(c_j^2),
+\]
+with the left side $o(c_j)$ and the derivative term uniformly bounded on
+$\mathcal V$; the invertible Vandermonde system gives
+$\|R_j\|=O(|c_j|)$, so along a further subsequence
+$R_j/c_j\to\widetilde R$. Dividing the display by $c_j$ and passing to
+the limit gives, for every $s\in S$,
+\[
+s\,\widetilde R(s^2)+2s^2\,N_h(s^2)\,(E'F-EF')(-s^2)=0,
+\]
+which is exactly relation \eqref{eq:jetrelation}. Steps~4--5 of
+Theorem~\ref{thm:evenescape} then force $E'F-EF'\equiv0$, making $E,F$
+dependent --- contradicting Step~1.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:margin} says the separator opens at least linearly
+as the rotating line leaves the resonant axis --- a \emph{separator
+margin}. It concerns the separator equations only; it is not, by itself,
+a global conditioning statement for the phase-retrieval map. We record it
+because it is what the compactness proof actually yields, and because it
+connects the certified ``safety margins'' observed for the explicit
+frames of Section~\ref{sec:certificates} with first-order transversality.
+\end{remark}
+
+\begin{remark}[Formalization interface]\label{rem:escapelean}
+The proof of Theorem~\ref{thm:evenescape} factors cleanly into an
+analytic and an algebraic half. Steps 0--3 --- compactness of the
+orthonormal-pair Stiefel manifold, the uniform first-order expansion,
+the Vandermonde inverse, and the resonant-kernel factorization of
+Lemmas~\ref{lem:baselocus}--\ref{lem:firstjet} --- extract, from a
+putative sequence of failing rotations, the limit data $(h,E,F)$ and
+$\widetilde R$ together with the jet relation \eqref{eq:jetrelation}.
+Steps 4--5 are then pure polynomial algebra. \emph{Both halves are
+machine-checked}: the accompanying Lean development proves the
+extraction step as a theorem
+(\texttt{escape\_extraction}; the compactness argument runs through a
+Lagrange-interpolation coefficient bound in place of the estimated
+Vandermonde inverse, and the first jet is computed by uniqueness of the
+derivative rather than by the remainder estimate) and the algebraic
+continuation --- including the $b$-parity case split of Step~5 --- as
+theorems (\texttt{escape\_algebraic},
+\texttt{even\_escape\_separator}), so the key new theorem of this
+section carries no declared assumption at all: its kernel-checked axiom
+footprint is exactly the three standard Lean axioms.
+\end{remark}
+
+\begin{corollary}[A one-line family in every even dimension]
+\label{cor:oneline_family}
+Let $d\ge4$ be even, let $S$ be the pattern \eqref{eq:pattern}, and let
+\[
+\zeta_N=\frac{-(2N+1)+2N(N+1)\,i}{2N^2+2N+1}
+\]
+be the Pythagorean points on the unit circle. There is $N_0=N_0(d,S)$
+such that for every $N\ge N_0$, the moment-curve frame with $2d-1$
+distinct real anchors and the $2d-4$ points $\{\zeta_N s:s\in S\}$ does
+phase retrieval in $\C^d$ --- with \emph{no perturbation}: the frame is
+given by the displayed rational formula.
+\end{corollary}
+
+\begin{proof}
+$|\zeta_N|=1$ and $\operatorname{Re}\zeta_N\to0$, so
+Theorem~\ref{thm:evenescape} makes $\{\zeta_Ns\}$ a $(d-1)$-separator for
+all large $N$. Moreover $2\operatorname{Re}\zeta_N=-\tfrac{2(2N+1)}{2N^2+2N+1}
+\in\mathbb Q\setminus\Z$, so $\zeta_N^2$ is not a root of unity (a root of
+unity with rational $2\operatorname{Re}\zeta=\zeta+\zeta^{-1}$ would make
+this quantity a rational algebraic integer, hence an integer). If the
+frame failed phase retrieval, Theorem~\ref{thm:oneline}
+(Appendix~\ref{app:reduction}) would produce independent real $U,V$ of
+degree $\le d-1$ with $\Delta_{\zeta_Ns}(U,V)=0$ for all $s\in S$ ---
+contradicting the separator property.
+\end{proof}
+
+Note where the proof runs: not through Theorem~\ref{thm:frame} (no
+strong completion is invoked), but through the one-line criterion of
+Appendix~\ref{app:reduction}, which for frames on a single rotated line
+needs only the separator property itself. That is why no perturbation is
+required.
+The threshold $N_0(d,S)$ is not effective here, so this is an explicit
+\emph{eventual} family rather than an effective construction; but for
+every dimension we tried, small $N$ already works and is certified
+exactly (Section~\ref{sec:certificates}: $d=6$ at $N=3$, $d=8$ and
+$d=10$ at $N=6$).
+
+\begin{remark}\label{rem:oddfails}
+For odd $d$ the parity step fails: $d-1$ is even, $b=0$ allows
+$2k=d-1$ and $\deg G\le d-3$, which matches the number of paired
+constraints instead of undercutting it. This is not a defect of the
+method: by Theorem~\ref{thm:parity} the conclusion is \emph{false} for
+$d=2^k+1$, and by Theorem~\ref{thm:confluence}(iii) the resonant fiber in
+odd dimensions has exactly $C_{(d-3)/2}$ real points --- the escape is
+blocked by an actual topological count, not by a gap in the argument.
+\end{remark}
+
+\begin{remark}\label{rem:ladder}
+The escape is non-effective in $\varepsilon$, but explicit working points
+are easy to certify: the Pythagorean family
+$\zeta_N=\frac{-(2N+1)+2N(N+1)i}{2N^2+2N+1}$ on the unit circle approaches
+$i$, and exact computation certifies concrete frames at specific $N$
+(Section~\ref{sec:certificates}). Along this ladder the real-solution
+count of the certifying system falls to $0$ and stays there --- for
+$d=6$: $8,2,0,0,\dots$ from $N=1$; for $d=8$: $4,2,0,0,\dots$ from $N=3$.
+\end{remark}
+
+% ============================================================
+\section{Doubling, towers, and the classification}\label{sec:doubling}
+% ============================================================
+
+The second engine transports separators from degree $n$ to degree $2n$.
+Its mechanism is the same half-turn identity, run in reverse.
+
+\begin{theorem}[Doubling]\label{thm:doubling}
+Let $Z$ be a strong $n$-separator, let $r_1,\dots,r_{2n}$ be distinct
+positive reals, and choose square roots $z_\ell^2=w_\ell$ of the points of
+$Z$ such that the conjugate pairs $\{z_\ell,\bar z_\ell\}$ are pairwise
+disjoint and disjoint from the imaginary block $\{\pm ir_j\}$. Then
+\[
+\widetilde Z=\{ir_1,\dots,ir_{2n}\}\cup\{z_1,\dots,z_{2n-2}\}
+\]
+is a $2n$-separator.
+\end{theorem}
+
+\begin{proof}
+Let $\langle U,V\rangle\subset\R[t]_{\le 2n}$ be a real plane with all
+$\Delta=0$. \emph{Imaginary block.} The function
+$D(s)=U(is)V(-is)-U(-is)V(is)$ is odd of degree $\le4n-1$, so
+$D(s)=sL(s^2)$ with $\deg L\le 2n-1$; the equations $\Delta_{ir_j}=0$ say
+$D(r_j)=0$, giving $L$ the $2n$ distinct roots $r_j^2$ --- so $L\equiv0$,
+$D\equiv 0$, and Lemma~\ref{lem:baselocus} applies:
+$U=hA(t^2)$, $V=hB(t^2)$, $h$ real, $A,B$ coprime, and
+$b:=\deg h$, $k:=\max(\deg A,\deg B)$ satisfy $b+2k\le 2n$.
+
+\emph{Square-root block.} Substituting the factorization into $\Delta$
+gives the exact identity
+\begin{equation}\label{eq:liftfactor}
+\Delta_{z}(U,V)=h(z)h(\bar z)\,\Delta_{z^2}(A,B),
+\end{equation}
+so each equation $\Delta_{z_\ell}(U,V)=0$ either descends to
+$\Delta_{w_\ell}(A,B)=0$ or is absorbed by $h(z_\ell)=0$. Because $h$ is
+\emph{real} and the conjugate pairs are disjoint, each absorbed index costs
+$h$ two roots ($z_\ell$ and $\bar z_\ell$): if $e$ indices are absorbed,
+$2e\le b$.
+
+If $k=n$: then $b=0$, $e=0$, and $\langle A,B\rangle$ is a real plane in
+$\R[t]_{\le n}$ satisfying all $2n-2$ equations of $Z$ --- contradicting the
+separator property. If $k<n$: then $e\le\lfloor b/2\rfloor\le n-k$, so at
+least
+\[
+(2n-2)-e\;\ge\;n+k-2\;\ge\;2k-1
+\]
+equations descend, and any $2k-1$ of them have no common complex solution
+by the strong property --- contradiction again.
+\end{proof}
+
+\begin{corollary}[Propagation]\label{cor:towers}
+If some moment-curve family with $2d-1$ real anchors and $2d-4$ non-real
+points does phase retrieval in $\C^d$, then $\PR(2d-1)$ holds. In
+particular, from the certified base cases of
+Section~\ref{sec:certificates}:
+\[
+4\to7\to13\to25\to\cdots,\quad
+6\to11\to21\to\cdots,\quad
+8\to15\to\cdots,\quad
+10\to19\to\cdots
+\]
+\end{corollary}
+
+\begin{proof}
+If the family does phase retrieval, its non-real points form a
+$(d-1)$-separator: a real plane $\langle U,V\rangle$ killing all secant
+forms would give $u=U+iV$ with $|u|=|u^{\#}|$ at every sample --- at the
+real anchors for free, at the others by \eqref{eq:fourdelta} --- with
+$u\not\parallel u^{\#}$, a phase-retrieval failure. Now complete to a
+strong separator (Lemma~\ref{lem:strongcompletion}), double
+(Theorem~\ref{thm:doubling}), complete again, and build the frame
+(Theorem~\ref{thm:frame}) in dimension $2d-1$.
+\end{proof}
+
+\begin{theorem}[Separator existence]\label{thm:separatorexistence}
+An $n$-separator exists iff $n$ is not a power of two.
+\end{theorem}
+
+\begin{proof}
+\emph{If:} write $n=2^\nu q$ with $q>1$ odd. The dimension $d=q+1$ is even,
+so Theorem~\ref{thm:evenescape} provides a phase-retrieving moment-curve
+family in $\C^{q+1}$, whose non-real points form a $q$-separator as in the
+proof of Corollary~\ref{cor:towers}; now apply
+Lemma~\ref{lem:strongcompletion} and Theorem~\ref{thm:doubling} $\nu$
+times.
+
+\emph{Only if:} let $n=2^\nu$. The Grassmannian
+$\Gr(2,n+1)\subset\mathbb P^{\binom{n+1}2-1}$ has dimension $2n-2$ and
+degree the Catalan number $C_{n-1}$, which is odd exactly when $n$ is a
+power of two (Lemma~\ref{lem:nu2}). It is cut out by real equations and is
+conjugation-stable, and each $\Delta_z$ is a real linear form on the
+Pl\"ucker space. By Lemma~\ref{lem:oddreal}, the section by any $2n-2$ such
+forms --- complementary dimension --- contains a real point, i.e.\ a real
+plane satisfying all the equations. So no list of $2n-2$ points separates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+If $d-1=2^k$: Theorem~\ref{thm:parity} (next section) shows every family of
+$\le4d-5$ vectors fails. If $d-1$ is not a power of two:
+Theorem~\ref{thm:separatorexistence} provides a $(d-1)$-separator,
+Lemma~\ref{lem:strongcompletion} upgrades it, and Theorem~\ref{thm:frame}
+builds a $4d-5$-vector family.
+\end{proof}
+
+% ============================================================
+\section{The exceptional dimensions: parity}\label{sec:parity}
+% ============================================================
+
+Why do all constructions fail at $d=2^k+1$? Because an intersection number
+is odd. The result and the route of this section are due to
+Conca--Edidin--Hering--Vinzant: their
+\cite[Proposition~5.4 and Lemma~5.5]{ConcaEdidinHeringVinzant2015} prove
+exactly this lower bound by exactly this mechanism --- the rank-two
+determinantal variety has odd degree at $d=2^k+1$, its real linear section
+by the measurement kernel is nonempty, and an odd-degree real section
+contains a Hermitian point. (Heinosaari--Mazzarella--Wolf had earlier
+obtained the slightly weaker exclusion, one measurement short, by
+topological embedding results; see
+\cite[Remark~5.6]{ConcaEdidinHeringVinzant2015} for the comparison.) We
+include a streamlined account for two reasons: our closed-form
+factorization $\Delta_d=\binom{2d-3}{d-1}C_{d-2}$ with the exact valuation
+$\nu_2(\Delta_d)=2(\alpha(d-1)-1)$ refines the parity computation from the
+special dimensions to all $d$; and it makes the global obstruction
+visibly the \emph{square} of the constructive one
+($\nu_2(\Delta_d)=2\,\nu_2(C_{d-2})$), which is the bridge to
+Theorem~\ref{thm:separatorexistence}. No novelty is claimed for the lower
+bound itself.
+
+The standard algebraic criterion \cite{BandeiraCahillMixonNelson2014,
+ConcaEdidinHeringVinzant2015}: $A$ does phase retrieval iff no nonzero
+Hermitian matrix $Q$ of rank $\le2$ satisfies $a_j^{\dagger}Qa_j=0$ for all
+$j$. (Given such $Q$, its spectral decomposition produces the ambiguous
+pair; conversely an ambiguous pair $x,y$ produces $Q=xx^{\dagger}-yy^{\dagger}$.)
+
+\begin{definition}\label{def:detvar}
+Let $X_{d,2}\subset\mathbb P\bigl(M_d(\C)\bigr)$ be the projectivized locus
+of matrices of rank $\le2$. It is irreducible, conjugation-stable for
+$Q\mapsto Q^{\dagger}$ (whose real points are the Hermitian matrices), of
+complex dimension $4d-5$, and of degree
+\[
+\Delta_d=\prod_{i=0}^{d-3}\frac{\binom{d+i}{d-2}}{\binom{d-2+i}{d-2}} .
+\]
+The dimension and degree are classical: the degree is the
+Giambelli--Thom--Porteous degree of a determinantal locus
+(\cite[Ch.~14]{Fulton1998}; the product form as in
+\cite[Lectures~18--19]{Harris1992}), and both the closed form and the
+valuation below are re-verified independently, in exact arithmetic for
+all $4\le d\le40$, in the archived audit \cite{ProjectArtifacts2026}.
+\end{definition}
+
+\begin{lemma}[Catalan factorization and $2$-adic valuation]\label{lem:nu2}
+$\Delta_d=\binom{2d-3}{d-1}\,C_{d-2}$ where $C_m$ is the $m$-th Catalan
+number, and
+\[
+\nu_2(\Delta_d)=2\bigl(\alpha(d-1)-1\bigr),
+\qquad
+\nu_2(C_{n-1})=\alpha(n)-1 .
+\]
+In particular $\Delta_d$ is odd iff $d-1$ is a power of two, and $C_{n-1}$
+is odd iff $n$ is a power of two.
+\end{lemma}
+
+\begin{proof}
+\emph{Closed form.} Each factor of the product telescopes:
+\[
+\frac{\binom{d+i}{d-2}}{\binom{d-2+i}{d-2}}
+=\frac{(d+i)!\,i!}{(d-2+i)!\,(i+2)!}
+=\frac{(d+i)(d+i-1)}{(i+1)(i+2)} .
+\]
+Multiplying over $i=0,\dots,d-3$, the numerators give
+$\bigl[d(d{+}1)\cdots(2d{-}3)\bigr]\cdot\bigl[(d{-}1)d\cdots(2d{-}4)\bigr]
+=\frac{(2d-3)!}{(d-1)!}\cdot\frac{(2d-4)!}{(d-2)!}$ and the denominators
+give $(d-2)!\,(d-1)!$, so
+\[
+\Delta_d=\frac{(2d-3)!\,(2d-4)!}{(d-1)!\,(d-2)!\,(d-2)!\,(d-1)!}
+=\binom{2d-3}{d-1}\cdot\frac{(2d-4)!}{(d-2)!\,(d-1)!}
+=\binom{2d-3}{d-1}\,C_{d-2}.
+\]
+As a check, $\Delta_4=20$, $\Delta_6=1764$, $\Delta_7=19404$,
+$\Delta_8=226512$ agree with the classical degrees, and
+$\Delta_9=2{,}760{,}615$ is odd.
+
+\emph{Valuations.} By Kummer's theorem, $\nu_2\binom{x+y}{x}$ is the
+number of carries when adding $x$ and $y$ in base $2$.
+
+(i) $\nu_2\binom{2m}m=$ carries in $m+m$: doubling carries at every set
+bit, so $\nu_2\binom{2m}m=\alpha(m)$.
+
+(ii) $\nu_2(C_m)=\alpha(m+1)-1$: from
+$C_m=\frac1{m+1}\binom{2m}m$ we get $\nu_2(C_m)=\alpha(m)-\nu_2(m+1)$.
+Write $m+1=k\cdot2^v$ with $k$ odd, so $\nu_2(m+1)=v$ and
+$m=(k-1)2^v+(2^v-1)$; since $k$ is odd, $\alpha(k-1)=\alpha(k)-1$, hence
+$\alpha(m)=\alpha(k-1)+v=\alpha(k)-1+v$ and
+$\alpha(m)-\nu_2(m+1)=\alpha(k)-1=\alpha(m+1)-1$.
+In particular $C_{n-1}$ is odd iff $\alpha(n)=1$, i.e.\ iff $n$ is a power
+of two.
+
+(iii) $\nu_2\binom{2d-3}{d-1}=\alpha(d-1)-1$: with $n=d-1$, Pascal plus
+the symmetry $\binom{2n-1}{n-1}=\binom{2n-1}{n}$ give
+\[
+\binom{2n}{n}=\binom{2n-1}{n}+\binom{2n-1}{n-1}=2\binom{2n-1}{n},
+\qquad\text{so}\qquad
+\binom{2d-3}{d-1}=\tfrac12\binom{2n}{n},
+\]
+and (i) gives $\nu_2\binom{2d-3}{d-1}=\alpha(n)-1$.
+
+Adding (ii) (with $m=d-2$, so $\alpha(m+1)-1=\alpha(d-1)-1$) and (iii)
+gives $\nu_2(\Delta_d)=2(\alpha(d-1)-1)$ --- the two factors of
+$\Delta_d=\binom{2d-3}{d-1}C_{d-2}$ carry \emph{equal} $2$-adic
+valuations, which is the identity
+$\nu_2(\Delta_d)=2\,\nu_2(C_{d-2})$ in its sharpest form. In particular
+$\Delta_d$ is odd iff $\alpha(d-1)=1$.
+\end{proof}
+
+\begin{lemma}[Odd degree forces a real point, under a split real
+structure]\label{lem:oddreal}
+Let $V_{\R}$ be a real vector space, $V=V_\R\otimes_\R\C$, and let
+$\sigma$ be the conjugation induced by this real form. Let
+$X\subset\mathbb P(V)$ be an irreducible projective variety defined over
+$\R$, of odd degree. Then every real projective linear subspace
+$L=\mathbb P(W_\R\otimes\C)$ with $\operatorname{codim}L\le\dim X$
+contains a real point of $X$.
+\end{lemma}
+
+The hypothesis that $\sigma$ comes from a real form is not decorative:
+for an arbitrary antiholomorphic involution the statement fails --- the
+quaternionic involution $[z_0:z_1]\mapsto[-\bar z_1:\bar z_0]$ of
+$\CP^1$ has no fixed points at all, while $X=\CP^1$ has degree one.
+
+\begin{proof}
+It suffices to treat $\operatorname{codim}L=\dim X$: otherwise cut $L$
+down by a real subspace $L'\subset L$ of complementary codimension.
+Approximate $L'$ by generic real subspaces $L_\epsilon$ of the same
+codimension: the locus of bad subspaces (non-transverse intersection) is
+a proper subvariety of the Grassmannian defined over $\R$. Because the
+real Grassmannian here is the real locus of a \emph{split} real form, it
+is Zariski-dense in the complex Grassmannian; a proper subvariety defined
+over $\R$ therefore cannot contain a nonempty Euclidean-open subset of
+it, i.e.\ its real points have empty interior, and generic real
+$L_\epsilon\to L'$ exist. For each such $L_\epsilon$ the
+intersection $X\cap L_\epsilon$ is a transverse zero-dimensional scheme
+of length $\deg X$, hence a set of $\deg X$ simple points permuted by
+$\sigma$; the fixed points of $\sigma$ on $\mathbb P(V)$ form the real
+locus $\mathbb P(V_\R)$, non-real points come in conjugate pairs, and odd
+cardinality forces at least one real point $x_\epsilon$. By compactness
+of $\mathbb P(V_\R)$, a subsequence converges, and the limit lies in
+$X(\R)\cap L'\subset X(\R)\cap L$.
+\end{proof}
+
+\begin{theorem}[Parity lower bound; {\cite[Proposition~5.4]
+{ConcaEdidinHeringVinzant2015}} for $k\ge2$]\label{thm:parity}
+If $d=2^k+1$ $(k\ge0)$, every family of $m\le4d-5$ vectors in $\C^d$ fails
+phase retrieval; hence $\mc{d}\ge4d-4$, and with the generic upper bound,
+$\mc{2^k+1}=4d-4$. \emph{(The route through Lemma~\ref{lem:nu2} is what we
+need here, because the same parity governs
+Theorem~\ref{thm:separatorexistence}.)}
+\end{theorem}
+
+\begin{proof}
+The involution $\sigma:Q\mapsto Q^{\dagger}$ of $M_d(\C)$ is the
+conjugation of the split real structure
+$M_d(\C)=\mathrm{Herm}_d\otimes_\R\C$, whose real form is the Hermitian
+matrices; and $X_{d,2}$ is defined over $\R$ for it. Each condition
+$a_j^{\dagger}Qa_j=0$ is one complex linear condition, real for this
+structure. With $m\le4d-5=\dim X_{d,2}$ conditions,
+Lemma~\ref{lem:oddreal} (applicable since $\Delta_d$ is odd for
+$d-1=2^k$) produces a real --- i.e.\ Hermitian --- point $[Q]$ of
+$X_{d,2}$ in the kernel section. A $\sigma$-fixed projective point has a
+genuinely Hermitian representative: $Q^{\dagger}=\lambda Q$ forces
+$|\lambda|=1$, and replacing $Q$ by $\mu Q$ with $\bar\mu^2\lambda=1$
+gives $(\mu Q)^{\dagger}=\mu Q$. So a nonzero Hermitian $Q$ of rank
+$\le2$ lies in the kernel, and by the criterion phase retrieval fails.
+
+For $k=0,1$ nothing changes: at $d=2$ the variety $X_{2,2}$ is all of
+$\mathbb P(M_2(\C))$ (degree $\Delta_2=1$), at $d=3$ it is the
+determinant cubic (degree $\Delta_3=3$), and the argument runs verbatim;
+with the generic upper bound this recovers the classical values
+$\mc2=4$ and $\mc3=8$.
+\end{proof}
+
+Note the symmetry of the two halves of the classification: existence fails
+at $n=d-1=2^k$ because $C_{n-1}$ \emph{is} odd
+(Theorem~\ref{thm:separatorexistence}), and all-frame impossibility holds
+at the same dimensions because $\Delta_d=\binom{2d-3}{d-1}C_{d-2}$ is odd
+--- and $\nu_2(\Delta_d)=2\nu_2(C_{d-2})$, so the global parity is the
+square of the constructive one. One dyadic mechanism, seen from both sides.
+
+% ============================================================
+\section{Exact minimality for $d=2^s+2$: the spinor obstruction}
+\label{sec:spinor}
+% ============================================================
+
+This section proves Theorem~\ref{thm:exact}(ii). It is logically
+independent of Sections~\ref{sec:dictionary}--\ref{sec:parity} except for
+using Theorem~\ref{thm:classification} as the upper bound. Throughout,
+$d\ge4$ is even, $m=4d-6$, and we assume --- for contradiction --- that
+$A=(a_1,\dots,a_m)$ does phase retrieval in $\C^d$. No structure on the
+$a_j$ is assumed.
+
+\subsection{The intensity embedding}
+The frame operator $S=\sum a_ja_j^{\dagger}$ is positive definite (a vector
+orthogonal to all $a_j$ would be indistinguishable from $0$), so replacing
+$a_j$ by $S^{-1/2}a_j$ we may assume the frame is \emph{Parseval}:
+$\sum a_ja_j^{\dagger}=I$. Then on unit vectors $\sum_j\rho_j=1$, where
+$\rho_j([x])=|a_j^{\dagger}x|^2$, and the centered intensity map
+\[
+G:\CP^{d-1}\longrightarrow E_0=\Bigl\{u\in\R^m:\sum u_j=0\Bigr\}\cong\R^{4d-7},
+\qquad
+G=(\rho_1,\dots,\rho_m)-\tfrac1m\mathbf 1
+\]
+is well defined. Phase retrieval says exactly that $G$ is injective. It is
+also an immersion: a horizontal tangent vector $z\perp x$ with $dG(z)=0$
+yields the Hermitian rank-$\le2$ matrix $X=xz^{\dagger}+zx^{\dagger}$ with
+$\tr(a_ja_j^{\dagger}X)=d\rho_j(z)=0$ for all $j$; the rank-$2$ criterion
+(with the Parseval identity handling the semidefinite case) gives $X=0$,
+and $Xx=z$ recovers $z=0$. A compact injective immersion is an embedding.
+So $G$ embeds a $(2d-2)$-manifold in $\R^{4d-7}$, with oriented normal
+bundle $\nu$ of rank $2d-5$.
+
+\subsection{One measurement makes a spin bundle}
+Fix $j$ with $a_j\ne0$ and let $H=\{[x]:a_j^{\dagger}x=0\}\cong\CP^{d-2}$.
+Two observations, both special to rank-one measurements:
+\begin{itemize}
+\item Over $H$ the differential $d\rho_j$ vanishes on \emph{all} of
+  $T\CP^{d-1}$, not just on $TH$ (the function $\rho_j\geq 0$ vanishes on
+  $H$ to second order). Hence the constant vector
+  $\gamma=e_j-\tfrac1m\mathbf1\in E_0$ is orthogonal to $dG(T\CP^{d-1})$
+  along $H$: it is a nowhere-zero normal section, and
+  $\nu|_H\cong\underline\R\oplus\eta$ with $\eta$ oriented of rank $2d-6$.
+\item On $E_0$ one has $\langle\gamma,y\rangle=y_j$, and $\rho_j\equiv0$ on
+  $H$, so $G(H)$ lies in the affine hyperplane
+  $\Pi=\{y_j=-\tfrac1m\}\cong\R^{4d-8}$, and by the previous point
+  $\CP^{d-1}$ is \emph{tangent} to $\Pi$ along $H$.
+\end{itemize}
+Let $\xi$ be the normal bundle of $H$ in $\Pi$. Its rank is
+$(4d-8)-(2d-4)=2d-4=\dim_{\R}H$: the embedding $H\hookrightarrow\Pi$ is
+\emph{middle-dimensional}, and this is exactly what $m=4d-6$ buys.
+
+\begin{lemma}\label{lem:eulerzero}
+$e(\xi)=0$, and consequently $e(\eta)=0$.
+\end{lemma}
+
+\begin{proof}
+A compact oriented submanifold of Euclidean space with
+$\rk(\text{normal})=\dim$ has vanishing normal Euler class: the Gysin image
+$i_!(1)$ lives in $H^{2d-4}_c(\R^{4d-8})=0$, and
+$e(\xi)=i^*i_!(1)$. (Equivalently: $H$ is null-homologous in
+$S^{4d-8}$, so its self-intersection number vanishes.) The flag
+$TH\subset T\CP^{d-1}|_H\subset T\Pi$ splits $\xi$ as
+$N_{H/\CP^{d-1}}\oplus\eta$: concretely, $\eta$ is the orthogonal
+complement of $dG\bigl(T\CP^{d-1}|_H\bigr)$ inside $T\Pi$ --- the same
+bundle as in the first observation above, since $\gamma$ spans the
+missing normal direction --- while the remaining rank-two summand is the
+complex normal line of the hyperplane $H$ in $\CP^{d-1}$, namely
+$\mathcal O_H(1)$ with its underlying oriented real plane bundle. So with
+$h=c_1(\mathcal O_H(1))$:
+\[
+0=e(\xi)=h\cdot e(\eta).
+\]
+The class $e(\eta)$ has degree $2d-6$, hence equals $kh^{d-3}$; and
+$h\cdot h^{d-3}=h^{d-2}$ generates the top cohomology of $\CP^{d-2}$, so
+$k=0$.
+\end{proof}
+
+The tangent restriction $E=T\CP^{d-1}|_H$ satisfies
+$E\oplus\underline\R\oplus\eta\cong\underline\R^{4d-7}$. For even $d$ one
+has $w_2(E)=dh\bmod 2=0$, so $E$ is spin, and the stable relation then
+gives $w_2(\eta)=w_2(E)=0$: \emph{both} $E$ and $\eta$ are oriented spin
+bundles, and since $\CP^{d-2}$ is simply connected each carries a unique
+spin structure.
+
+\subsection{The half-spinor class is forced, and is not integral}
+We now compute in topological $K$-theory. The classical inputs are the
+following facts, quoted with the hypotheses under which we apply them:
+(K1) is the standard computation of $K^0(\CP^n)$
+\cite[\S2.5]{Atiyah1967}; (K2)--(K4) are the standard spinor-bundle
+formulas, for which we use \cite[Ch.~I, \S5 and Ch.~II,
+\S\S5--7]{LawsonMichelsohn1989} (see also
+\cite[\S\S13--15]{MilnorStasheff1974} for the characteristic-class
+background). Because $K^0(\CP^n)$ is torsion-free, the Chern character
+is \emph{injective} on it, so each identity among (K2)--(K4) needs only
+to be verified on Chern characters; there everything reduces to the one
+character formula
+\begin{equation}\label{eq:spinorch}
+\ch\Sigma(V)=\prod_{q=1}^{r}\bigl(e^{x_q/2}+e^{-x_q/2}\bigr)
+\end{equation}
+for a rank-$2r$ spin bundle $V$ with formal roots $\pm x_1,\dots,\pm
+x_r$ (the Weyl character of the spin representation, evaluated on the
+roots; \cite[Ch.~III]{LawsonMichelsohn1989}), and we display the
+one-line verifications in place so that every sign convention can be
+checked as it is used.
+
+\begin{itemize}
+\item[(K1)] $K^0(\CP^{n})=\Z[\mu]/(\mu^{n+1})$ with $\mu=[L]-1$,
+$L=\mathcal O(1)$; it is torsion-free, so the Chern character is injective
+on it, and the class of an honest vector bundle has \emph{integer}
+coordinates in the basis $1,\mu,\dots,\mu^{n}$.
+\item[(K2)] For an oriented even-rank spin bundle $V$ with formal roots
+$\pm x_1,\dots,\pm x_r$, the complex half-spinor bundles satisfy
+$\ch(S^+(V))-\ch(S^-(V))=\pm\prod_q(e^{x_q/2}-e^{-x_q/2})
+=e(V)\cdot\bigl(\text{power series in }p_i(V)\bigr)$; each factor is
+$x_q+O(x_q^3)$, which is where the Euler factor comes from. (Only the
+consequence ``$e(V)=0\Rightarrow\ch S^+=\ch S^-$'' is used below, so the
+overall sign is immaterial.)
+\item[(K3)] The total spinor class $\Sigma(V)=S^+(V)\oplus S^-(V)$ is
+multiplicative, $\Sigma(V\oplus V')\cong\Sigma(V)\otimes\Sigma(V')$, and
+$\Sigma$ of a trivial rank-$2N$ bundle is trivial of rank $2^N$.
+\emph{Check on \eqref{eq:spinorch}:} the roots of $V\oplus V'$ are the
+concatenated roots, and the product over them factors as the product of
+the two products; for the trivial bundle all roots vanish and each
+factor is $2$.
+\item[(K4)] If $W$ is a complex bundle of even first Chern class, with a
+chosen square root $(\det W)^{1/2}$, the underlying real bundle is spin
+and $[\Sigma(W_\R)]=(\det W)^{-1/2}\cdot\sum_q[\Lambda^qW]$ in $K^0$.
+\emph{Check on \eqref{eq:spinorch}:} if $W$ has Chern roots
+$x_1,\dots,x_r$ then $W_\R$ has formal roots $\pm x_i$, and
+\[
+\ch\Bigl((\det W)^{-1/2}\sum\nolimits_q\Lambda^qW\Bigr)
+=e^{-\sum_ix_i/2}\prod_i\bigl(1+e^{x_i}\bigr)
+=\prod_i\bigl(e^{-x_i/2}+e^{x_i/2}\bigr)
+=\ch\Sigma(W_\R).
+\]
+\end{itemize}
+One compatibility point deserves emphasis before any computation: all
+bundle isomorphisms below are taken to preserve the indicated
+orientations, and several spin structures appear --- on $\eta$ from the
+stable trivialization, on $E\oplus\underline\R^2$ from the Euler sequence
+and the square root $L^{d/2}$ --- while the computation multiplies their
+spinor classes as if they were consistent. They are, for the simplest
+possible reason: each bundle involved is an oriented spin bundle over
+$H\cong\CP^{d-2}$, and $H^1(\CP^{d-2};\Z/2)=0$, so each carries exactly
+\emph{one} spin structure. An orientation-preserving bundle isomorphism
+transports a spin structure, and the transported structure can only
+agree with the unique one on the target; hence the multiplicative
+identities (K3)--(K4) apply with no additional twisting line.
+
+\emph{Half-spinor equality.} By Lemma~\ref{lem:eulerzero} and (K2),
+$\ch(S^+(\eta))=\ch(S^-(\eta))$; by the torsion-freeness in (K1),
+\begin{equation}\label{eq:halfequal}
+[S^+(\eta)]=[S^-(\eta)]\quad\text{in }K^0(\CP^{d-2}).
+\end{equation}
+
+\emph{Computation of the total class.} The Euler sequence
+$0\to\mathcal O\to\mathcal O(1)^{\oplus d}\to T^{1,0}\CP^{d-1}\to0$
+restricts to $H$ and realifies to
+$E\oplus\underline\R^2\cong(L_\R)^{\oplus d}$. Since $d$ is even,
+$\det(L^{\oplus d})=L^{d}$ has the square root $L^{d/2}$, and (K4) with
+$\Lambda^\bullet(L^{\oplus d})=(1+L)^{d}$ gives
+\[
+2\,[\Sigma(E)]
+=[\Sigma(E\oplus\underline\R^2)]
+=[\Sigma((L_\R)^{\oplus d})]
+=L^{-d/2}(1+L)^d .
+\]
+(The other convention in (K4), using $\Lambda^\bullet\overline W$ and
+$(\det W)^{+1/2}$, gives $L^{d/2}(1+L^{-1})^d=L^{-d/2}(1+L)^d$ --- the
+same class, so nothing depends on the convention.) From
+$E\oplus\underline\R\oplus\eta\cong\underline\R^{4d-7}$ we get
+$E\oplus\eta\oplus\underline\R^2\cong\underline\R^{4d-6}$, and (K3) gives
+\[
+2\,[\Sigma(E)]\cdot[\Sigma(\eta)]
+=[\Sigma(\underline\R^{4d-6})]=2^{2d-3},
+\]
+that is, $[\Sigma(E)][\Sigma(\eta)]=2^{2d-4}$. The class $[\Sigma(E)]$ has
+rank $2^{d-1}\neq0$, hence is invertible in
+$K^0(\CP^{d-2})\otimes\mathbb Q=\mathbb Q[\mu]/(\mu^{d-1})$ (a ring in
+which any element with nonzero constant term is a unit), so
+\[
+[\Sigma(\eta)]
+=2^{2d-4}\,[\Sigma(E)]^{-1}
+=2^{2d-3}\,L^{d/2}(1+L)^{-d}
+\quad\text{in }K^0(\CP^{d-2})\otimes\mathbb Q .
+\]
+By \eqref{eq:halfequal}, $[S^\pm(\eta)]=\tfrac12[\Sigma(\eta)]$. With
+$\mu=L-1$ and $1+L=2\,(1+\tfrac\mu2)$,
+\[
+[S^{\pm}(\eta)]
+=2^{2d-4}L^{d/2}(1+L)^{-d}
+=2^{d-4}(1+\mu)^{d/2}\Bigl(1+\tfrac\mu2\Bigr)^{-d}
+=:\Theta_d(\mu)
+\pmod{\mu^{d-1}} .
+\]
+Two sanity checks pin the computation: the constant term of $\Theta_d$ is
+$2^{2d-4}\cdot2^{-d}=2^{d-4}$, the correct half-spinor rank for
+$\rk_\R\eta=2d-6$; and at $d=4$,
+$\Theta_4=(1+\mu)^2(1+\tfrac\mu2)^{-4}=1-\tfrac12\mu^2\pmod{\mu^3}$,
+recovering Huang's obstruction directly.
+
+The arithmetic of $\Theta_d$ turns out to admit an exact criterion, not
+just a one-way obstruction.
+
+\begin{proposition}[Exact integrality criterion]\label{prop:integrality}
+Let $d\ge4$ be even and $n=d-2$. Every coefficient of $\Theta_d$ below
+$\mu^{n}$ is an integer. The coefficient of $\mu^n$ is an integer if and
+only if $n$ is not a power of two; when $n=2^s$ it lies in
+$\Z+\tfrac12$. Equivalently,
+\[
+\Theta_d\in\Z[\mu]/(\mu^{d-1})
+\quad\Longleftrightarrow\quad
+d-2\ \text{is not a power of two.}
+\]
+\end{proposition}
+
+\begin{proof}
+Write $c_j=[\mu^j]\Theta_d$. Expanding both factors,
+\[
+c_j=\sum_{a=0}^{\min(d/2,\,j)}
+2^{\,d-4-j+a}\,(-1)^{j-a}\binom{d/2}{a}\binom{d+j-a-1}{j-a}.
+\]
+If $j\le d-4=n-2$, every exponent $d-4-j+a$ is nonnegative, so
+$c_j\in\Z$.
+
+For $j=n-1$, only the $a=0$ term can be non-integral; modulo integers it
+is $-\tfrac12\binom{2n}{n-1}$. Since
+$\binom{2n}{n-1}=\tfrac n{n+1}\binom{2n}n$ with $n$ even and $n+1$ odd,
+Kummer's theorem ($\nu_2\binom{2n}n=\alpha(n)$, doubling carries at every
+set bit) gives
+$\nu_2\binom{2n}{n-1}=\nu_2(n)+\alpha(n)\ge2$, so $c_{n-1}\in\Z$.
+
+For $j=n$, only $a=0,1$ can be non-integral, and their sum is
+$\tfrac14\binom{2n+1}n-\tfrac d4\binom{2n}{n-1}$. With $d=n+2$ and
+$C=\binom{2n}n$,
+\[
+\binom{2n+1}n=\frac{2n+1}{n+1}\,C,
+\qquad
+\binom{2n}{n-1}=\frac n{n+1}\,C,
+\]
+so the sum collapses:
+\[
+\frac14\binom{2n+1}n-\frac d4\binom{2n}{n-1}
+=\frac{C}{4}\cdot\frac{(2n+1)-n(n+2)}{n+1}
+=-\frac{n-1}{4}\binom{2n}{n}.
+\]
+Since $n$ is even, $n-1$ is odd, and $\nu_2\binom{2n}n=\alpha(n)$; so the
+fractional part of $c_n$ is governed by $\alpha(n)-2$: half-integral
+exactly when $\alpha(n)=1$, i.e.\ when $n$ is a power of two, and
+integral otherwise.
+\end{proof}
+
+\begin{theorem}[Spinor obstruction]\label{thm:spinor}
+Let $d-2=2^s$, $s\ge1$. Then $\Theta_d\notin\Z[\mu]/(\mu^{d-1})$, while
+$[S^+(\eta)]$ would be the class of an honest vector bundle with integer
+coordinates. Hence no phase-retrieving rank-one family of $4d-6$ vectors
+exists in $\C^d$.
+\end{theorem}
+
+\begin{proof}
+Write $n=d-2=2^s$. By Proposition~\ref{prop:integrality} there are
+$P\in\Z[\mu]$ of degree $<n$ and $q\in\Z$ with
+\[
+\Theta_d=P(\mu)+\bigl(q+\tfrac12\bigr)\mu^{n}
+\quad\text{in }\mathbb Q[\mu]/(\mu^{n+1}).
+\]
+If $[S^+(\eta)]$ were the class of an honest bundle, then subtracting
+the integer class $P(\mu)+q\mu^n$ (a $\Z$-combination of powers of
+$\mu=[L]-1$) would exhibit $\tfrac12\mu^{n}\in K^0(\CP^{n})$. But
+$\Z\,\mu^{n}$ is exactly the kernel of the restriction
+$K^0(\CP^{n})\to K^0(\CP^{n-1})$ --- the image of
+$\widetilde K^0(S^{2n})\cong\Z$ under the collapse map
+$\CP^n\to\CP^n/\CP^{n-1}=S^{2n}$ --- and it is a \emph{primitive}
+subgroup: $\mu^n$ is a $\Z$-basis vector of $K^0(\CP^n)$ by (K1). Half
+of its generator is not an element of the group. So no such bundle
+exists, and phase retrieval with $4d-6$ rank-one measurements is
+impossible.
+\end{proof}
+
+The proof localizes the failure precisely: the obstruction is
+\emph{half a Bott class on the top cell} --- every lower cell is
+unobstructed (Proposition~\ref{prop:integrality} again), which is why
+nothing weaker than the top-dimensional $K$-theoretic count can see it.
+And the fractional part is a single central binomial
+coefficient, $-\tfrac{n-1}4\binom{2n}n$, so the $2$-adic quantity that
+decides the spinor obstruction is the same $\nu_2\binom{2n}n=\alpha(n)$
+that ran the Catalan parities of Lemma~\ref{lem:nu2} --- the two halves
+of the paper meet again.
+
+\begin{remark}[Formal verification --- scope]\label{rem:formal}
+The accompanying Lean package formalizes, of this section, the
+\emph{coefficient arithmetic}: Proposition~\ref{prop:integrality} is
+proved in Lean for \emph{all} $s$ with no declared assumptions,
+strengthening the exact numerical verification (which covers $s\le12$)
+to the general statement. The construction of $\eta$, the Gysin
+argument of Lemma~\ref{lem:eulerzero}, the spinor-bundle identities
+(K2)--(K4), and the deduction of Theorem~\ref{thm:spinor} are \emph{not}
+formalized in the current package. The natural next layer --- declaring
+(K1)--(K4) and the Gysin principle as explicit axioms with their full
+hypotheses, so that the machine discharges every application condition
+--- is specified as a roadmap with the archived Lean sources; we state
+the present scope exactly so that no reader attributes more to the
+machine than it has checked.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+(i) is Theorem~\ref{thm:parity} (equivalently
+\cite[Proposition~5.4]{ConcaEdidinHeringVinzant2015}) plus the generic
+upper bound.
+
+(ii) For $s=1$ this is Huang's theorem $\mc4=11$ \cite{Huang2026}. For
+$s\ge2$ we have $d=2^s+2\ge6>4$ and $\alpha(d-1)=\alpha(2^s+1)=2$ with $d$
+even, so \cite[Theorem~5.2]{WangXu2019} gives $\mc{d}\ge4d-6$;
+Theorem~\ref{thm:spinor} excludes equality; and $d-1=2^s+1$ is not a power
+of two, so Theorem~\ref{thm:classification} gives $\mc{d}\le 4d-5$.
+
+(iii) Here $d\ge7>4$ is odd with $\alpha(d-1)=2\equiv2\ (\mathrm{mod}\ 4)$,
+so $\epsilon_\alpha=1$ and \cite[Theorem~5.2]{WangXu2019} gives
+$\mc{d}\ge 4d-2-4+1=4d-5$ already for matrix measurements, hence for
+frames. Since $d-1=2^k+2^j$ is not a power of two,
+Theorem~\ref{thm:classification} supplies a $4d-5$ frame.
+\end{proof}
+
+\begin{remark}
+Part (iii) has a concrete consequence worth displaying: $\mc7=23$,
+attained by the explicit deficit-one frame of
+Section~\ref{sec:certificates}, and $\mc{11}=39$, $\mc{13}=47$, \dots. In
+particular the value $4d-6$ --- which meets the Wang--Xu bound when
+$\epsilon_\alpha$ is ignored --- is \emph{not} attainable by rank-one
+frames at these dimensions, an exclusion we had independently observed
+computationally (exhaustive one-line searches at $d=7$ fail; see
+Section~\ref{sec:open}) before tracing it to
+$\epsilon_\alpha$.
+\end{remark}
+
+\begin{remark}
+For $d=4$, $\Theta_4=1-\tfrac12\mu^2$, and the argument reduces to
+(a $K$-theoretic repackaging of) Huang's \cite{Huang2026}. To delineate
+precisely: what Section~\ref{sec:spinor} takes from \cite{Huang2026} is
+the viewpoint that the normal geometry of the intensity embedding
+obstructs phase retrieval; what is new here is the passage from
+characteristic classes in one dimension to the half-spinor $K$-class
+$\Theta_d$, its exact integrality criterion
+(Proposition~\ref{prop:integrality}), and the localization to half a
+Bott generator --- which is what turns a single-dimension exclusion into
+the infinite family $d=2^s+2$. For even $d$
+with $d-2$ \emph{not} a power of two,
+Proposition~\ref{prop:integrality} shows $\Theta_d$ is integral, so this
+obstruction is provably silent there --- consistently with the fact that
+at $d=8$, e.g., whether $26=4d-6$ rank-one measurements suffice is open.
+The obstruction uses rank-one measurements essentially (the hyperplane
+$H$ and the criticality of $\rho_j$ along it), and it \emph{must}: for
+$d=2^s+2$, $s\ge2$, Wang--Xu construct $4d-6$ Hermitian-matrix
+measurements that do generalized phase retrieval
+\cite[Theorem~5.3]{WangXu2019}, so no argument insensitive to the rank of
+the measurements could exclude $4d-6$
+(Remark~\ref{rem:separation}).
+\end{remark}
+
+% ============================================================
+\section{One identity behind both engines}\label{sec:structure}
+% ============================================================
+
+The reader may have noticed that Lemma~\ref{lem:baselocus} was used twice:
+once as the resonant kernel of the even-dimensional degeneration
+(Section~\ref{sec:even}), once under the imaginary block of the doubling
+(Section~\ref{sec:doubling}). This is not a coincidence but an exact
+duality. The two mechanisms are the descending and ascending halves of the
+single \emph{half-turn} identity $U(t)V(-t)=U(-t)V(t)$, whose solution set
+consists of the pairs $U=hP(t^2)$, $V=hQ(t^2)$. The next two propositions
+--- both already proved above, and restated here side by side --- make the
+duality exact.
+
+\begin{proposition}[Descent is the classical Wronskian]\label{prop:descent}
+On the half-turn kernel, the first-order deformation of the rotating-line
+family computes the classical Wronskian one level down:
+\[
+\frac{\partial}{\partial c}\Big|_{c=0}\mathcal W_c(hP(t^2),hQ(t^2))
+=2\,t^2\,N_h(t^2)\,\bigl(P'Q-PQ'\bigr)(-t^2).
+\]
+\end{proposition}
+
+\begin{proof}
+This is Lemma~\ref{lem:firstjet} with $(E,F)=(P,Q)$.
+\end{proof}
+
+\begin{proposition}[Lift is the square pullback]\label{prop:lift}
+On the half-turn kernel, every secant form factors through the squaring
+substitution:
+\[
+\Delta_{z}\bigl(hP(t^2),hQ(t^2)\bigr)=h(z)h(\bar z)\,
+\Delta_{z^2}(P,Q).
+\]
+\end{proposition}
+
+\begin{proof}
+This is identity \eqref{eq:liftfactor}, proved inside
+Theorem~\ref{thm:doubling}: substitute and use
+$\overline{z^2}=\bar z^{\,2}$ together with reality of $h$.
+\end{proof}
+
+So the resonance of Section~\ref{sec:even} \emph{descends} along
+$t\mapsto t^2$ (its normal derivative is the lower Wronski problem), while
+the doubling of Section~\ref{sec:doubling} \emph{lifts} along the same
+substitution (its surviving equations are pullbacks of the lower secant
+problem); on the common-factor-free part, where $h$ is constant, the two
+operations are inverse to each other. The excess datum in both directions
+is the same object --- the real common factor $h$ --- and both proofs
+dispose of it by the same two-for-one root count
+($N_h\ge0$ in Step~5 of Theorem~\ref{thm:evenescape}; $2e\le\deg h$ in
+Theorem~\ref{thm:doubling}).
+
+The duality also computes the size of the blocked fibers in odd
+dimensions.
+
+\begin{theorem}[Resonant real fibers are Catalan]\label{thm:confluence}
+Let $n\ge2$ and let $E\in\R[x]$ have degree $2n-2$ and distinct positive
+roots. Consider the real planes $\langle U,V\rangle\subset\R[t]_{\le2n}$
+in the half-turn kernel whose first jet hits the target:
+$\partial_c\mathcal W_0(U,V)=\gamma\, t^2E(t^2)$ for some
+$\gamma\neq0$. Every such plane has constant common factor and is the
+squaring pullback of a plane $\langle P,Q\rangle\subset\R[x]_{\le n}$ with
+$\Wr(P,Q)\propto E(-x)$; the number of such planes is exactly the Catalan
+number $C_{n-1}$.
+\end{theorem}
+
+\begin{proof}
+Write $U=hP(t^2)$, $V=hQ(t^2)$ as in Lemma~\ref{lem:baselocus}, with
+$b=\deg h$, $k=\max(\deg P,\deg Q)$, $b+2k\le2n$. By
+Proposition~\ref{prop:descent} the jet condition reads
+\[
+N_h(x)\,(P'Q-PQ')(-x)=\tfrac\gamma2\,E(x).
+\]
+Comparing degrees: the left side has degree
+$\le b+(2k-2)\le 2n-2=\deg E$, and equality must hold throughout, so
+$b+2k=2n$ and $\deg\Wr(P,Q)=2k-2$. The factor $N_h$ divides $E$; but
+$N_h\ge0$ on $[0,\infty)$ forces its positive roots to have even
+multiplicity, while all roots of $E$ are positive and simple --- so $N_h$
+is a nonzero constant and $b=0$, $k=n$. Thus $\Wr(P,Q)\propto E(-x)$, and
+distinct planes give distinct pullbacks. Conversely every solution
+$\langle P,Q\rangle$ of the lower Wronski problem pulls back to a solution
+by Proposition~\ref{prop:descent}.
+
+It remains to count real planes with $\Wr(P,Q)\propto E(-x)$ on
+$\Gr(2,\R[x]_{\le n})$. Three classical inputs are used, each under its
+stated hypothesis. \emph{(a)} The Wronski map
+$\Wr:\Gr(2,n+1)\to\mathbb P^{2n-2}$ is a \emph{finite} morphism, of
+degree equal to the number of standard Young tableaux of the
+$2\times(n-1)$ rectangle, i.e.\ $C_{n-1}$ by the hook length formula
+\cite[\S1]{MukhinTarasovVarchenko2009}, \cite[\S1]{Purbhoo2013}. Since
+the source is smooth (hence Cohen--Macaulay), the target is smooth, and
+the fibers are zero-dimensional with both varieties of the same
+dimension, the morphism is flat (miracle flatness); therefore
+\emph{every} scheme-theoretic fiber has length exactly $C_{n-1}$ ---
+not only the generic one. \emph{(b)} The roots of $E(-x)$ are $2n-2$
+\emph{distinct real} numbers, which is exactly the hypothesis of the
+Mukhin--Tarasov--Varchenko theorem \cite{MukhinTarasovVarchenko2009}
+(proving the Shapiro--Shapiro conjecture): every point of the complex
+Wronski fiber over such a target is real. \emph{(c)} For such targets
+the same theorem gives transversality, i.e.\ the fiber is
+\emph{reduced}. A reduced zero-dimensional scheme of length $C_{n-1}$
+is $C_{n-1}$ distinct points; by (b) all of them are real. Hence the
+count is exactly $C_{n-1}$.
+\end{proof}
+
+For $d$ odd this explains \emph{exactly} the floors observed along
+resonance ladders: the count $C_{(d-3)/2}$ gives $1$ for $d=5$ and $2$ for
+$d=7$ --- the values seen in exact experiments --- and these fibers are
+forced by topology, not by insufficient search
+(Remark~\ref{rem:oddfails}).
+
+\begin{remark}[Tableaux context]\label{rem:tableaux}
+The half-turn $t\mapsto-t$ is an order-two element of the cyclic symmetry
+studied by Purbhoo \cite{Purbhoo2013}, whose fixed points in Wronski
+fibers are counted by ribbon tableaux; a precise dictionary between the
+resonant component above and a distinguished component of that fixed
+locus is developed, with exact machine audits, in the project archive
+\cite{ProjectArtifacts2026}. Nothing in this paper uses it, so we do not
+develop it here.
+\end{remark}
+
+In one sentence: the even-dimensional escape and the dyadic doubling use
+the same half-turn descent, downhill and uphill, and the power-of-two
+pattern of Theorem~\ref{thm:classification} is the $2$-adic arithmetic of
+that single mechanism ---
+$\nu_2(\Delta_d)=2\,\nu_2(C_{d-2})$ of Lemma~\ref{lem:nu2} being its
+global--local signature.
+
+% ============================================================
+\section{Explicit certified frames}\label{sec:certificates}
+% ============================================================
+
+The classification theorem does not logically require base cases ---
+Theorem~\ref{thm:evenescape} manufactures every even-dimensional base
+itself. The certified frames of this section play three other roles:
+they are independent checks that anchor the general machinery in
+dimensions where everything can be recomputed exactly; they are the
+concrete frames an application would actually use; and they calibrate
+the computational pipeline (a pipeline that has never seen a failure
+detect one is worth little --- hence the negative controls below). Each
+row is verified by exact rational computation (Gr\"obner bases via
+\texttt{msolve} \cite{msolve2021}, plus an independent symbolic rebuild),
+with scripts and SHA-256 manifests in the archive
+\cite{ProjectArtifacts2026}.
+
+\begin{center}
+\begin{tabular}{@{}lllp{6.6cm}@{}}
+\toprule
+$d$ & $m$ & type & data \\
+\midrule
+$4$ & $11$ & one line & anchors $-3,\dots,3$;
+$\zeta=\frac{-7+24i}{25}$ on $s=(-3,-2,-1,1)$; independently, Vinzant's
+frame \cite{Vinzant2015} re-certified, plus four frames found by search \\
+$6$ & $19$ & one line & anchors $-5,\dots,5$;
+$\zeta=\frac{-7+24i}{25}$ on $s=(-5,\dots,-1,1,3,4)$ \\
+$7$ & $23$ & two lines (deficit 1) & anchors $-6,\dots,6$;
+$\zeta_1=\frac{-7+24i}{25}$ on $(-6,\dots,-1,1,3,4)$,
+$\zeta_2=\frac{-13+84i}{85}$ on $s^*=2$ \\
+$8$ & $27$ & one line & anchors $-7,\dots,7$;
+$\zeta=\frac{-13+84i}{85}$ on $s=(-7,\dots,-1,1,3,4,6,7)$ \\
+$10$ & $35$ & one line & anchors $-9,\dots,9$;
+$\zeta=\frac{-13+84i}{85}$ on $s=(-9,\dots,-1,1,3,4,6,7,8,9)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here ``one line'' means all non-real points are $\zeta s$ on a single
+rotated line, and the certified statement is that the system of
+Theorem~\ref{thm:oneline} (Appendix~\ref{app:reduction}) has no real
+solutions --- verified as a zero-dimensional exact computation with real-root
+count $0$, plus an exact rank check
+$\rk_\R\mathcal L_A=m$. The $d=7$ row uses the two-line variant of
+Theorem~\ref{thm:twoline} (Appendix~\ref{app:deficit}): its full system
+and all $2d-5$ partial-layer systems are certified empty. In every case
+$\zeta$ is a rational point of the unit circle with $2\Re\zeta\notin\Z$,
+which implies $\zeta^2$ is not a root of unity (a root of unity with
+rational $\zeta+\zeta^{-1}=2\Re\zeta$ would make $2\Re\zeta$ a rational
+algebraic integer, hence an integer).
+
+Three features of the verification protocol are worth stating.
+\emph{Exactness}: all systems are solved over $\mathbb Q$; no floating
+point enters any accepted claim. \emph{Independence}: each system is
+generated by at least two independently written emitters and compared as
+canonically normalized polynomial sets before solving.
+\emph{Negative controls}: the pipeline is validated on frames engineered to
+fail (e.g.\ a resonant $\zeta$ produces $140$ real solutions for $d=10$
+where the certified frame produces none), so a ``no real solutions''
+verdict is meaningful.
+
+By Corollary~\ref{cor:towers}, existence propagates from the table without
+further computation: $\PR(11)$, $\PR(13)$, $\PR(15)$, $\PR(19)$, \dots\
+hold, the constructions lying two doublings away from certified bases.
+(The doubling step selects \emph{some} nearby strong separator, so this
+propagation is existential; explicit coordinates in the propagated
+dimensions require the further certification step discussed in
+Section~\ref{sec:open}.)
+
+% ============================================================
+\section{What remains open}\label{sec:open}
+% ============================================================
+
+After Theorems~\ref{thm:classification} and \ref{thm:exact}, the state of
+the minimal-number problem for rank-one frames is: determined exactly for
+$d=2^k+1$ ($4d-4$), for $d=2^s+2$ ($4d-5$), and for odd $d$ with
+$\alpha(d-1)=2$ ($4d-5$); bounded between
+$4d-2-2\alpha(d-1)+\epsilon_\alpha$ and $4d-5$ everywhere else. The first
+dimensions where $\mc d$ is genuinely open are $d=8$
+($24\le\mc8\le27$) and $d=12$ ($40\le\mc{12}\le43$).
+
+\begin{enumerate}
+\item \emph{Below $4d-5$ at the open dimensions.} At $d=8$, whether
+$26=4d-6$ rank-one measurements suffice is the first concrete question,
+and Proposition~\ref{prop:integrality} guarantees the spinor route is
+silent there --- a genuinely new mechanism (in either direction) is
+required. We note a cautionary computational data point: at $d=7$, before
+$\epsilon_\alpha$ ruled it out (Theorem~\ref{thm:exact}(iii)),
+exhaustive exact searches for a $22$-measurement configuration in natural
+small integer grids kept failing in a structured way; the failures are
+archived, and in hindsight they were the shadow of a theorem. Within the
+moment-curve architecture, sharper restrictions than $4d-2-2\alpha$ can
+be proved and make the certified $(6,19)$ and $(10,35)$ frames optimal
+\emph{for that architecture}; this architecture-restricted theory will
+appear separately.
+\item \emph{Effectivity.} Theorem~\ref{thm:evenescape} is non-effective in
+$\varepsilon$, so Corollary~\ref{cor:oneline_family} gives an eventual
+family; certified entry points exist for each $d$ we tried
+(Remark~\ref{rem:ladder}), and a terminating enumeration procedure exists
+in principle, but a uniform effective $N_0(d)$ would upgrade the
+construction to fully explicit.
+\item \emph{The rank-one/higher-rank boundary.} By
+Remark~\ref{rem:separation}, rank-one and generalized minimal numbers
+differ on the whole family $d=2^s+2$, $s\ge2$. Where else do they
+differ? At the odd dimensions of Theorem~\ref{thm:exact}(iii) the two
+coincide when $j>1$ \cite[Theorem~5.3]{WangXu2019}; at $d=8,12,\dots$
+both are open. A structural explanation of \emph{when} rank constraints
+cost a measurement seems within reach of the methods of
+Section~\ref{sec:spinor}.
+\item \emph{Characters as a design tool.} For odd $d$, the real fibers of
+Theorem~\ref{thm:confluence} sit inside chambers indexed by the root
+pattern $\mu=(2^q,1^r)$ of the target, and the signed count of real
+solutions in such a chamber is the symmetric-group character
+$\chi^{(n,n)}(\mu)$ by Levinson--Purbhoo \cite{LevinsonPurbhoo2021}. Two
+warnings, both certified by exact examples in the archive, temper the
+obvious program of ``designing'' empty chambers: $\chi=0$ guarantees only
+that \emph{some} target in the chamber has empty real fiber, not all
+(there are exact $d=7$ targets with the same $\mu=(2,1,1)$, $\chi=0$, and
+real fibers of sizes $2$ and $0$); and the pattern $\mu$ of a concrete
+configuration must be \emph{computed} from its interpolation kernel, not
+read off from the block structure. For $d=13$ no binary chamber has
+$\chi=0$ at all, so this route needs a genuinely new (part-$3$) theory
+there.
+\end{enumerate}
+
+\appendix
+
+% ============================================================
+\section{The one-line reduction, in full}\label{app:reduction}
+% ============================================================
+
+This appendix proves the exact criterion behind the ``one line''
+certificates of Section~\ref{sec:certificates}. Throughout, $\zeta$ is a
+unimodular non-real number and, for real polynomials $U,V$, we use the
+\emph{rotated Wronskian}
+\[
+\mathcal W_\zeta(U,V)(t)
+=\tfrac1{2i}\Bigl(U(\zeta t)V(\bar\zeta t)-U(\bar\zeta t)V(\zeta t)\Bigr),
+\]
+so that $\Delta_{\zeta s}(U,V)=\mathcal W_\zeta(U,V)(s)$ for real $s$
+\textup{(}as in \eqref{eq:wvalues}\textup{)}. Three structural facts are
+immediate from the definition: $\mathcal W_\zeta(U,V)$ has real
+coefficients; if $\deg U,\deg V\le k$ then
+$\deg\mathcal W_\zeta(U,V)\le2k-1$, since the coefficient of $t^m$
+collects the terms $u_iv_j-u_jv_i$ with $i<j\le k$, $i+j=m$; and
+$t\mid\mathcal W_\zeta(U,V)$, since $m=i+j\ge1$ always. Writing
+$\theta=\arg\zeta$, the coefficient of $t^1$ is
+$\sin\theta\cdot(u_1v_0-u_0v_1)$.
+
+\begin{lemma}[Base-point freeness on a non-resonant line]\label{lem:linebpf}
+Suppose $\zeta^2$ is not a root of unity. If real $U,V$ satisfy
+$\mathcal W_\zeta(U,V)\equiv0$, then $U,V$ are linearly dependent.
+\end{lemma}
+
+\begin{proof}
+We may assume $U,V\neq0$ and, dividing by the gcd (which preserves the
+identity), that $U,V$ are coprime; it suffices to derive that both are
+constants. The identity says $U(\zeta t)V(\bar\zeta t)=U(\bar\zeta t)V(\zeta t)$
+in $\C[t]$. The polynomials $U(\zeta t)$ and $V(\zeta t)$ are coprime (a
+common root $\tau$ would make $\zeta\tau$ a common root of $U,V$), so
+$U(\zeta t)$ divides $U(\bar\zeta t)$; degrees agree, so
+$U(\bar\zeta t)=\lambda\,U(\zeta t)$ for a scalar $\lambda$. Comparing
+root multisets, $\bar\zeta^{-1}Z(U)=\zeta^{-1}Z(U)$, i.e.\
+$Z(U)=\zeta^2\,Z(U)$ using $|\zeta|=1$. Multiplication by $\zeta^2$ thus
+permutes the finite multiset $Z(U)$; since $\zeta^2$ has infinite
+multiplicative order, the orbit of any nonzero root would be infinite.
+Hence $Z(U)\subseteq\{0\}$ and $U=u\,t^p$; symmetrically $V=v\,t^q$.
+Coprimality forces $\min(p,q)=0$. Substituting back,
+$uv(\zeta^p\bar\zeta^q-\bar\zeta^p\zeta^q)\,t^{p+q}\equiv0$, so
+$\zeta^{2(p-q)}=1$, so $p=q=0$: both are constants.
+\end{proof}
+
+\begin{theorem}[One-line criterion]\label{thm:oneline}
+Let $d\ge4$; let $r_1,\dots,r_{2d-1}$ be distinct reals; let $\zeta$ be
+unimodular with $\zeta^2$ not a root of unity; and let
+$s_1,\dots,s_{2d-4}$ be distinct nonzero reals. The moment-curve family
+with these $4d-5$ points \emph{fails} phase retrieval if and only if there
+exist real linearly independent $U,V$ of degree $\le d-1$ and a real
+$\gamma\neq0$ with
+\begin{equation}\label{eq:standard}
+\mathcal W_\zeta(U,V)(t)\;=\;\gamma\;t\prod_{\nu=1}^{2d-4}(t-s_\nu).
+\end{equation}
+Moreover every such pair satisfies $u_1v_0-u_0v_1\neq0$, so the affine
+system obtained from \eqref{eq:standard} by normalizing this Pl\"ucker
+coordinate to $1$ misses no solutions.
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) Given \eqref{eq:standard}, set $u=U+iV$, a polynomial of
+degree $\le d-1$, and let $x,y\in\C^d$ be the coefficient vectors of $u$
+and $u^{\#}$. At real anchors, $|u(r)|=|u^{\#}(r)|$ always. At the rotated
+points, \eqref{eq:fourdelta} gives
+$|u(\zeta s_\nu)|^2-|u^{\#}(\zeta s_\nu)|^2
+=4\,\mathcal W_\zeta(U,V)(s_\nu)=0$, since $s_\nu$ is a root of the right
+side of \eqref{eq:standard}. So all measurements agree. If $u^{\#}=\omega u$
+with $|\omega|=1$, then $(1-\omega)U=i(1+\omega)V$ would make $U,V$
+dependent; hence $y$ is not a phase multiple of $x$ and phase retrieval
+fails.
+
+($\Rightarrow$) Let $f=f_x$, $g=f_y$ witness the failure. The anchors give
+$ff^{\#}=gg^{\#}$ (Lemma~\ref{lem:zeroflip}), so $f=hu$,
+$g=\omega hu^{\#}$ with $k:=\deg u$, $\deg h\le d-1-k$, and
+$u\not\parallel u^{\#}$ (else $g$ would be a phase multiple of $f$).
+Write $u=U+iV$; as above $u\not\parallel u^{\#}$ means exactly that $U,V$
+are independent. At each rotated point with $h(\zeta s_\nu)\neq0$,
+dividing the equal measurements by $|h(\zeta s_\nu)|$ and applying
+\eqref{eq:fourdelta} gives $\mathcal W_\zeta(U,V)(s_\nu)=0$. The factor
+$h$ has at most $d-1-k$ roots, so at least $(2d-4)-(d-1-k)=d+k-3$ of the
+$s_\nu$ are roots of $\mathcal W:=\mathcal W_\zeta(U,V)$.
+
+Write $\mathcal W=t\widetilde{\mathcal W}$ with
+$\deg\widetilde{\mathcal W}\le2k-2$. If $k\le d-2$, then
+$d+k-3\ge2k-1>2k-2$, so $\widetilde{\mathcal W}$ has more distinct nonzero
+roots than its degree and vanishes identically; then
+Lemma~\ref{lem:linebpf} makes $U,V$ dependent --- a contradiction. Hence
+$k=d-1$ and $h$ is constant, \emph{all} $2d-4$ equations survive, and
+$\widetilde{\mathcal W}$, of degree $\le2d-4$, has the $2d-4$ distinct
+roots $s_\nu$: $\widetilde{\mathcal W}=\gamma\prod(t-s_\nu)$. If
+$\gamma=0$ then $\mathcal W\equiv0$ and Lemma~\ref{lem:linebpf} applies
+again; so $\gamma\neq0$, which is \eqref{eq:standard}.
+
+Finally, comparing coefficients of $t^1$ in \eqref{eq:standard}:
+$\sin\theta\,(u_1v_0-u_0v_1)=\gamma\prod_\nu(-s_\nu)\neq0$, and
+$\sin\theta\neq0$; so the normalized chart covers all solutions.
+\end{proof}
+
+\begin{remark}
+The certified computations of Section~\ref{sec:certificates} solve
+exactly the affine form of \eqref{eq:standard}: the unknowns are the
+remaining Pl\"ucker coordinates of $\langle U,V\rangle$, the equations
+equate $\mathcal W_\zeta$ coefficientwise to a multiple of
+$t\prod(t-s_\nu)$, and the certified statement ``zero-dimensional, no
+real solutions'' therefore proves phase retrieval by
+Theorem~\ref{thm:oneline}. The complex solution set has scheme length
+$C_{d-2}$ for these configurations: the certified output includes
+zero-dimensionality, i.e.\ properness of the linear section, and for a
+proper linear section of the Pl\"ucker-embedded Grassmannian the length
+is its degree by B\'ezout, $\deg\Gr(2,d)=C_{d-2}$ (the same standard
+Young tableaux count as in the proof of
+Theorem~\ref{thm:confluence}). This is a
+useful cross-check recorded per frame with the artifacts, though not
+needed for any claim here.
+\end{remark}
+
+% ============================================================
+\section{Two lines with a single defector}\label{app:deficit}
+% ============================================================
+
+The $d=7$ certificate uses a configuration in which one rotated point
+sits on a second line. The analysis is the same as in
+Appendix~\ref{app:reduction} with one new phenomenon: a linear common
+factor can delete one point of the main line, leaving an
+exactly-determined system --- these are the \emph{partial layers}, and
+they must be certified separately.
+
+\begin{theorem}[Deficit-one criterion]\label{thm:twoline}
+Let $d\ge4$; let $r_1,\dots,r_{2d-1}$ be distinct reals. Let
+$\zeta_1,\zeta_2$ be unimodular, with $\zeta_1^2,\zeta_2^2$ not roots of
+unity and $\zeta_1/\zeta_2\notin\R$; let $s_1,\dots,s_{2d-5}$ be distinct
+nonzero reals (the $\zeta_1$-line) and $s^*$ a nonzero real (the
+$\zeta_2$-point), the $2d-4$ rotated points being pairwise distinct and
+non-conjugate. Then the family fails phase retrieval iff one of the
+following systems has a solution:
+\begin{itemize}
+\item[\textup{(F)}] \emph{full layer:} real independent $U,V$ of degree
+$\le d-1$ and reals $\alpha,\beta$, not both zero, with
+\[
+\mathcal W_{\zeta_1}(U,V)(t)=t\,(\alpha t+\beta)\prod_{\nu=1}^{2d-5}(t-s_\nu),
+\qquad
+\mathcal W_{\zeta_2}(U,V)(s^*)=0 ;
+\]
+\item[\textup{(P$_\mu$)}] \emph{partial layer}, for some
+$\mu\in\{1,\dots,2d-5\}$: real independent $U,V$ of degree $\le d-2$ and
+real $\gamma\neq0$ with
+\[
+\mathcal W_{\zeta_1}(U,V)(t)=\gamma\,t\prod_{\nu\neq\mu}(t-s_\nu),
+\qquad
+\mathcal W_{\zeta_2}(U,V)(s^*)=0 .
+\]
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) Case (F): as in Theorem~\ref{thm:oneline}, $u=U+iV$ and
+$u^{\#}$ have equal measurements --- at the $\zeta_1$-points because
+$s_\nu$ is a root of the displayed polynomial, at the $\zeta_2$-point by
+the second equation --- and are not phase multiples. Case (P$_\mu$): put
+$f=h\,u$ and $g=h\,u^{\#}$ with $h(t)=t-\zeta_1s_\mu$ and $u=U+iV$; then
+$\deg f\le d-1$, measurements agree at all anchors, at the deleted point
+because $h$ vanishes there, at the surviving $\zeta_1$-points and at the
+$\zeta_2$-point because the corresponding $\Delta$'s vanish; and
+$f\parallel g$ would force $u\parallel u^{\#}$, i.e.\ $U,V$ dependent.
+
+($\Rightarrow$) As before, failure produces $f=hu$, $g=\omega hu^{\#}$,
+$k=\deg u$, $\deg h\le d-1-k$, $U,V$ independent, and
+$\mathcal W_{\zeta_1}(U,V)$ vanishes at every non-deleted $s_\nu$, while
+$\Delta_{\zeta_2s^*}(U,V)=0$ unless $h(\zeta_2s^*)=0$. Let
+$\mathcal W_1=t\widetilde{\mathcal W_1}$,
+$\deg\widetilde{\mathcal W_1}\le2k-2$, and count survivors on the
+$\zeta_1$-line: at least $(2d-5)-(d-1-k)=d+k-4$.
+
+If $k\le d-3$: $d+k-4\ge2k-1>2k-2$, so $\widetilde{\mathcal W_1}\equiv0$
+and Lemma~\ref{lem:linebpf} (for $\zeta_1$) gives dependence ---
+impossible.
+
+If $k=d-2$: then $\deg h\le1$ and $\deg\widetilde{\mathcal W_1}\le2d-6$.
+If $h$ deletes no $\zeta_1$-point, all $2d-5>2d-6$ of them are roots, so
+$\widetilde{\mathcal W_1}\equiv0$ --- impossible; the same happens if $h$
+deletes the $\zeta_2$-point (its single root is used up there). So $h$ is
+exactly linear with root $\zeta_1s_\mu$ for some $\mu$; the surviving
+$2d-6$ points are roots of $\widetilde{\mathcal W_1}$, forcing
+$\widetilde{\mathcal W_1}=\gamma\prod_{\nu\ne\mu}(t-s_\nu)$ with
+$\gamma\ne0$ (Lemma~\ref{lem:linebpf} again), and the $\zeta_2$-equation
+survives because $\zeta_1s_\mu\neq\zeta_2s^*$. This is (P$_\mu$).
+
+If $k=d-1$: $h$ is constant, nothing is deleted;
+$\widetilde{\mathcal W_1}$, of degree $\le2d-4$, has the $2d-5$ distinct
+roots $s_\nu$, hence equals $(\alpha t+\beta)\prod(t-s_\nu)$; both
+$\alpha,\beta$ zero would give $\mathcal W_1\equiv0$ and dependence. The
+$\zeta_2$-equation survives. This is (F).
+\end{proof}
+
+\begin{remark}
+In case (F) the coefficient of $t^1$ equals
+$\sin\theta_1(u_1v_0-u_0v_1)=\beta\prod(-s_\nu)$, which vanishes exactly
+when $\beta=0$: unlike the one-line case, one affine chart does not cover
+everything, and the certified $d=7$ computation accordingly checks the
+main chart, the boundary chart, \emph{and} the $2d-5=9$ partial layers
+--- matching this theorem clause for clause.
+\end{remark}
+
+% ============================================================
+\section{Verification artifacts}\label{app:artifacts}
+% ============================================================
+
+All claims marked as certified refer to the archive
+\cite{ProjectArtifacts2026}, which contains: the results ledger with
+per-theorem certification paths; all polynomial systems in
+\texttt{msolve} input format with SHA-256 hashes, together with the exact
+solver version and command-line flags; solver outputs and their
+independent re-derivations (each system is generated by two independently
+written emitters and compared as canonically normalized polynomial sets
+before solving; real-root counts are cross-checked by Sturm sequences);
+the chart-coverage manifests matching the $d=7$ certificates clause by
+clause to Theorem~\ref{thm:twoline}; the verification scripts (pure
+rational arithmetic, no floating point); a single top-level self-test
+reproducing independent spot checks end-to-end in a clean environment;
+the Lean sources with their axiom dependency reports; and a frozen
+snapshot of the results registry with per-statement certification
+status. The archive is deposited at DOI
+\texttt{10.5281/zenodo.21764848}, and a browsable copy of its contents
+is maintained in the public repository at
+\url{https://github.com/rkka02/phase-retrieval-4d-5}. The complete
+working record of the project --- the dated research journal and the
+full registry history, including failed attempts --- is preserved by
+the author and is available on request.
+
+% ============================================================
+\section{On the collaboration model}\label{app:ai}
+% ============================================================
+
+The mathematics in this paper was developed by AI systems (Anthropic
+Claude and OpenAI GPT) working under the direction of the human author, in
+several parallel lines whose outputs were cross-audited: every registered
+statement
+required an exact certificate and at least one independent re-verification
+(hand re-derivation of each lemma, machine recomputation in exact
+arithmetic, or both), and external inputs from the literature were verified
+against their sources. AI systems are not authors; the human author has
+reviewed the results and takes full responsibility for correctness. The
+complete audit trail --- including failed attempts and the registration
+ledger --- is preserved by the author, with a registry snapshot and
+per-file provenance manifests included in the archived artifacts.
+
+\begin{thebibliography}{99}
+
+\bibitem{Atiyah1967}
+M.~F.~Atiyah, \emph{K-Theory}, W.~A.~Benjamin, 1967.
+
+\bibitem{BalanCasazzaEdidin2006}
+R.~Balan, P.~G.~Casazza, D.~Edidin,
+\emph{On signal reconstruction without phase},
+Appl.\ Comput.\ Harmon.\ Anal.\ \textbf{20} (2006), 345--356.
+
+\bibitem{BandeiraCahillMixonNelson2014}
+A.~S.~Bandeira, J.~Cahill, D.~G.~Mixon, A.~A.~Nelson,
+\emph{Saving phase: Injectivity and stability for phase retrieval},
+Appl.\ Comput.\ Harmon.\ Anal.\ \textbf{37} (2014), 106--125.
+
+\bibitem{ConcaEdidinHeringVinzant2015}
+A.~Conca, D.~Edidin, M.~Hering, C.~Vinzant,
+\emph{An algebraic characterization of injectivity in phase retrieval},
+Appl.\ Comput.\ Harmon.\ Anal.\ \textbf{38} (2015), 346--356.
+
+\bibitem{Fulton1998}
+W.~Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998.
+
+\bibitem{Harris1992}
+J.~Harris, \emph{Algebraic Geometry: A First Course}, GTM 133, Springer,
+1992.
+
+\bibitem{HeinosaariMazzarellaWolf2013}
+T.~Heinosaari, L.~Mazzarella, M.~M.~Wolf,
+\emph{Quantum tomography under prior information},
+Comm.\ Math.\ Phys.\ \textbf{318} (2013), 355--374.
+
+\bibitem{Huang2026}
+M.~Huang,
+\emph{Phase retrieval in $\C^4$ requires exactly eleven measurements},
+arXiv:2607.27719v1 (30 July 2026; version consulted 2026-08-02).
+
+\bibitem{LawsonMichelsohn1989}
+H.~B.~Lawson, M.-L.~Michelsohn, \emph{Spin Geometry}, Princeton
+University Press, 1989.
+
+\bibitem{LevinsonPurbhoo2021}
+J.~Levinson, K.~Purbhoo,
+\emph{A topological proof of the Shapiro--Shapiro conjecture},
+Invent.\ Math.\ (2021); arXiv:1907.11924.
+
+\bibitem{MilnorStasheff1974}
+J.~Milnor, J.~Stasheff, \emph{Characteristic Classes}, Princeton
+University Press, 1974.
+
+\bibitem{msolve2021}
+J.~Berthomieu, C.~Eder, M.~Safey~El~Din,
+\emph{msolve: A library for solving polynomial systems},
+Proc.\ ISSAC 2021, 51--58.
+
+\bibitem{MukhinTarasovVarchenko2009}
+E.~Mukhin, V.~Tarasov, A.~Varchenko,
+\emph{The B.\ and M.\ Shapiro conjecture in real algebraic geometry and the
+Bethe ansatz}, Ann.\ of Math.\ (2) \textbf{170} (2009), 863--881.
+
+\bibitem{Purbhoo2013}
+K.~Purbhoo,
+\emph{Wronskians, cyclic group actions, and ribbon tableaux},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{365} (2013), 1977--2030.
+
+\bibitem{Vinzant2015}
+C.~Vinzant,
+\emph{A small frame and a certificate of its injectivity},
+Proc.\ SampTA 2015, 197--200.
+
+\bibitem{WangXu2019}
+Y.~Wang, Z.~Xu,
+\emph{Generalized phase retrieval: measurement number, matrix recovery and
+beyond}, Appl.\ Comput.\ Harmon.\ Anal.\ \textbf{47} (2019), 423--446.
+
+\bibitem{ProjectArtifacts2026}
+M.~Kim, \emph{Verification artifacts for the $4d-5$ phase retrieval
+classification}, Zenodo (2026), DOI: 10.5281/zenodo.21764848.
+
+\end{thebibliography}
+
+\end{document}

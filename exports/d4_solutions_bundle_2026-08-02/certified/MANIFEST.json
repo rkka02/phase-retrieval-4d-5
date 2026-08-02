@@ -1,0 +1,37 @@
+[
+ {
+  "frame": "frame_d4_m11_exact.json",
+  "description": "Vinzant 2015 원 해 (arXiv:1502.04656) — 재현 인증",
+  "m2_certificate": null,
+  "msolve_kernelG_summary": "frame_d4_m11_exact_kernelG_summary.json",
+  "msolve_charts_summary": "frame_d4_m11_exact_charts_summary.json"
+ },
+ {
+  "frame": "frame_d4_m11_evolved_candidate.json",
+  "description": "진화 챔피언 #7887 (2026-08-01 δ-사다리 8,597개체)",
+  "m2_certificate": "candidate_elimination_certificate.m2",
+  "msolve_kernelG_summary": "frame_d4_m11_evolved_candidate_kernelG_summary.json",
+  "msolve_charts_summary": "frame_d4_m11_evolved_candidate_charts_summary.json"
+ },
+ {
+  "frame": "frame_d4_m11_oddball1562.json",
+  "description": "별종 — 근사 정규직교 4벡터 블록 보유, 전멸 지대(z_tight −0.73σ) 출신",
+  "m2_certificate": "oddball1562_elimination_certificate.m2",
+  "msolve_kernelG_summary": "frame_d4_m11_oddball1562_kernelG_summary.json",
+  "msolve_charts_summary": "frame_d4_m11_oddball1562_charts_summary.json"
+ },
+ {
+  "frame": "frame_d4_m11_margin18026.json",
+  "description": "여유 챔피언 — δ_min 0.439 (Vinzant 0.141의 3배)",
+  "m2_certificate": "margin18026_elimination_certificate.m2",
+  "msolve_kernelG_summary": "frame_d4_m11_margin18026_kernelG_summary.json",
+  "msolve_charts_summary": "frame_d4_m11_margin18026_charts_summary.json"
+ },
+ {
+  "frame": "frame_d4_m11_nearvz7261.json",
+  "description": "Vinzant 최근접 — 게이지 불변 프로필 거리 0.399",
+  "m2_certificate": "nearvz7261_elimination_certificate.m2",
+  "msolve_kernelG_summary": "frame_d4_m11_nearvz7261_kernelG_summary.json",
+  "msolve_charts_summary": "frame_d4_m11_nearvz7261_charts_summary.json"
+ }
+]

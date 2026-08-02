@@ -1,0 +1,63 @@
+{
+ "4": {
+  "kappa": 2,
+  "q_max_blocked": 3,
+  "m_stair": 11,
+  "deficit2_blocked": true
+ },
+ "5": {
+  "kappa": 4,
+  "q_max_blocked": 6,
+  "m_stair": 16,
+  "deficit2_blocked": false
+ },
+ "6": {
+  "kappa": 4,
+  "q_max_blocked": 7,
+  "m_stair": 19,
+  "deficit2_blocked": true
+ },
+ "7": {
+  "kappa": 4,
+  "q_max_blocked": 8,
+  "m_stair": 22,
+  "deficit2_blocked": false
+ },
+ "8": {
+  "kappa": 4,
+  "q_max_blocked": 9,
+  "m_stair": 25,
+  "deficit2_blocked": false
+ },
+ "9": {
+  "kappa": 8,
+  "q_max_blocked": 14,
+  "m_stair": 32,
+  "deficit2_blocked": false
+ },
+ "10": {
+  "kappa": 8,
+  "q_max_blocked": 15,
+  "m_stair": 35,
+  "deficit2_blocked": true
+ },
+ "11": {
+  "kappa": 8,
+  "q_max_blocked": 16,
+  "m_stair": 38,
+  "deficit2_blocked": false
+ },
+ "12": {
+  "kappa": 8,
+  "q_max_blocked": 17,
+  "m_stair": 41,
+  "deficit2_blocked": false
+ },
+ "18": {
+  "kappa": 16,
+  "q_max_blocked": 31,
+  "m_stair": 67,
+  "deficit2_blocked": true
+ }
+}
+STAIRCASE_ALL_CHECKS_PASSED

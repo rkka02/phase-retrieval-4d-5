@@ -1,0 +1,13 @@
+{
+ "frame": "frames/frame_d4_m11_exact.json",
+ "d": 4,
+ "m": 11,
+ "s": 5,
+ "n_eqs": 17,
+ "kernel_basis_max_abs": 18112632,
+ "dim_flag": 0,
+ "n_real": 0,
+ "msolve_wall_s": 0.0364842414855957,
+ "verdict": "PASS: 0\ucc28\uc6d0, REAL_COUNT=0 (exact)",
+ "status": "EXACT-CERTIFIED"
+}

@@ -1,0 +1,704 @@
+AN ALGEBRAIC CHARACTERIZATION OF INJECTIVITY
+IN PHASE RETRIEVAL
+
+arXiv:1312.0158v1 [math.FA] 30 Nov 2013
+
+ALDO CONCA, DAN EDIDIN, MILENA HERING, AND CYNTHIA VINZANT
+Abstract. A complex frame is a collection of vectors that span CM and define measurements, called intensity measurements, on vectors in CM . In purely mathematical terms, the
+problem of phase retrieval is to recover a complex vector from its intensity measurements,
+namely the modulus of its inner product with these frame vectors. We show that any vector
+is uniquely determined (up to a global phase factor) from 4M − 4 generic measurements.
+To prove this, we identify the set of frames defining non-injective measurements with the
+projection of a real variety and bound its dimension.
+
+1. Introduction
+In signal processing, a signal x ∈ CM often cannot be measured directly. Instead,
+one can only measure the absolute values of its inner product with a fixed P
+set of vectors
+Φ = {φ1 , . . . , φN } ∈ CM . Here we take CM with the inner product hx, yi = M
+m=1 xm ym .
+An N-element complex frame Φ is a collection of vectors φ1 , . . . , φN which span CM . A
+M
+complex frame Φ = {φn }N
+defines N intensity measurements of a vector x ∈ CM ,
+n=1 ⊂ C
+(1)
+
+|hφn , xi|2 = φ∗n xx∗ φn
+
+for n = 1, . . . , N,
+
+where we use v ∗ to denote the conjugate transpose of a vector (or matrix) v.
+The problem of phase retrieval is to reconstruct a vector x ∈ CM from its intensity
+measurements. Note that multiplying x by a scalar of unit modulus does not change the
+measurements (1), so we can only reconstruct x up to a global phase factor. For phase
+retrieval to be possible, any two vectors x and y with the same intensity measurements must
+differ by a scalar multiple of norm one, namely x = eiθ y. In other words, the non-linear map
+
+(2)
+AΦ : (CM /S 1 ) → (R≥0 )N given by x 7→ |hx, φn i|2 n=1,...,N
+
+is injective, where (CM /S 1 ) is obtained by identifying x ∈ CM with eiθ x for every θ ∈ [0, 2π].
+Our main result states that 4M − 4 generic intensity measurements suffice to determine a
+vector in CM . This proves part (b) of the “4M − 4 Conjecture” made in [2].
+
+Theorem 1.1. If N ≥ 4M − 4, then for a generic frame Φ the map AΦ is injective.
+By generic we mean that Φ corresponds to a point in a non-empty Zariski open subset
+of CM ×N ∼
+= (RM ×N )2 (see Section 2.2). In particular, this theorem implies that when
+N ≥ 4M − 4, there is an open dense set of frames Φ (in the Euclidean topology on CM ×N )
+for which AΦ is injective. Part (a) of the conjecture in [2] says that this result is tight, i.e.
+that for N < 4M − 4 the map AΦ is never injective. This part is still open.
+The history of this problem in the context of finite frames will be discussed in Section 2.
+There, we also define some necessary concepts from algebraic geometry, such as generic
+points and the dimension of algebraic sets. In Section 3 (specifically on page 5) we prove
+Theorem 1.1. A polynomial vanishing on the set of frames giving non-injective measurements
+1
+
+2
+
+ALDO CONCA, DAN EDIDIN, MILENA HERING, AND CYNTHIA VINZANT
+
+is found and discussed in Section 4. Finally, in Section 5 we discuss what our algebraic
+approach can say about injectivity with fewer measurements. We end by rephrasing the
+open part of conjecture of [2] in the language of real algebraic geometry and operator theory.
+2. Background
+Here we give a short review of the history of phase retrieval in the context of finite frames
+and review some needed terminology from algebraic geometry.
+2.1. The phase retrieval problem. Phase retrieval is an old problem in signal processing,
+and the literature on this subject is vast. However, in the context of finite frame theory it
+was first considered Balan, Casazza, and Edidin [1]. In [1, Theorem 3.3], the authors show
+that the map AΦ (2) is injective for a generic frame Φ when N ≥ 4M − 2. However,
+Bodmann and Hammen exhibit an explicit family of frames with 4M − 4 vectors for which
+injectivity holds, which suggests the possibility of a better bound [3]. On the other hand
+Heinosaari, Mazzarella and Wolf [10] used embedding theorems in homotopy theory to show
+that N ≥ (4 + o(1))M is necessary for the injectivity of AΦ . Recently, Bandeira, Cahill,
+Mixon, and Nelson [2] conjectured the following.
+M
+and the mapping
+The 4M − 4 Conjecture [2]. Consider a frame Φ = {φn }N
+n=1 ⊆ C
+M
+1
+N
+AΦ : (C /S ) → (R≥0 ) taking a vector x to its intensity measurements (|hx, φn i|2 )n=1,...,N .
+If M ≥ 2 then the following hold.
+(a) If N < 4M − 4, then AΦ is not injective.
+(b) If N ≥ 4M − 4, then AΦ is injective for generic Φ.
+
+In [2], this conjecture was proved for M = 2, 3. Our Theorem 1.1 establishes part (b).
+Injectivity of the map AΦ implies that phase retrieval is possible, but the problem of
+effectively reconstructing a vector from its intensity measurements is quite difficult. There
+have been many papers devoted to determining efficient reconstruction algorithms. For
+references we direct the reader to [2].
+Remark 2.1. In [1], Balan, Casazza, and Edidin characterized frames giving injective measurements in the real case. Precisely, [1, Theorem 2.8] says that a real frame Φ defines
+injective measurements (on RM /{±1}) if and only if Φ satisfies the finite complement property, which means that for every subset S ⊂ {1, . . . , N} either {φn }n∈S or its complement
+{φn }n∈Sc spans RM . In particular, if N < 2M − 1 then the corresponding map AΦ cannot
+be injective, and if N ≥ 2M − 1 then for a generic frame Φ, AΦ is injective.
+It would be very interesting to have an analogous characterization for complex frames. As
+a first step in this direction, in Section 4 we describe some polynomials that vanish on the
+set of frames Φ for which AΦ is non-injective.
+Remark 2.2. A frame Φ determines an M-dimensional subspace of CN by taking the row
+span of the M × N matrix whose columns are the vectors φn , 1 ≤ n ≤ N. It was observed in
+[1, Proposition 2.1], that if Φ and Φ′ determine the same subspace in CN , then AΦ is injective
+if and only if AΦ′ is injective. In other words, injectivity of AΦ only depends on subspace
+determined by Φ. This subspace corresponds to a point in the Grassmannian G(M, N) of
+M-dimensional subspaces of CN . Thus there is a subset of G(M, N) parameterizing frames
+for which AΦ is injective. This approach was applied in [1].
+
+AN ALGEBRAIC CHARACTERIZATION OF INJECTIVITY IN PHASE RETRIEVAL
+
+3
+
+2.2. Terminology from algebraic geometry. Let F be a field (specifically F = R or
+F = C). A subset of Fd defined by the vanishing of finitely many polynomials in F[x1 , . . . , xd ]
+is called an affine variety. If these polynomials are homogeneous, then their vanishing defines
+a subset of projective space P(Fd ), which is called a projective variety.
+The Zariski topology on Fd (or P(Fd )) is defined by declaring affine (resp. projective)
+varieties to be closed subsets. Note that a Zariski closed set is also closed in the Euclidean
+topology. The complement of a variety is a Zariski open set. A non-empty Zariski open set
+is open and dense in the Euclidean topology. We say that a generic point of Fd (or P(Fd ))
+has a certain property if there is a non-empty Zariski open set of points having this property.
+The space of complex frames F (M, N) can be identified with M × N matrices of full rank,
+so it is a Zariski-open set in CM ×N . For the statement of Theorem 1.1 we identify CM ×N
+with (RM ×N )2 and view F (M, N) as an open subset of (RM ×N )2 . Theorem 1.1 then states
+that for N ≥ 4M − 4, there is a Zariski open subset U of F (M, N) such that for every frame
+Φ corresponding to a point of U, the map AΦ is injective.
+In our main proof, we also rely heavily on the notion of the dimension of a variety defined
+over C. For an introduction and many equivalent definitions of the dimension of a variety,
+see [9, §11] or [4, Chapter 9]. In particular, the dimension of an irreducible variety (meaning
+that it is not the union of two proper subvarieties) X equals the dimension of its tangent
+space at a generic point of X.
+We will also make use of the interplay between real and complex varieties. Given a complex
+variety X defined by equations with real coefficients we denote its set of real points by XR .
+3. Proof of Theorem 1.1
+We prove Theorem 1.1 by showing that the subset of CM ×N ∼
+= (RM ×N )2 corresponding to
+frames Φ for which AΦ is not injective is contained in a proper real algebraic subset. The
+complement of this algebraic set is an open dense set corresponding to frames Φ for which
+AΦ is injective. A key ingredient of this proof is a reformulation, due to Bandeira, Cahill,
+Mixon, and Nelson [2], of the injectivity of the map AΦ : (CM /S 1 ) → RN defined in (2).
+Proposition 3.1 (Lemma 9 [2]). The map AΦ is not injective if and only if there is a
+nonzero Hermitian matrix Q ∈ CM ×M for which
+(3)
+
+rank(Q) ≤ 2 and φ∗n Qφn = 0 for each 1 ≤ n ≤ N.
+
+We use this condition to translate injectivity of the map AΦ into a question in algebraic
+×M
+×M
+geometry. Let CM
+denote the set of symmetric complex M × M matrices, and CM
+sym
+skew the
+set of skew-symmetric complex M × M matrices.
+×M
+×M
+Definition 3.2. Let BM,N denote the subset of P(CM ×N × CM ×N ) × P(CM
+× CM
+sym
+skew )
+consisting of quadruples of matrices ([U, V ], [X, Y ]) for which
+
+(4)
+
+rank(X + iY ) ≤ 2 and uTn Xun + vnT Xvn − 2uTn Y vn = 0 for all 1 ≤ n ≤ N,
+
+where un and vn are the nth columns of U and V , respectively.
+The set BM,N is defined by the vanishing of polynomials in the entries of U, V , X, and
+Y , namely the 3 × 3 minors of X + iY and the polynomials uTn Xun + vnT Xvn − 2uTn Y vn = 0.
+Note that these polynomials are homogeneous in the entries of U, V and X, Y . In other
+words, they are invariant under scaling U and V by a non-zero scalar, and also X and Y by
+
+4
+
+ALDO CONCA, DAN EDIDIN, MILENA HERING, AND CYNTHIA VINZANT
+
+a non-zero scalar. Thus BM,N is a well-defined subvariety of the given product of projective
+spaces. Let π1 be the projection onto the first coordinate,
+
+
+
+×M
+×M
+→ P CM ×N × CM ×N .
+π1 : P CM ×N × CM ×N × P CM
+× CM
+sym
+skew
+Recall that we use XR to denote the set of real points of a complex variety X.
+
+M
+Proposition 3.3. Let Φ = {φn }N
+be a complex frame. Write φn = un + ivn and let
+n=1 ⊂ C
+U (resp. V ) be the real matrix with columns un (resp. vn ). Then the map AΦ is injective if
+and only if [U, V ] does not belong to the projection π1 ((BM,N )R ).
+
+Proof. Consider the incidence correspondence I of frames and Hermitian matrices given by
+
+×M
+∗
+I = (Φ, Q) ∈ CM ×N × CM
+Herm : Q 6= 0, rank(Q) ≤ 2, and φn Qφn = 0 for n = 1, . . . , N .
+
+Note that the conditions for I involve complex conjugation, an inherently real operation.
+Thus we cannot view I as a complex algebraic variety. However, complex conjugation is a
+polynomial on the real parts. So we decompose Φ and Q into their real and imaginary parts,
+i.e., Φ = U + iV , φn = un + ivn with un , vn ∈ RM and Q = X + iY , with X symmetric and
+Y skew symmetric. Then I is linearly isomorphic over R to the subset J ,
+J = {(U, V, X, Y ) : X + iY 6= 0, rank(X + iY ) ≤ 2, and uTn Xun + vnT Xvn − 2uTn Y vn = 0},
+×M
+×M
+of the real vector space RM ×N × RM ×N × RM
+× RM
+sym
+skew .
+By Proposition 3.1, AΦ is injective if and only if (U, V ) is not contained in the projection
+of J onto the first two coordinates. Since (BM,N )R is the projectivization of J , (U, V ) is not
+contained in this projection if and only if [U, V ] ∈
+/ π1 ((BM,N )R ).
+
+
+To bound the dimension of the projection π1 (BM,N ) we find the dimension of BM,N itself.
+Theorem 3.4. The projective complex variety BM,N has dimension 2MN − N + 4M − 6.
+′
+Proof. Let BM,N
+be the subvariety of P(CM ×N × CM ×N ) × P(CM ×M ) consisting of triples of
+matrices ([U, V ], [Q]) satisfying
+
+rank(Q) ≤ 2 and (un − ivn )T Q(un + ivn ) = 0 for all 1 ≤ n ≤ N,
+where un and vn are the nth columns of U and V , respectively. This is a well defined subvariety of the product of projective spaces because the defining equations are homogeneous
+in each set of variables.
+×M
+′
+×M
+× CM
+Note that BM,N and BM,N
+are linearly isomorphic. We can identify CM
+sym
+skew
+with CM ×M by the map (X, Y ) 7→ X + iY = Q. Indeed any complex matrix Q can be
+uniquely written as Q = X + iY where X = (Q + QT )/2 is a complex symmetric matrix
+and Y = (Q − QT )/(2i) is a complex skew symmetric matrix. Hence it suffices to prove that
+′
+BM,N
+has the desired dimension.
+We define π1 and π2 to be projections onto the first and second coordinates, namely
+
+
+π1 [U, V ], [Q] = [U, V ] and π2 [U, V ], [Q] = [Q].
+′
+We will determine the dimension of BM,N
+by finding the dimension of its second projection
+′
+π2 (BM,N ) and the dimension of the preimages π2−1 (Q) for Q ∈ CM ×M .
+′
+The image of BM,N
+under the projection π2 is precisely the set of rank ≤ 2 matrices in
+M ×M
+P(C
+). To see that any rank ≤ 2 matrix Q belongs to this image, take any non-zero
+vector (u, v) ∈ CM × CM satisfying the equation (u − iv)T Q(u + iv)T = 0. (Such a vector
+exists because the zero set of this polynomial is a hypersurface in CM × CM .) Now let U and
+
+AN ALGEBRAIC CHARACTERIZATION OF INJECTIVITY IN PHASE RETRIEVAL
+
+5
+
+V be the matrices with N repeated columns un = u and vn = v. Then ([U, V ], [Q]) belongs
+′
+to BM,N
+and [Q] is its image under π2 .
+The set of matrices of rank ≤ 2 in CM ×M is an irreducible (affine) variety of dimension
+4M − 4 [9, Prop. 12.2]. So its projectivization in P(CM ×M ) has dimension 4M − 5, meaning
+′
+dim(π2 (BM,N
+)) = 4M − 5.
+′
+Now fix Q ∈ π2 (BM,N
+). We will show that the preimage, π2−1 (Q) in P(CM ×N × CM ×N ) has
+dimension 2MN − N − 1. By Lemma 3.5 below, Q defines a nonzero polynomial equation
+
+(un − ivn )T Q(un + ivn ) = 0
+on the n-th columns of U and V . For each pair of columns (un , vn ), this polynomial defines a
+′
+hypersurface of dimension 2M − 1 in (CM )2 . Thus the preimage of Q in BM,N
+is a product of
+M ×N 2
+M 2 N ∼
+) , one for each pair of columns (un , vn )
+N copies of this hypersurface in ((C ) ) = (C
+for 1 ≤ n ≤ N. Therefore after projectivization, this preimage π2−1 (Q) has dimension
+N(2M − 1) − 1 = 2MN − N − 1. We put these together using the following theorem about
+dimensions of projections and their fibers [9, Cor. 11.13]. It states that the dimension of the
+′
+′
+projective variety BM,N
+is the sum of the dimension of the image of the projection π2 (BM,N
+)
+−1
+and the minimum dimension of a preimage π2 (Q). Since the dimension of the preimages is
+constant, we conclude that
+′
+′
+)) + dim(π2−1 (Q)) = (4M − 5) + (2MN − N − 1).
+) = dim(π2 (BM,N
+dim(BM,N
+
+
+
+Above we used that any non-zero matrix Q imposes a nontrivial condition on each pair
+(u, v) of columns of U and V . We now verify this statement.
+Lemma 3.5. For a nonzero matrix Q = (qℓm ) ∈ CM ×M , the polynomial
+q(u, v) = (u − iv)T Q(u + iv) ∈ C[u1 , . . . , uM , v1 , . . . , vM ],
+where u = (u1 , . . . , uM )T and v = (v1 , . . . , vM )T , is not identically zero.
+Proof. Computing explicitly the expression of q(u, v), one has:
+X
+X
+2
+(qℓm +qmℓ )(uℓ um +vℓ vm )+i(qℓm −qmℓ )(uℓ vm −vℓ um ).
+qmm (u2m +vm
+)+
+q(u, v) =
+1≤m≤M
+
+1≤ℓ<m≤M
+
+If the polynomial q(u, v) is identically zero, then so are its coefficients, meaning
+qmm = 0 for all 1 ≤ m ≤ M,
+qℓm + qmℓ = 0 for all 1 ≤ ℓ < m ≤ M, and
+qℓm − qmℓ = 0 for all 1 ≤ ℓ < m ≤ M.
+It follows that Q is the zero-matrix.
+
+
+
+By bounding the dimension of BM,N , we can bound the dimension of its projection, which
+contains the frames Φ for which AΦ is not injective, and thus prove our main theorem.
+Proof of Theorem 1.1. By Proposition 3.3, a pair of real M × N matrices (U, V ) for which
+AU +iV is not injective gives a point [U, V ] in π1 ((BM,N )R ) ⊂ (π1 (BM,N ))R . The dimension
+of the projection is at most the dimension of the original variety [9, Cor. 11.13]. Thus the
+dimension of π1 (BM,N ) can be bounded using Theorem 3.4:
+
+dim π1 (BM,N ) ≤ dim(BM,N ) = 2MN + 4M − 6 − N.
+
+6
+
+ALDO CONCA, DAN EDIDIN, MILENA HERING, AND CYNTHIA VINZANT
+
+When N is 4M − 4 or higher, the dimension of this projection is strictly less than 2MN − 1,
+which is the dimension of P((CM ×N )2 ), the target of the projection π1 . Thus the image of
+this projection is contained in a hypersurface defined by the vanishing of some polynomial.
+This still holds when we restrict to real matrices U and V . In the real vector space
+(RM ×N )2 , there is some nonzero polynomial that vanishes on all of the pairs (U, V ) for which
+AU +iV is not injective. The complement of the zero-set of this polynomial is a Zariski open
+subset of (RM ×N )2 and for any pair (U, V ) in this open set, AU +iV is injective.
+
+4. A hypersurface containing bad frames
+When N ≥ 4M − 4, the proof of our main theorem guarantees a polynomial that is zero
+on the set of frames Φ for which AΦ is non-injective. Here we discuss how to obtain such a
+polynomial and compute its degree.
+Specifically, here we describe a polynomial in the variables umn , vmn for 1 ≤ m ≤ M
+and 1 ≤ n ≤ N vanishing on the projection π1 (BM,N ). The projection from a product of
+projective spaces onto one of its coordinates, Pd × Pe → Pd , is a closed map in the Zariski
+topology [11, Theorem I.5.3]. Thus π1 (BM,N ) is indeed a subvariety of P((CM ×N )2 ), i.e. a
+closed set in the Zariski topology. The equations defining this projection can be in principle
+computed using symbolic computations involving eliminations, saturations and resultants.
+See for instance Chapter 3 in [5] and the more advanced Chapter 12 and 13 in [8]. In
+particular we use resultants (see [5, Ch. 3, Thm. 2.3]) which can be expressed by combining
+various determinants. The problem of expressing the resultant in an efficient way, for example
+as a single determinant, is still a central topic in elimination theory, see for instance [6].
+Proposition 4.1. There is a nonzero polynomial in R[u11 , . . . , uM (4M −4) , v11 , . . . , vM (4M −4) ]
+2
+vanishing on the projection π1 (BM,4M −4 ) which has total degree 2 · (4M − 4) · 3(M −2) and has
+2
+degree 2 · 3(M −2) in the set of column variables {umn , vmn , m = 1, . . . , M} for each n.
+Proof. We compute this polynomial using resultants. Let X and Y be M × M symmetric
+and skew-symmetric matrices of variables X = (xℓm ) and Y = (yℓm ), and let Z denote this
+collection of M 2 variables:
+Z = {x11 , x12 , . . . , x1M , x22 , . . . , xM M , y12 , y13 , . . . , y1M , y23 , . . . , yM −1M }.
+Now set E = (M − 2)2 . The 3 × 3 minors of X + iY are cubic polynomials in the variables
+Z. Consider E general linear combinations (with complex coefficients) of the 3 × 3 minors,
+say G1 , . . . , GE . To this set, add the N = 4M − 4 equations
+gn = uTn Xun + vnT Xvn − 2uTn Y vn = 0
+
+with n = 1, . . . , N
+
+where un and vn are the vector of variables (umn )m and (vmn )m . In total we have M 2
+polynomials in M 2 + 2MN variables. To eliminate the variables Z from our system of M 2
+equations we take the resultant with respect to these variables
+Res(G1 , . . . , GE , g1 , . . . , gN ).
+This is a non-zero polynomial in the variables umn and vmn that vanishes on π1 (BM,N ). By
+[5, Ch. 3, Theorem 3.1], such a resultant has total degree 2N3E and it has degree 2 · 3E in
+the entries of un and vn for each n = 1, . . . , N.
+
+
+AN ALGEBRAIC CHARACTERIZATION OF INJECTIVITY IN PHASE RETRIEVAL
+
+7
+
+In practice, for small values of M the collection of polynomials G1 , . . . , GE can be taken to
+be a subset of properly chosen 3 × 3 minors (and not linear combinations of them). However
+for higher M one needs to take linear combinations.
+When N > 4M −4, for every subset S ⊂ {1, . . . , N} of size 4M −4, we can apply the above
+construction to the corresponding columns of U and V . The result is a nonzero polynomial
+vanishing on the set of bad frames and involving only the variables umn , vmn where n ∈ S.
+Example 4.2 (M = 2, N = 4). Since the all matrices in C2×2 have rank ≤ 2, the variety
+B2,4 is defined by the equations gn = 0 where
+2
+2
+gn = (u21n + v1n
+)x11 + 2(u1n u2n + v1n v2n )x12 + (u22n + v2n
+)x22 + 2(u2n v1n − u1n v2n )y12
+
+for n = 1, . . . , 4. These equations are linear in the variables zk ∈ Z = {x11 , x12 , x22 , y12 }.
+Thus for fixed umn , vmn , there is a nonzero solution to these equations if and only if the
+determinant of the Jacobian matrix
+
+ 2
+2
+2
+u11 + v11
+2(u11 u21 + v11 v21 ) u221 + v21
+2(u21 v11 − u11 v21 )
+
+
+2
+2
+u212 + v12
+∂gn
+2(u12 u22 + v12 v22 ) u222 + v22
+2(u22 v12 − u12 v22 )
+
+
+n,k =  2
+2
+2
+2
+u13 + v13 2(u13 u23 + v13 v23 ) u23 + v23 2(u23 v13 − u13 v23 )
+∂zk
+2
+2
+2(u24 v14 − u14 v24 )
+2(u14 u24 + v14 v24 ) u224 + v24
+u214 + v14
+
+is zero. This is the hypersurface defining π1 (B2,4 ), which has total degree 8 and degree 2 in
+the entries of un and vn . If this determinant is non-zero, then the map AU +iV is injective.
+Example 4.3 (M = 3, N = 8). For fixed umn , vmn the polynomials gn give 8 linear equations
+in the 9 variables Z = {zk } = {x11 , x12 , x13 , x22 , x23 , x33 , y12 , y13 , y23 }. We can solve for this
+solution symbolically. To do this consider Jacobian matrix:
+
+
+∂gn
+J=
+with 1 ≤ n ≤ 8, 1 ≤ k ≤ 9.
+n,k
+∂zk
+The solution to the equations g1 = . . . g8 = 0 is then given by the 8 × 8 sub-determinants
+zk = Dk = (−1)k det(J {k} )
+where J {k} is obtained by erasing the k-th column of J. Note that Dk has total degree 2 · 8
+and degree 2 the entries of un and vn for each n. This solution gives a 3 × 3 matrix X + iY
+satisfying the desired equations gn = 0. In order for the pair ([U, V ], [X, Y ]) to belong to
+B3,8 , this matrix X + iY must have rank ≤ 2, meaning that its 3 × 3 determinant,
+
+
+D1
+D2 + iD7 D3 + iD8
+D4
+D5 + iD9  ,
+det  D2 − iD7
+D3 − iD8 D5 − iD9
+D6
+
+must vanish. The vanishing of this determinant defines π1 (B3,8 ). As promised, it has total
+degree 2 · 8 · 3 = 48 and degree 2 · 3 = 6 in the entries of un and vn for each 1 ≤ n ≤ 8.
+
+Remark 4.4. The set of frames Φ such that AΦ is not injective is π1 ((BM,N )R ). Since
+projective space is compact, π1 is a closed map with respect to the Euclidean topology. In
+particular, the locus of frames Φ for which AΦ is non-injective is closed in the Euclidean
+topology on P((RM ×N )2 ). Note however, that the image of the set of real points of a variety
+need not be Zariski closed as the example below shows. This means that there may be real
+points belonging to the projection π1 (BM,N ) which are not the projection of real points of
+BM,N . That is, in principle there may be a real point [U, V ] in π1 (BM,N ) whose corresponding
+frame Φ = U + iV is nonetheless injective.
+
+8
+
+ALDO CONCA, DAN EDIDIN, MILENA HERING, AND CYNTHIA VINZANT
+
+Example 4.5. Let X ⊂ C2 be the parabola defined by x2 = y and let π : X → C1 be the
+projection onto the second factor. Since every real number has a complex square root, every
+point in R is the image of a point of X. However, if a < 0 then a is not image of a real point
+of X. In particular the image of XR is the closed subset {a ≥ 0} ⊂ R. Any polynomial
+vanishing on π(XR ) vanishes on all of R, so the Zariski closure of π(XR ) is all of R.
+5. The case of fewer measurements
+Here we use our algebraic reformulation to discuss some cases of part (a) of the 4M − 4
+Conjecture. We show that when N ≤ 4M − 5 the projection π1 (BM,N ) fills the entire space
+and show that the projection of the real points (BM,N )R does this in the case M = 2k + 1.
+Proposition 5.1. For N ≤ 4M − 5, the projection π1 (BM,N ) is all of P((CM ×N )2 ).
+Proof. Fix U and V in CM ×N . Each pair of columns un and vn define (at most) one linear
+condition on an M × M matrix Q, namely that (un − ivn )T Q(un + ivn ) = 0. Thus in total
+U and V define (at most) N linear conditions. The subvariety of P(CM ×M ) of matrices
+satisfying these linear conditions is a linear subspace
+LΦ = {Q ∈ P(CM ×M ) : (un − ivn )T Q(un + ivn ) = 0 for each 1 ≤ n ≤ N}
+of dimension at least M 2 − 1 − N.
+On the other hand, the projective variety H2 ⊂ P(CM ×M ) of matrices of rank ≤ 2 has
+dimension 4M − 5 [9, Prop. 12.2]. When N ≤ 4M − 5,
+dim LΦ + dim H2 ≥ M 2 − 1.
+Thus by [9, Prop. 11.4], there is a point in the intersection LΦ ∩ H2 . This point corresponds
+to a matrix Q of rank ≤ 2 that satisfies the linear equations given by U and V . We write
+Q = X + iY where X is a complex symmetric matrix and Y is complex skew symmetric.
+Then ([U, V ], [X, Y ]) belongs to BM,N and [U, V ] is its image under the projection π1 .
+
+Furthermore, when N = 4M − 5, for generic matrices (U, V ) ∈ (RM ×N )2 , there should be
+finitely many matrices Q ∈ CM ×M in the intersection LΦ ∩ H2 described above. Counting
+multiplicity, this number is given by the degree of H2 , namely
+M
+−3 M +i
+Y
+2
+
+(5)
+dM,2 =
+2+i
+i=0
+
+2
+
+(see for example [9, Ex. 19.10]). Part (a) of the 4M − 4 Conjecture is equivalent to there
+always being a Hermitian matrix among these dM,2 complex matrices.
+Both of the sets LΦ and H2 are invariant under the involution Q 7→ Q∗ , and so is the finite
+set of matrices in their intersection. In particular, when the degree dM,2 is odd, this set must
+contain a fixed point, i.e. a Hermitian matrix.
+
+Example 5.2 (M = 2, N = 3). As shown in [2], here part (a) of the 4M − 4 Conjecture
+holds, meaning that the intersection LΦ ∩ H2 contains a Hermitian matrix. Every matrix
+has rank ≤ 2, H2 is all of C2×2 , and d2,2 = 1. The projective linear space LΦ is nonempty
+and invariant under the involution Q 7→ Q∗ . So it contains a Hermitian matrix. In this case,
+we recover the first part of the 4M − 4 conjecture from Proposition 5.1 and Proposition 3.3.
+
+AN ALGEBRAIC CHARACTERIZATION OF INJECTIVITY IN PHASE RETRIEVAL
+
+9
+
+Example 5.3 (M = 3, N = 7). Here the variety of rank ≤ 2 matrices is defined by the
+3 × 3 determinant, meaning d3,2 = 3. Thus for generic U, V ∈ R3×7 , the intersection LΦ ∩ H2
+contains three complex matrices. Since this intersection is invariant, at least one of these
+must be fixed under the involution Q 7→ Q∗ . So in this case, we also recover the first part of
+the 4M − 4 conjecture from Proposition 5.1 and Proposition 3.3.
+More generally, the projection map
+×M
+×M
+P((CM ×N )2 ) × P CM
+× CM
+sym
+skew
+
+
+
+→ P((CM ×N )2 )
+
+maps real points to real points, so frames Φ for which AΦ is not injective, namely π1 ((BM,N )R ),
+are contained in the real points of the projection (π1 (BM,N ))R . If we could show the reverse
+inclusion, then Proposition 5.1 and Proposition 3.3 would imply the part (a) of the 4M − 4
+conjecture. Unfortunately, as noted in Example 4.5 the image of the set of real points of
+variety need not equal the set of real points of the image.
+Despite this subtlety, there is one case where we can use algebro-geometric methods to
+prove part (a) of the 4M − 4 Conjecture.
+Proposition 5.4. If M = 2k + 1 and N ≤ 4M − 5, then AΦ is not injective.
+Proof. We will show that if N ≤ 4M − 5 then for every pair [U, V ] ∈ P(RM ×N × RM ×N )
+×M
+×M
+there is some point [X, Y ] ∈ P(RM
+× RM
+sym
+skew ) so that
+rank(X + iY ) ≤ 2 and (un − ivn )T (X + iY )(un + ivn ) = 0 for all 1 ≤ n ≤ N.
+This would imply that the map AΦ is not injective.
+Fix any [U, V ] in P(RM ×N × RM ×N ). Following the notation from the proof of Propo×M
+×M
+sition 5.1, let H2 denote the variety of matrices [X, Y ] ∈ P(CM
+× CM
+sym
+skew ) for which
+rank(X + iY ) ≤ 2. Also, let LΦ denote the projective linear space of pairs [X, Y ] satisfying
+the equations (un − ivn )T (X + iY )(un + ivn ) = 0.
+Here we use that M = 2k + 1. By Lemma 5.5 below, the subvariety of matrices of
+rank ≤ 2 has odd degree in P(CM ×M ). Hence its intersection with a linear subspace also has
+odd degree. We now use the fact that any projective variety defined over R and having odd
+degree has real point. Thus the intersection LΦ ∩ H2 contains a real point.
+
+Lemma 5.5. For M = 2k + 1, the variety of M × M matrices of rank ≤ 2 has odd degree.
+Proof. We use the classical formula for the degree (5) of the variety of M × M matrices of
+rank at most two. Using Legendre’s formula for the highest power of a prime dividing a
+factorial one can compute the highest power of any
+ prime dividing a binomial coefficient.
+n+r
+Specifically, the highest power of p dividing r is sp (n) + sp (r) − sp (n + r) where sp (n)
+is the sum of the digits in the base p expansion of n. Using this formula we see that the
+highest power of 2 dividing dM,2 is
+!
+!
+M
+−3
+M
+−3
+X
+X
+(6)
+s2 (M + i) − s2 (M + i − 2) −
+s2 (i + 2) − s2 (i) .
+i=0
+
+i=0
+
+k
+
+Now if M = 2 + 1 and 0 ≤ n ≤ M − 2 then s2 (M − 1 + n) = s2 (n) + 1, so most of the terms
+in the two summations of (6) cancel leaving just four terms
+(7)
+
+(s2 (M) − s2 (M − 2)) − (s2 (M − 1) − s2 (M − 3)) .
+
+When M = 2k + 1, s2 (M) = 2, s2 (M − 1) = 1, s2 (M − 2) = k − 1 and s2 (M − 3) = k − 2.
+Hence the expression in (7) is zero and dM,2 is odd.
+
+
+10
+
+ALDO CONCA, DAN EDIDIN, MILENA HERING, AND CYNTHIA VINZANT
+
+Checking these formulas more closely reveals that dM,2 is odd if and only if M = 2k + 1.
+Therefore a different approach would be necessary to prove the conjecture for other M.
+Remark 5.6. Proposition 5.4 is similar to, but does not seem to follow from, previous
+results [7, 10]. Heinosaari, Mazzarella and Wolf use embedding results from topology to
+show that when N ≤ 4M − 2s2 (M − 1) − 4, the map AΦ is never injective [10]. In particular,
+if M = 2k +1 then s2 (M −1) = 1, and this bound gives N ≤ 4M −6, rather than N ≤ 4M −5.
+We end by rephrasing part (a) of the 4M − 4 Conjecture. The first open case is M = 4.
+×M
+Conjecture 5.7. Let φ1 , . . . , φ4M −5 ∈ CM and consider the linear space LΦ of CM
+Herm ,
+
+LΦ = {Q : φ∗n Qφn = 0 for n = 1, . . . , 4M − 5} = span{φ1 φ∗1 , . . . , φ4M −5 φ∗4M −5 }⊥ .
+×M
+The 4M − 4 Conjecture states that LΦ ⊂ CM
+Herm always contains a matrix of rank ≤ 2. In
+2
+other words, if we take d = (M − 2) + 1 Hermitian matrices A1 , . . . , Ad spanning LΦ , there
+is some linear combination x1 A1 + . . . + xd Ad with rank two.
+
+Acknowledgements. We are very grateful to the conference held at the AIM conference
+“Frame theory intersects geometry” held in Summer 2013 and many of the people attending. Among others, we would especially like to thank Bernhard Bodmann, Jameson Cahill,
+Matthew Fickus, Dustin Mixon, and Vlad Voroninski for helpful discussions. Aldo Conca
+would like to thank Carlos D’Andrea and Laurent Busé for useful discussions concerning
+elimination and discriminants. Milena Hering was supported by NSF grant DMS-1001859.
+Cynthia Vinzant was supported by an NSF postdoc DMS-1204447.
+References
+[1] Radu Balan, Pete Casazza, and Dan Edidin. On signal reconstruction without phase. Appl. Comput.
+Harmon. Anal., 20(3):345–356, 2006.
+[2] A. Bandeira, J. Cahill, D. Mixon, and A. Nelson. Saving phase: Injectivity and stability for phase
+retrieval. arXiv:1302.4618, 2013.
+[3] B. Bodmann and N. Hammen. Stable phase retrieval with low-redundancy frames. arXiv:1302.5487,
+2013.
+[4] David Cox, John Little, and Donal O’Shea. Ideals, varieties, and algorithms. Undergraduate Texts in
+Mathematics. Springer, New York, third edition, 2007. An introduction to computational algebraic
+geometry and commutative algebra.
+[5] David A. Cox, John Little, and Donal O’Shea. Using algebraic geometry, volume 185 of Graduate Texts
+in Mathematics. Springer, New York, second edition, 2005.
+[6] Carlos D’Andrea and Alicia Dickenstein. Explicit formulas for the multivariate resultant. J. Pure Appl.
+Algebra, 164(1-2):59–86, 2001. Effective methods in algebraic geometry (Bath, 2000).
+[7] Donald M. Davis. Some new immersion results for complex projective space. Proc. Edinb. Math. Soc.
+(2), 51(1):45–56, 2008.
+[8] I. M. Gel′ fand, M. M. Kapranov, and A. V. Zelevinsky. Discriminants, resultants, and multidimensional
+determinants. Mathematics: Theory & Applications. Birkhäuser Boston Inc., Boston, MA, 1994.
+[9] Joe Harris. Algebraic geometry, volume 133 of Graduate Texts in Mathematics. Springer-Verlag, New
+York, 1992. A first course, Corrected reprint of the 1992 original.
+[10] Teiko Heinosaari, Luca Mazzarella, and Michael M. Wolf. Quantum tomography under prior information.
+Comm. Math. Phys., 318(2):355–374, 2013.
+[11] Igor R. Shafarevich. Basic algebraic geometry. 1. Springer-Verlag, Berlin, second edition, 1994. Varieties
+in projective space, Translated from the 1988 Russian edition and with notes by Miles Reid.
+
+AN ALGEBRAIC CHARACTERIZATION OF INJECTIVITY IN PHASE RETRIEVAL
+
+Aldo Conca (conca@dima.unige.it)
+Department of Mathematics,
+University of Genova,
+Via Dodecaneso 35,
+I-16146 Genova, Italy
+Dan Edidin (edidind@missouri.edu)
+Department of Mathematics,
+University of Missouri,
+Columbia, Missouri 65211 USA
+Milena Hering (m.hering@ed.ac.uk)
+School of Mathematics and Maxwell Institute of Mathematics,
+University of Edinburgh,
+Edinburgh, EH9 3JZ, UK
+Cynthia Vinzant (vinzant@umich.edu)
+Department of Mathematics,
+University of Michigan,
+Ann Arbor, MI 48109, USA
+
+11
+
+

@@ -1,0 +1,150 @@
+{
+  "status": "exact symbolic system generation",
+  "d": 7,
+  "measurement_split": [
+    13,
+    9,
+    1
+  ],
+  "m": 23,
+  "zeta1": {
+    "cos": "-7/25",
+    "sin": "24/25",
+    "sin_k": {
+      "1": "24/25",
+      "2": "-336/625",
+      "3": "-10296/15625",
+      "4": "354144/390625",
+      "5": "1476984/9765625",
+      "6": "-242017776/244140625"
+    },
+    "NR_d": true,
+    "bad_k": []
+  },
+  "zeta2": {
+    "cos": "-13/85",
+    "sin": "84/85",
+    "sin_k": {
+      "1": "84/85",
+      "2": "-2184/7225",
+      "3": "-550116/614125",
+      "4": "30082416/52200625",
+      "5": "3192445284/4437053125",
+      "6": "-300349032984/377149515625"
+    },
+    "NR_(d-1)": true,
+    "bad_k": []
+  },
+  "S": [
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    1,
+    3,
+    4
+  ],
+  "sstar": 2,
+  "complex_candidate_budget": {
+    "full_flip": 42,
+    "partial_total": 126
+  },
+  "files": {
+    "full_p12.ms": {
+      "sha256": "52a4fef9174ae3cf3f097da1abdc9aa6d50f90165d086aa894e8e82959d70bbc",
+      "n_variables": 11,
+      "n_equations": 11,
+      "role": "full flip, p12=1, square"
+    },
+    "full_p13_boundary.ms": {
+      "sha256": "cb0473271ec31ebf64dd480cbe778bc73ee8971aca5d158dd4049b5b2ca9b231",
+      "n_variables": 9,
+      "n_equations": 10,
+      "role": "full flip boundary c0=0, p13=1"
+    },
+    "partial_delete_01_s_-6.ms": {
+      "sha256": "960d98daa0dd80bd2c88125cda49f1adbd34233af9935f59ec9bf9e38a915852",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 1,
+      "deleted_s": -6,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    },
+    "partial_delete_02_s_-5.ms": {
+      "sha256": "8478bbbe639fef8d4416ee09544294dd46d4385cc2ed1dbeb60c2c0162847155",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 2,
+      "deleted_s": -5,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    },
+    "partial_delete_03_s_-4.ms": {
+      "sha256": "dfcbbb97b421af60c498035006ef8caf380257266e64f657f8b32cc306bd75ab",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 3,
+      "deleted_s": -4,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    },
+    "partial_delete_04_s_-3.ms": {
+      "sha256": "9efa199c0ebd2b08a9007aa187ffad21b98614dc7aa91213eee126e32f0a1541",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 4,
+      "deleted_s": -3,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    },
+    "partial_delete_05_s_-2.ms": {
+      "sha256": "d4227df670cf455d7ace15dc59d301f402031b9093e6bb7ea7c7b0e6343d564d",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 5,
+      "deleted_s": -2,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    },
+    "partial_delete_06_s_-1.ms": {
+      "sha256": "4213c91dbd53440ee27c708385daaa34cf63e4a30336765136f215011de3fcb2",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 6,
+      "deleted_s": -1,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    },
+    "partial_delete_07_s_1.ms": {
+      "sha256": "ffb5d25cbe0f167a1161fc13cd4cc845c17bbfd7aa3c7ec8f22fab38e73cf73e",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 7,
+      "deleted_s": 1,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    },
+    "partial_delete_08_s_3.ms": {
+      "sha256": "b535b16bef49c0ec93f83c5d22198d6686ee92bbcb1ede2aabc6f4724c8fbf36",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 8,
+      "deleted_s": 3,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    },
+    "partial_delete_09_s_4.ms": {
+      "sha256": "35cabc2af3ca1cac33fec5d7595a049aa6558989c27b53bbf63821865bb99a9f",
+      "n_variables": 8,
+      "n_equations": 9,
+      "deleted_index_one_based": 9,
+      "deleted_s": 4,
+      "expected_base_fiber_length": 14,
+      "role": "degree-(d-2) partial flip deletion fiber plus second-line test"
+    }
+  },
+  "warning": "The generator proves equation construction only. Real-root emptiness still requires msolve/RUR or another exact real-algebraic certificate."
+}
