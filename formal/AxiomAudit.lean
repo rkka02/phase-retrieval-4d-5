@@ -20,6 +20,7 @@ import PhaseRetrieval
 #print axioms PhaseRetrieval.classification
 #print axioms PhaseRetrieval.separator_existence
 #print axioms PhaseRetrieval.propagation
+#print axioms PhaseRetrieval.even_escape_eventually
 #print axioms PhaseRetrieval.even_escape_separator
 #print axioms PhaseRetrieval.escape_extraction
 #print axioms PhaseRetrieval.strong_completion
@@ -37,6 +38,7 @@ import PhaseRetrieval
 #print axioms PhaseRetrieval.thetaCoeff_truncated_integral_iff_binaryDigitSum_two_le
 #print axioms PhaseRetrieval.catalan_two_adic_valuation
 #print axioms PhaseRetrieval.detDegree_two_adic_valuation
+#print axioms PhaseRetrieval.thetaKClass_not_integral
 
 #print axioms PhaseRetrieval.zeroFlip
 #print axioms PhaseRetrieval.deltaC_eq_zero_forall_dependent

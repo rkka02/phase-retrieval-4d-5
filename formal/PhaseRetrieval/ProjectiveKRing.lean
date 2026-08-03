@@ -4,9 +4,10 @@ A concrete algebraic model for the K-ring of complex projective space.
 Topological K-theory computes
   K⁰(CPⁿ) ≅ ℤ[μ]/(μ^(n+1)).
 This file formalizes the ring on the right as an `AdjoinRoot`, together with
-its canonical power-basis coordinates and coefficientwise rationalization.
-It then places the paper's class `Θ_d` in the rational version of this ring
-and proves the final non-integrality contradiction there.
+its canonical power-basis coordinates; integrality of a class is expressed
+by the existence of an integer-polynomial representative.  It then places
+the paper's class `Θ_d` in the rational version of this ring and proves the
+final non-integrality contradiction there.
 
 This does not yet prove the topological computation K⁰(CPⁿ) ≅ ...; it gives
 the exact target ring and removes the earlier coefficient-vector surrogate
@@ -42,7 +43,9 @@ theorem projectiveKRelation_monic (R : Type*) [CommRing R] (n : ℕ) :
 theorem projectiveMu_pow_succ (R : Type*) [CommRing R] (n : ℕ) :
     projectiveMu R n ^ (n + 1) = 0 := by
   have h := AdjoinRoot.eval₂_root (projectiveKRelation R n)
-  simpa [projectiveKRelation, projectiveMu] using h
+  unfold projectiveKRelation at h
+  rw [Polynomial.eval₂_X_pow] at h
+  exact h
 
 /-- The coefficient of `μ^j` in the unique representative of degree at most
 `n`.  Coefficients above `n` are zero. -/
@@ -60,8 +63,8 @@ lemma truncationPolynomial_natDegree_le {R : Type*} [Semiring R]
     (truncationPolynomial x).natDegree ≤ N - 1 := by
   refine Polynomial.natDegree_sum_le_of_forall_le _ _ ?_
   intro j _
-  refine le_trans (Polynomial.natDegree_C_mul_le _ _) ?_
-  rw [Polynomial.natDegree_X_pow]
+  have hj := j.isLt
+  refine le_trans (Polynomial.natDegree_C_mul_X_pow_le _ _) ?_
   omega
 
 lemma truncationPolynomial_coeff_lt {R : Type*} [Semiring R]
@@ -70,7 +73,7 @@ lemma truncationPolynomial_coeff_lt {R : Type*} [Semiring R]
   unfold truncationPolynomial
   rw [Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
-  simp
+  simp [Fin.val_inj]
 
 lemma truncationPolynomial_coeff_ge {R : Type*} [Semiring R]
     {N : ℕ} (x : Fin N → R) {j : ℕ} (hj : N ≤ j) :
@@ -78,12 +81,11 @@ lemma truncationPolynomial_coeff_ge {R : Type*} [Semiring R]
   unfold truncationPolynomial
   rw [Polynomial.finsetSum_coeff]
   apply Finset.sum_eq_zero
-  intro i hi
+  intro i _
+  have hlt := i.isLt
   simp only [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
-  rw [if_neg]
-  intro hji
-  have : (i : ℕ) < N := i.isLt
-  omega
+  rw [if_neg (by omega)]
+  exact mul_zero _
 
 /-- A representative whose degree is below the relation is already its own
 canonical remainder. -/
@@ -104,42 +106,28 @@ theorem projectiveKCoord_mk_of_natDegree_lt {R : Type*} [CommRing R]
   rw [(Polynomial.modByMonic_eq_self_iff
     (projectiveKRelation_monic R n)).2 hdeg]
 
-/-- The canonical rationalization homomorphism
-`ℤ[μ]/(μ^(n+1)) → ℚ[μ]/(μ^(n+1))`. -/
-def projectiveKRationalize (n : ℕ) :
-    ProjectiveKRing ℤ n →+* ProjectiveKRing ℚ n :=
-  AdjoinRoot.map (Int.castRingHom ℚ)
-    (projectiveKRelation ℤ n) (projectiveKRelation ℚ n) (by
-      rw [projectiveKRelation, projectiveKRelation]
-      simp)
-
-lemma projectiveKRationalize_mk (n : ℕ) (p : Polynomial ℤ) :
-    projectiveKRationalize n
-        (AdjoinRoot.mk (projectiveKRelation ℤ n) p) =
-      AdjoinRoot.mk (projectiveKRelation ℚ n)
-        (p.map (Int.castRingHom ℚ)) := by
-  unfold projectiveKRationalize
-  rw [AdjoinRoot.map, AdjoinRoot.lift_mk]
-  rw [← Polynomial.eval₂_map]
-  rw [← AdjoinRoot.algebraMap_eq, ← Polynomial.aeval_def,
-    AdjoinRoot.aeval_eq]
-
-/-- Rationalization preserves every power-basis coordinate. -/
-theorem projectiveKCoord_rationalize (n j : ℕ)
-    (x : ProjectiveKRing ℤ n) :
-    projectiveKCoord (projectiveKRationalize n x) j =
-      (projectiveKCoord x j : ℚ) := by
-  refine AdjoinRoot.induction_on x ?_
-  intro p
-  rw [projectiveKRationalize_mk]
+/-- Integer-representative coordinates: the class of `p.map (ℤ →+* ℚ)` in
+the rational model has the integer power-basis coordinates of
+`p %ₘ μ^(n+1)`.  Integrality of a class — membership in the image of
+`ℤ[μ]/(μ^(n+1))` — is exactly the existence of such an integer
+representative, since every element of the integral model is `mk` of some
+integer polynomial. -/
+theorem projectiveKCoord_mk_intMap (n : ℕ) (p : Polynomial ℤ) (j : ℕ) :
+    projectiveKCoord (AdjoinRoot.mk (projectiveKRelation ℚ n)
+        (p.map (Int.castRingHom ℚ))) j
+      = ((p %ₘ projectiveKRelation ℤ n).coeff j : ℚ) := by
   unfold projectiveKCoord
-  rw [AdjoinRoot.modByMonicHom_mk,
-    AdjoinRoot.modByMonicHom_mk]
+  rw [AdjoinRoot.modByMonicHom_mk]
+  have hrel : (projectiveKRelation ℤ n).map (Int.castRingHom ℚ)
+      = projectiveKRelation ℚ n := by
+    unfold projectiveKRelation
+    simp
   have hmap := Polynomial.map_modByMonic
     (p := p) (q := projectiveKRelation ℤ n)
     (Int.castRingHom ℚ) (projectiveKRelation_monic ℤ n)
-  have hcoeff := congrArg (fun q : Polynomial ℚ => q.coeff j) hmap
-  simpa [projectiveKRelation] using hcoeff.symm
+  rw [hrel] at hmap
+  rw [← hmap, Polynomial.coeff_map]
+  simp
 
 /-- The polynomial representative of the paper's class `Θ_d`. -/
 def thetaPolynomial (d : ℕ) : Polynomial ℚ :=
@@ -169,20 +157,23 @@ theorem thetaKClass_coord (d : ℕ) (hd : 2 ≤ d)
       thetaPolynomial_natDegree_lt d hd
 
 /-- **Actual quotient-ring endpoint of paper Theorem 7.3.**  For
-`d = 2^s+2`, the class `Θ_d` in `ℚ[μ]/(μ^(d-1))` is not in the image of
-`ℤ[μ]/(μ^(d-1))`. -/
-theorem thetaKClass_not_in_rationalization (s : ℕ) (hs : 1 ≤ s) :
-    ¬ ∃ x : ProjectiveKRing ℤ (2 ^ s),
-      projectiveKRationalize (2 ^ s) x = thetaKClass (2 ^ s + 2) := by
-  rintro ⟨x, hx⟩
+`d = 2^s+2`, the class `Θ_d` in the concrete K-ring model `ℚ[μ]/(μ^(d-1))`
+admits no integer-polynomial representative — equivalently, it is not in
+the image of `ℤ[μ]/(μ^(d-1))`. -/
+theorem thetaKClass_not_integral (s : ℕ) (hs : 1 ≤ s) :
+    ¬ ∃ p : Polynomial ℤ,
+      AdjoinRoot.mk (projectiveKRelation ℚ (2 ^ s))
+        (p.map (Int.castRingHom ℚ)) = thetaKClass (2 ^ s + 2) := by
+  rintro ⟨p, hp⟩
   let j : Fin ((2 ^ s + 2) - 1) := ⟨2 ^ s, by omega⟩
   have hcoord := congrArg
     (fun y : ProjectiveKRing ℚ (2 ^ s) =>
-      projectiveKCoord y (2 ^ s)) hx
-  rw [projectiveKCoord_rationalize,
-    thetaKClass_coord (2 ^ s + 2) (by omega) j] at hcoord
+      projectiveKCoord y (2 ^ s)) hp
+  rw [projectiveKCoord_mk_intMap] at hcoord
   exact thetaTop_not_integral s hs
-    ⟨projectiveKCoord x (2 ^ s), hcoord.symm⟩
+    ⟨(p %ₘ projectiveKRelation ℤ (2 ^ s)).coeff (2 ^ s),
+      (thetaKClass_coord (2 ^ s + 2) (Nat.le_add_left 2 (2 ^ s))
+        j).symm.trans hcoord.symm⟩
 
 end
 

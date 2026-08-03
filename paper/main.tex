@@ -87,10 +87,10 @@ Mazzarella and Wolf.
 All constructions in small dimensions come with exact, machine-verifiable
 certificates (rational arithmetic, Gr\"obner bases, real-root counting),
 archived with the paper. The main chain is additionally formalized in
-Lean: the classification is machine-checked conditional on two declared
-classical inputs, and its central new ingredients --- the even-dimensional
-escape theorem and the strong completion of separators --- are
-kernel-checked with no assumptions beyond Lean's standard axioms.
+Lean: the classification is machine-checked for every $d\ge4$ conditional
+on two declared classical inputs, and its central new ingredients --- the
+even-dimensional escape theorem and the strong completion of separators
+--- are kernel-checked with no assumptions beyond Lean's standard axioms.
 \end{abstract}
 
 \maketitle
@@ -432,13 +432,16 @@ three categories, and we say which where it matters:
   paper is assumed.} What is machine-checked over these two inputs
   includes the polynomial dictionary, the zero-flip normal form, the
   separator-to-frame theorem, the doubling step, and the assembly of
-  Theorem~\ref{thm:classification}. This is a conditional
+  Theorem~\ref{thm:classification} for every $d\ge4$ (the exceptional
+  dimensions $d=2,3$, whose nonexistence statements are classical, are
+  not restated in Lean). This is a conditional
   formalization, not a complete formal proof of the classification.
 \item \emph{axiom-free formalization} --- proved in Lean with no
   declared assumptions at all. This covers the arithmetic core (the
   Catalan and binomial $2$-adic valuations of Lemma~\ref{lem:nu2} and
   the half-integrality of Proposition~\ref{prop:integrality}, for all
-  $s$); \emph{the whole of Theorem~\ref{thm:evenescape}}, analytic
+  $s$); \emph{the whole of Theorem~\ref{thm:evenescape}} in its uniform
+  small-rotation form, analytic
   extraction included (Remark~\ref{rem:escapelean}); and the strong
   completion of separators
   (Lemmas~\ref{lem:genericempty}--\ref{lem:strongcompletion} in their
@@ -997,11 +1000,17 @@ extraction step as a theorem
 Lagrange-interpolation coefficient bound in place of the estimated
 Vandermonde inverse, and the first jet is computed by uniqueness of the
 derivative rather than by the remainder estimate) and the algebraic
-continuation --- including the $b$-parity case split of Step~5 --- as
-theorems (\texttt{escape\_algebraic},
-\texttt{even\_escape\_separator}), so the key new theorem of this
-section carries no declared assumption at all: its kernel-checked axiom
-footprint is exactly the three standard Lean axioms.
+continuation --- including the $b$-parity case split of Step~5 --- as a
+theorem (\texttt{escape\_algebraic}). The exported statement matches the
+theorem above in its uniform form
+(\texttt{even\_escape\_eventually}: one threshold $\varepsilon>0$ valid
+for every rotation $0<|c|<\varepsilon$; negative rotations fold onto
+positive ones by the reflection $\zeta_{-c}=-\overline{\zeta_c}$), with
+the separator consequence used by the assembly split off as
+\texttt{even\_escape\_separator}. The key new theorem of this
+section therefore carries no declared assumption at all: its
+kernel-checked axiom footprint is exactly the three standard Lean
+axioms.
 \end{remark}
 
 \begin{corollary}[A one-line family in every even dimension]
@@ -1642,7 +1651,11 @@ The accompanying Lean package formalizes, of this section, the
 \emph{coefficient arithmetic}: Proposition~\ref{prop:integrality} is
 proved in Lean for \emph{all} $s$ with no declared assumptions,
 strengthening the exact numerical verification (which covers $s\le12$)
-to the general statement. The construction of $\eta$, the Gysin
+to the general statement; the top-cell lattice obstruction is
+additionally proved in the concrete quotient-ring model --- in
+$\mathbb{Q}[\mu]/(\mu^{d-1})$ the class $\Theta_d$ admits no
+integer-polynomial representative
+(\texttt{thetaKClass\_not\_integral}). The construction of $\eta$, the Gysin
 argument of Lemma~\ref{lem:eulerzero}, the spinor-bundle identities
 (K2)--(K4), and the deduction of Theorem~\ref{thm:spinor} are \emph{not}
 formalized in the current package. The natural next layer --- declaring

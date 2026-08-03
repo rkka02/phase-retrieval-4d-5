@@ -6,6 +6,7 @@ import PhaseRetrieval.Parity
 import PhaseRetrieval.SpinorArithmetic
 import PhaseRetrieval.IntensityGeometry
 import PhaseRetrieval.SpinorObstruction
+import PhaseRetrieval.ProjectiveKRing
 import PhaseRetrieval.EvenEscape
 import PhaseRetrieval.Extraction
 import PhaseRetrieval.JetIdentity

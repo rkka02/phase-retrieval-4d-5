@@ -53,18 +53,122 @@ axiom ax_odd_catalan_real_section (n : ℕ) (hn : 2 ≤ n)
     ∃ U V : Polynomial ℝ, U.natDegree ≤ n ∧ V.natDegree ≤ n ∧
       LinearIndependent ℝ ![U, V] ∧ ∀ j, Delta (Z j) U V = 0
 
-/-- **Paper Theorem 4.3 in separator form — now a THEOREM with no custom
-axioms.**  The contradiction pipeline: if no rotation angle gives
-a separator, the side conditions (non-reality, distinctness,
-non-conjugacy — proved in EvenEscape.lean) locate the failure in the
-separation clause, producing failing pairs for every small `c`; the
+/-! ### Paper Theorem 4.3, uniform form: reflection symmetry helpers
+
+The escape pattern at rotation `−c` is the pointwise image of the pattern at
+`c` under `z ↦ −z̄` (because `ζ_{−c} = −conj ζ_c`), and the separator
+property is invariant under that reflection: a real witness pair transforms
+by precomposition with `−X`, which flips the sign of every secant form.
+These lemmas convert a failing negative rotation into a failing positive
+one, so the positive-sequence extraction theorem applies to the full
+two-sided statement of paper Theorem 4.3. -/
+
+private lemma evalC_eq_aeval' (z : ℂ) (P : Polynomial ℝ) :
+    evalC z P = Polynomial.aeval z P := by
+  rw [evalC, Polynomial.aeval_def, Polynomial.aeval_def, Polynomial.eval₂_map]
+  rfl
+
+private lemma evalC_conj' (z : ℂ) (P : Polynomial ℝ) :
+    evalC (starRingEnd ℂ z) P = starRingEnd ℂ (evalC z P) := by
+  rw [evalC_eq_aeval', evalC_eq_aeval']
+  exact Polynomial.aeval_conj P z
+
+private lemma evalC_comp_negX (z : ℂ) (P : Polynomial ℝ) :
+    evalC z (P.comp (-Polynomial.X)) = evalC (-z) P := by
+  rw [evalC_eq_aeval', evalC_eq_aeval', Polynomial.aeval_comp]
+  simp
+
+private lemma natDegree_comp_negX (P : Polynomial ℝ) :
+    (P.comp (-Polynomial.X)).natDegree = P.natDegree := by
+  rw [Polynomial.natDegree_comp]
+  simp
+
+private lemma comp_negX_involutive (P : Polynomial ℝ) :
+    (P.comp (-Polynomial.X)).comp (-Polynomial.X) = P := by
+  rw [Polynomial.comp_assoc]
+  simp [Polynomial.neg_comp, Polynomial.X_comp, Polynomial.comp_X]
+
+private lemma linearIndependent_comp_negX {U V : Polynomial ℝ}
+    (h : LinearIndependent ℝ ![U, V]) :
+    LinearIndependent ℝ
+      ![U.comp (-Polynomial.X), V.comp (-Polynomial.X)] := by
+  rw [LinearIndependent.pair_iff] at h ⊢
+  intro s t hst
+  refine h s t ?_
+  have h2 := congrArg (fun Q : Polynomial ℝ => Q.comp (-Polynomial.X)) hst
+  simpa [Polynomial.add_comp, Polynomial.smul_comp, comp_negX_involutive]
+    using h2
+
+private lemma delta_negConj (w : ℂ) (U V : Polynomial ℝ) :
+    Delta (-(starRingEnd ℂ w)) U V
+      = -Delta w (U.comp (-Polynomial.X)) (V.comp (-Polynomial.X)) := by
+  unfold Delta
+  have h1 : evalC (-(starRingEnd ℂ w)) U
+      = starRingEnd ℂ (evalC w (U.comp (-Polynomial.X))) := by
+    rw [← evalC_comp_negX, evalC_conj']
+  have h2 : evalC (starRingEnd ℂ (-(starRingEnd ℂ w))) V
+      = evalC w (V.comp (-Polynomial.X)) := by
+    rw [map_neg, Complex.conj_conj, ← evalC_comp_negX]
+  rw [h1, h2, evalC_conj']
+  simp only [Complex.mul_im, Complex.conj_re, Complex.conj_im]
+  ring
+
+/-- The separator property is invariant under the pointwise reflection
+`z ↦ −z̄` (the paper's `c ↦ −c` symmetry of the rotated pattern). -/
+private lemma isSeparator_negConj {n : ℕ} {Z : Fin (2 * n - 2) → ℂ}
+    (hZ : IsSeparator n Z) :
+    IsSeparator n (fun j => -(starRingEnd ℂ (Z j))) := by
+  obtain ⟨him, hdist, hsep⟩ := hZ
+  refine ⟨fun j => ?_, fun j k hjk => ?_, fun U V hU hV hzero => ?_⟩
+  · simpa using him j
+  · obtain ⟨h1, h2⟩ := hdist j k hjk
+    refine ⟨fun he => h1 ?_, fun he => h2 ?_⟩
+    · exact (starRingEnd ℂ).injective (neg_injective he)
+    · rw [map_neg, Complex.conj_conj] at he
+      have h3 := neg_injective he
+      calc Z j = starRingEnd ℂ (starRingEnd ℂ (Z j)) :=
+            (Complex.conj_conj _).symm
+        _ = starRingEnd ℂ (Z k) := by rw [h3]
+  · have hzero' : ∀ j, Delta (Z j)
+        (U.comp (-Polynomial.X)) (V.comp (-Polynomial.X)) = 0 := by
+      intro j
+      have hj : Delta (-(starRingEnd ℂ (Z j))) U V = 0 := hzero j
+      rw [delta_negConj] at hj
+      exact neg_eq_zero.mp hj
+    have hnli := hsep (U.comp (-Polynomial.X)) (V.comp (-Polynomial.X))
+      (by rw [natDegree_comp_negX]; exact hU)
+      (by rw [natDegree_comp_negX]; exact hV) hzero'
+    exact fun hli => hnli (linearIndependent_comp_negX hli)
+
+private lemma zeta_neg (c : ℝ) : zeta (-c) = -(starRingEnd ℂ (zeta c)) := by
+  apply Complex.ext
+  · simp
+  · simp
+
+private lemma pattern_reflect (d : ℕ) (c : ℝ) :
+    (fun j : Fin (2 * (d - 1) - 2) => (zeta c) * (escapePattern d j : ℂ))
+      = fun j => -(starRingEnd ℂ ((zeta (-c)) * (escapePattern d j : ℂ))) := by
+  funext j
+  rw [map_mul, Complex.conj_ofReal, zeta_neg, map_neg, Complex.conj_conj,
+    neg_mul, neg_neg]
+
+/-- **Paper Theorem 4.3 in its full uniform form — a THEOREM with no custom
+axioms.**  There is a threshold `ε > 0` such that *every* rotation `c` with
+`0 < |c| < ε` turns the escape pattern into a `(d−1)`-separator.  The
+contradiction pipeline: if no such threshold exists, failing rotations
+accumulate at `0`; the reflection lemmas above fold negative rotations onto
+positive ones; the side conditions (non-reality, distinctness,
+non-conjugacy — proved in EvenEscape.lean) locate each failure in the
+separation clause, producing failing pairs for every small `c > 0`; the
 extraction theorem `escape_extraction` (ExtractionLimit.lean — the former
 axiom `ax_escape_extraction`, discharged in Campaign A) converts these into
 the jet-relation data package; and the formalized algebraic core
 `escape_algebraic` (paper Steps 4–5, the part where external review had
 found a prose gap) refutes it. -/
-theorem even_escape_separator (d : ℕ) (hd : 4 ≤ d) (hev : Even d) :
-    ∃ Z : Fin (2 * (d - 1) - 2) → ℂ, IsSeparator (d - 1) Z := by
+theorem even_escape_eventually (d : ℕ) (hd : 4 ≤ d) (hev : Even d) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ c : ℝ, 0 < |c| → |c| < ε →
+      IsSeparator (d - 1)
+        (fun j => (zeta c) * (escapePattern d j : ℂ)) := by
   classical
   by_contra hno
   push_neg at hno
@@ -73,39 +177,57 @@ theorem even_escape_separator (d : ℕ) (hd : 4 ≤ d) (hev : Even d) :
         LinearIndependent ℝ ![U, V] ∧
         ∀ j, Delta ((zeta c) * (escapePattern d j : ℂ)) U V = 0 := by
     intro ε hε
-    refine ⟨min (ε / 2) (1 / 2), by positivity, ?_, ?_, ?_⟩
-    · calc min (ε / 2) (1 / 2) ≤ ε / 2 := min_le_left _ _
-        _ < ε := by linarith
-    · calc min (ε / 2) (1 / 2) ≤ 1 / 2 := min_le_right _ _
-        _ < 1 := by norm_num
-    · set c := min (ε / 2) (1 / 2) with hcdef
-      have hc0 : 0 < c := by positivity
-      have hc1 : c < 1 := by
-        calc c ≤ 1 / 2 := min_le_right _ _
-          _ < 1 := by norm_num
-      have hnsep := hno (fun j => (zeta c) * (escapePattern d j : ℂ))
-      have hA : ∀ j : Fin (2 * (d - 1) - 2),
-          ((zeta c) * (escapePattern d j : ℂ)).im ≠ 0 :=
-        fun j => escapePoint_im_ne_zero hc0 hc1 d j
-      have hB : ∀ j k : Fin (2 * (d - 1) - 2), j ≠ k →
-          (zeta c) * (escapePattern d j : ℂ)
-            ≠ (zeta c) * (escapePattern d k : ℂ) ∧
-          (zeta c) * (escapePattern d j : ℂ)
-            ≠ starRingEnd ℂ ((zeta c) * (escapePattern d k : ℂ)) :=
-        fun _ _ hjk => escapePoint_distinct hc0 hc1 d hjk
-      have hC : ¬ (∀ U V : Polynomial ℝ,
-          U.natDegree ≤ d - 1 → V.natDegree ≤ d - 1 →
-          (∀ j, Delta ((zeta c) * (escapePattern d j : ℂ)) U V = 0) →
-          ¬ LinearIndependent ℝ ![U, V]) := by
-        intro hCC
-        exact hnsep ⟨hA, hB, hCC⟩
-      push_neg at hC
-      obtain ⟨U, V, hU, hV, hΔ, hL⟩ := hC
-      exact ⟨U, V, hU, hV, hL, hΔ⟩
+    obtain ⟨c, hc0, hcm, hns⟩ := hno (min ε 1) (lt_min hε one_pos)
+    have hcε : |c| < ε := lt_of_lt_of_le hcm (min_le_left _ _)
+    have hc1 : |c| < 1 := lt_of_lt_of_le hcm (min_le_right _ _)
+    have hns' : ¬ IsSeparator (d - 1)
+        (fun j => (zeta |c|) * (escapePattern d j : ℂ)) := by
+      rcases abs_cases c with ⟨hac, _⟩ | ⟨hac, _⟩
+      · rwa [hac]
+      · rw [hac]
+        intro hsep
+        apply hns
+        have h2 : IsSeparator (d - 1)
+            (fun j => -(starRingEnd ℂ
+              ((zeta (-c)) * (escapePattern d j : ℂ)))) :=
+          isSeparator_negConj hsep
+        rw [pattern_reflect d c]
+        exact h2
+    refine ⟨|c|, hc0, hcε, hc1, ?_⟩
+    have hA : ∀ j : Fin (2 * (d - 1) - 2),
+        ((zeta |c|) * (escapePattern d j : ℂ)).im ≠ 0 :=
+      fun j => escapePoint_im_ne_zero hc0 hc1 d j
+    have hB : ∀ j k : Fin (2 * (d - 1) - 2), j ≠ k →
+        (zeta |c|) * (escapePattern d j : ℂ)
+          ≠ (zeta |c|) * (escapePattern d k : ℂ) ∧
+        (zeta |c|) * (escapePattern d j : ℂ)
+          ≠ starRingEnd ℂ ((zeta |c|) * (escapePattern d k : ℂ)) :=
+      fun _ _ hjk => escapePoint_distinct hc0 hc1 d hjk
+    have hC : ¬ (∀ U V : Polynomial ℝ,
+        U.natDegree ≤ d - 1 → V.natDegree ≤ d - 1 →
+        (∀ j, Delta ((zeta |c|) * (escapePattern d j : ℂ)) U V = 0) →
+        ¬ LinearIndependent ℝ ![U, V]) := by
+      intro hCC
+      exact hns' ⟨hA, hB, hCC⟩
+    push_neg at hC
+    obtain ⟨U, V, hU, hV, hΔ, hL⟩ := hC
+    exact ⟨U, V, hU, hV, hL, hΔ⟩
   obtain ⟨b, k, N, E, F, Rt, hbk, hNne, hNdeg, hNnn, hE, hF, hcop, hlin,
     hRt, hjet⟩ := escape_extraction d hd hev hfail
   exact escape_algebraic d hd hev b k N E F Rt hbk hNne hNdeg hNnn
     hE hF hcop hlin hRt hjet
+
+/-- **Paper Theorem 4.3 in separator form** — the existential consequence
+of `even_escape_eventually` used by the classification assembly. -/
+theorem even_escape_separator (d : ℕ) (hd : 4 ≤ d) (hev : Even d) :
+    ∃ Z : Fin (2 * (d - 1) - 2) → ℂ, IsSeparator (d - 1) Z := by
+  obtain ⟨ε, hε, hall⟩ := even_escape_eventually d hd hev
+  have h0 : (0 : ℝ) < min (ε / 2) (1 / 2) := by positivity
+  refine ⟨_, hall (min (ε / 2) (1 / 2)) ?_ ?_⟩
+  · rwa [abs_of_pos h0]
+  · rw [abs_of_pos h0]
+    calc min (ε / 2) (1 / 2) ≤ ε / 2 := min_le_left _ _
+      _ < ε := by linarith
 
 /- The former axiom `ax_strong_completion` (project-internal, geometric;
 paper Lemmas 3.2–3.4, registered weaker corollary — DEVIATIONS.md D3) has

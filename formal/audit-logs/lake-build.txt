@@ -1,4 +1,4 @@
-⚠ [8656/8682] Replayed PhaseRetrieval.ZeroFlip
+⚠ [8656/8683] Replayed PhaseRetrieval.ZeroFlip
 warning: PhaseRetrieval/ZeroFlip.lean:123:4: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
@@ -13,7 +13,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySimpa false
 warning: PhaseRetrieval/ZeroFlip.lean:416:4: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [8657/8682] Replayed PhaseRetrieval.Frame
+⚠ [8657/8683] Replayed PhaseRetrieval.Frame
 warning: PhaseRetrieval/Frame.lean:149:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -67,7 +67,7 @@ info: PhaseRetrieval/Frame.lean:473:4: `calc
     by ring
   _ = 0 := sub_eq_zero.mpr hj`
 modifies the current goal, which was modified by the flexible tactic `simp` on line 472!
-⚠ [8658/8682] Replayed PhaseRetrieval.Doubling
+⚠ [8658/8683] Replayed PhaseRetrieval.Doubling
 warning: PhaseRetrieval/Doubling.lean:29:37: This simp argument is unused:
   Polynomial.eval_comp
 
@@ -98,11 +98,11 @@ warning: PhaseRetrieval/Doubling.lean:298:35: 'ring' tactic does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: PhaseRetrieval/Doubling.lean:246:4: Try this: intro U V hU hV hall hlin
-⚠ [8659/8682] Replayed PhaseRetrieval.Parity
+⚠ [8659/8683] Replayed PhaseRetrieval.Parity
 warning: PhaseRetrieval/Parity.lean:42:6: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [8660/8682] Replayed PhaseRetrieval.SpinorArithmetic
+⚠ [8660/8683] Replayed PhaseRetrieval.SpinorArithmetic
 warning: PhaseRetrieval/SpinorArithmetic.lean:108:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -112,7 +112,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: PhaseRetrieval/SpinorArithmetic.lean:248:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8661/8682] Replayed PhaseRetrieval.IntensityGeometry
+⚠ [8661/8683] Replayed PhaseRetrieval.IntensityGeometry
 warning: PhaseRetrieval/IntensityGeometry.lean:70:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -120,11 +120,11 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-⚠ [8662/8682] Replayed PhaseRetrieval.SpinorObstruction
+⚠ [8662/8683] Replayed PhaseRetrieval.SpinorObstruction
 warning: PhaseRetrieval/SpinorObstruction.lean:66:26: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [8663/8682] Replayed PhaseRetrieval.EvenEscape
+⚠ [8663/8683] Replayed PhaseRetrieval.EvenEscape
 warning: PhaseRetrieval/EvenEscape.lean:194:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -152,7 +152,7 @@ warning: PhaseRetrieval/EvenEscape.lean:314:5: Variable name `hRt` is not explic
 The binding can be removed (if unused) or named `_` (if used implicitly).
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8664/8682] Replayed PhaseRetrieval.Extraction
+⚠ [8664/8683] Replayed PhaseRetrieval.Extraction
 warning: PhaseRetrieval/Extraction.lean:45:6: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
 warning: PhaseRetrieval/Extraction.lean:54:10: This simp argument is unused:
   this.mp
@@ -221,17 +221,17 @@ Hint: Omit it from the simp argument list.
   simp only [Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵Matrix.cons_val_zero] at this
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8665/8682] Replayed PhaseRetrieval.JetIdentity
+⚠ [8665/8683] Replayed PhaseRetrieval.JetIdentity
 warning: PhaseRetrieval/JetIdentity.lean:106:6: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
 warning: PhaseRetrieval/JetIdentity.lean:116:31: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
 warning: PhaseRetrieval/JetIdentity.lean:298:18: '' starts on column 18, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [8666/8682] Replayed PhaseRetrieval.VandermondeBound
+⚠ [8666/8683] Replayed PhaseRetrieval.VandermondeBound
 warning: PhaseRetrieval/VandermondeBound.lean:113:18: '' starts on column 18, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [8667/8682] Replayed PhaseRetrieval.ExtractionSupport
+⚠ [8667/8683] Replayed PhaseRetrieval.ExtractionSupport
 warning: PhaseRetrieval/ExtractionSupport.lean:61:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -241,27 +241,27 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: PhaseRetrieval/ExtractionSupport.lean:139:18: '' starts on column 18, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [8668/8682] Replayed PhaseRetrieval.Orthonormalization
+⚠ [8668/8683] Replayed PhaseRetrieval.Orthonormalization
 warning: PhaseRetrieval/Orthonormalization.lean:210:18: '' starts on column 18, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [8669/8682] Replayed PhaseRetrieval.StiefelCompact
+⚠ [8669/8683] Replayed PhaseRetrieval.StiefelCompact
 warning: PhaseRetrieval/StiefelCompact.lean:79:18: '' starts on column 18, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [8670/8682] Replayed PhaseRetrieval.FailureSequence
+⚠ [8670/8683] Replayed PhaseRetrieval.FailureSequence
 warning: PhaseRetrieval/FailureSequence.lean:131:18: '' starts on column 18, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [8671/8682] Replayed PhaseRetrieval.ExtractionContinuity
+⚠ [8671/8683] Replayed PhaseRetrieval.ExtractionContinuity
 warning: PhaseRetrieval/ExtractionContinuity.lean:123:18: '' starts on column 18, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [8672/8682] Replayed PhaseRetrieval.ExtractionAssembly
+⚠ [8672/8683] Replayed PhaseRetrieval.ExtractionAssembly
 warning: PhaseRetrieval/ExtractionAssembly.lean:112:18: '' starts on column 18, but all commands should start at the beginning of the line.
 
 Note: This linter can be disabled with `set_option linter.style.whitespace false`
-⚠ [8673/8682] Replayed PhaseRetrieval.ExtractionLimit
+⚠ [8673/8683] Replayed PhaseRetrieval.ExtractionLimit
 warning: PhaseRetrieval/ExtractionLimit.lean:58:17: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
@@ -275,7 +275,7 @@ warning: PhaseRetrieval/ExtractionLimit.lean:367:4: The `show` tactic should onl
 However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
 
 Note: This linter can be disabled with `set_option linter.style.show false`
-⚠ [8674/8682] Replayed PhaseRetrieval.LineBPF
+⚠ [8674/8683] Replayed PhaseRetrieval.LineBPF
 warning: PhaseRetrieval/LineBPF.lean:126:19: Variable name `hB0` is not explicitly referenced.
 
 The binding can be removed (if unused) or named `_` (if used implicitly).
@@ -318,7 +318,7 @@ Hint: Omit it from the simp argument list.
   ̲  ̲ ̲ ̲ ̲ ̲mul_one, mul_zero, zero_mul, a̵d̵d̵_̵z̵e̵r̵o̵,̵ ̵z̵e̵r̵o̵_̵a̵d̵d̵]̵a̲d̲d̲_̲z̲e̲r̲o̲]̲ at him
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8675/8682] Replayed PhaseRetrieval.PluckerDecomp
+⚠ [8675/8683] Replayed PhaseRetrieval.PluckerDecomp
 warning: PhaseRetrieval/PluckerDecomp.lean:43:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
 However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
 
@@ -340,7 +340,7 @@ However, this tactic invocation changed the goal. Please use `change` instead fo
 
 Note: This linter can be disabled with `set_option linter.style.show false`
 warning: PhaseRetrieval/PluckerDecomp.lean:76:6: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
-⚠ [8676/8682] Replayed PhaseRetrieval.SeparatorOpen
+⚠ [8676/8683] Replayed PhaseRetrieval.SeparatorOpen
 warning: PhaseRetrieval/SeparatorOpen.lean:261:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -348,7 +348,7 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-⚠ [8677/8682] Replayed PhaseRetrieval.PolyMatrixSurj
+⚠ [8677/8683] Replayed PhaseRetrieval.PolyMatrixSurj
 warning: PhaseRetrieval/PolyMatrixSurj.lean:53:0: `surjective_of_submatrix_isUnit` does not use the following hypothesis in its type:
   • [DecidableEq ι] (#6)
 
@@ -372,7 +372,7 @@ warning: PhaseRetrieval/PolyMatrixSurj.lean:85:0: `finite_not_surjective_eval` d
 Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
 
 Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
-⚠ [8678/8682] Replayed PhaseRetrieval.MvSliceMatrix
+⚠ [8678/8683] Replayed PhaseRetrieval.MvSliceMatrix
 warning: PhaseRetrieval/MvSliceMatrix.lean:23:0: Unscoped option maxHeartbeats is not allowed:
 Please scope this to individual declarations, as in
 ```
@@ -563,7 +563,7 @@ warning: PhaseRetrieval/MvSliceMatrix.lean:606:0: `ParamSystem.cofinite_sol_triv
 Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
 
 Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
-⚠ [8679/8682] Replayed PhaseRetrieval.StrongCompletion
+⚠ [8679/8683] Replayed PhaseRetrieval.StrongCompletion
 warning: PhaseRetrieval/StrongCompletion.lean:25:0: Unscoped option maxHeartbeats is not allowed:
 Please scope this to individual declarations, as in
 ```
@@ -641,19 +641,24 @@ macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
 warning: PhaseRetrieval/StrongCompletion.lean:417:4: Try this: intro k hk1 hkn I hIcard U V hU hV hvals hlin
-⚠ [8680/8682] Replayed PhaseRetrieval.Classification
-warning: PhaseRetrieval/Classification.lean:70:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+⚠ [8680/8683] Built PhaseRetrieval.ProjectiveKRing (42s)
+warning: PhaseRetrieval/ProjectiveKRing.lean:180:18: '' starts on column 18, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8681/8683] Built PhaseRetrieval.Classification (42s)
+warning: PhaseRetrieval/Classification.lean:174:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
 open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-warning: PhaseRetrieval/Classification.lean:102:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+warning: PhaseRetrieval/Classification.lean:212:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
 open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-Build completed successfully (8682 jobs).
+✔ [8682/8683] Built PhaseRetrieval (18s)
+Build completed successfully (8683 jobs).

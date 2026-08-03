@@ -75,9 +75,9 @@ move between revisions.
    Lean independently proves the degree parity/valuation that decides when
    this input applies.
 
-The Wang--Xu lower bound (paper T10) is intentionally excluded from v1.  It
-is not needed by the current classification assembly, and axiomatizing it
-would expand the four-entry whitelist.
+The Wang--Xu lower bound (paper T10) is intentionally excluded.  It is not
+needed by the current classification assembly, and axiomatizing it would
+expand the two-entry whitelist.
 
 Discharged since v1.1 (both now theorems, custom-axiom-free):
 - the analytic extraction (former `ax_escape_extraction`) — theorem

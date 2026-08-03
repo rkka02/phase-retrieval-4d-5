@@ -31,19 +31,21 @@ Kernel-measured inventory (2026-08-03):
 
 | Lean theorem | Paper statement | Custom axioms used |
 |---|---|---|
-| `classification` | Theorem 1.2 | `ax_parity_kernel` only |
+| `classification` (stated for d ≥ 4) | Theorem 1.2 | `ax_parity_kernel` only |
 | `separator_existence` | Theorem 5.3 | `ax_odd_catalan_real_section` only |
-| `even_escape_separator` — the key new theorem | Theorem 4.3 | **none** |
+| `even_escape_eventually` — the key new theorem, in its full uniform small-rotation form (one ε > 0 valid for every 0 < \|c\| < ε), with its consequence `even_escape_separator` | Theorem 4.3 | **none** |
 | `escape_extraction`, `escape_algebraic` (its two halves) | Theorem 4.3, Steps 0–3 / 4–5 | **none** |
 | `strong_completion`, `line_bpf`, `plucker_decompose` | Lemma 3.4, Lemma A.1 | **none** |
 | `propagation` (doubling towers) | Corollary 5.2 | **none** |
-| parity & spinor arithmetic (2-adic valuations, Θ_d integrality, all s) | Lemma 6.2, Proposition 7.2 | **none** |
+| parity & spinor arithmetic (2-adic valuations, Θ_d integrality for all s, and `thetaKClass_not_integral` — no integer representative in the concrete K-ring model ℚ[μ]/(μ^(d−1))) | Lemma 6.2, Proposition 7.2, Theorem 7.3 endpoint | **none** |
 
 **Not formalized** (scoped precisely in the paper, §1.5 and Remark 7.4):
 the geometric and K-theoretic construction of the spinor obstruction
-(§7.1–7.3) — of the spinor argument only the coefficient arithmetic is
-machine-checked; the Wronski geometry of §8; and the computational
-certificate pipeline of the appendices.
+(§7.1–7.3) — of the spinor argument only the coefficient arithmetic and
+the quotient-ring lattice endpoint are machine-checked; the Wronski
+geometry of §8; the computational certificate pipeline of the appendices;
+and the classical low dimensions d = 2, 3 of Theorem 1.2 (their
+nonexistence is classical — the Lean statement covers d ≥ 4).
 
 Reproduce the audit (about 10 minutes after the mathlib cache):
 
@@ -53,7 +55,7 @@ cd formal && lake build && bash audit.sh
 
 `audit.sh` rejects `sorry`/`admit`/`native_decide` and friends, pins the
 two-axiom whitelist, and diffs the `#print axioms` output of each of the
-33 audited theorems against its expected dependency set. The latest PASS
+35 audited theorems against its expected dependency set. The latest PASS
 logs are committed under `formal/audit-logs/`, and CI runs the same audit
 on every push.
 

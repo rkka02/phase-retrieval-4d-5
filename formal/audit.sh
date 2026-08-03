@@ -91,6 +91,8 @@ audit_theorem PhaseRetrieval.propagation
 audit_theorem PhaseRetrieval.even_escape_separator
 
 for theorem in \
+  PhaseRetrieval.even_escape_eventually \
+  PhaseRetrieval.thetaKClass_not_integral \
   PhaseRetrieval.escape_extraction \
   PhaseRetrieval.strong_completion \
   PhaseRetrieval.line_bpf \
