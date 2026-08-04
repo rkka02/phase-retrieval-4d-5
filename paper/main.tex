@@ -57,40 +57,16 @@
 \begin{document}
 
 \begin{abstract}
-Phase retrieval asks for the recovery of a vector $x\in\C^d$, up to a global
-phase factor, from the intensities $|\langle a_j,x\rangle|^2$ of finitely many
-linear measurements. For every $d$, some $4d-4$ generic measurement vectors
-suffice, and for a while $4d-4$ was conjectured to be optimal, until Vinzant
-found $11=4\cdot4-5$ vectors that work in $\C^4$. This left a basic question
-open in every dimension: do $4d-5$ vectors suffice?
-
-We answer this question completely: for every $d\ge2$, a phase-retrieving
-family of $4d-5$ vectors in $\C^d$ exists if and only if $d-1$ is not a
-power of two.
-The proof runs through a reduction to real polynomial algebra, a one-line
-family of frames (explicit up to an eventual rotation threshold) in every
-even dimension, a doubling operation that transports constructions from
-dimension $d$ to dimension $2d-1$, and a parity obstruction from the degree
-of a determinantal variety in the exceptional dimensions $d=2^k+1$.
-
-Combining the classification with a topological obstruction of independent
-interest --- a spin bundle on $\CP^{d-2}$ manufactured from a hypothetical
-frame, whose $K$-theory class must be integral but is not --- we also determine
-the minimal measurement number exactly for an infinite family: for
-$d=2^s+2$ $(s\geq 1)$, exactly $4d-5$ measurements are needed. This
-generalizes the recent result $\mc{4}=11$ of Huang from $d=4$ to
-$d=4,6,10,18,34,\ldots$, and complements the classical exceptional family
-$\mc{2^k+1}=4d-4$, established sharply by Conca, Edidin, Hering and
-Vinzant after the earlier topological lower bounds of Heinosaari,
-Mazzarella and Wolf.
-
-All constructions in small dimensions come with exact, machine-verifiable
-certificates (rational arithmetic, Gr\"obner bases, real-root counting),
-archived with the paper. The main chain is additionally formalized in
-Lean: the classification is machine-checked for every $d\ge4$ conditional
-on two declared classical inputs, and its central new ingredients --- the
-even-dimensional escape theorem and the strong completion of separators
---- are kernel-checked with no assumptions beyond Lean's standard axioms.
+Phase retrieval asks for the recovery of $x\in\C^d$, up to a global phase, from the intensities $|\langle a_j,x\rangle|^2$ of $m$ measurement vectors.
+Generic $4d-4$ vectors always suffice, and Vinzant's 11-vector frame in $\C^4$ showed that $4d-5$ can too --- but in which dimensions?
+We answer completely: a phase-retrieving family of $4d-5$ vectors in $\C^d$ exists if and only if $d-1$ is not a power of two.
+The existence half combines an analytic degeneration argument in even dimensions with a doubling construction;
+the impossibility half is a determinantal parity obstruction, sharpened by the exact 2-adic valuation $\nu_2(\Delta_d)=2(\alpha(d-1)-1)$.
+A separate $K$-theoretic obstruction --- a spin bundle built from a hypothetical frame on $\CP^{d-2}$,
+whose half-spinor class fails to be integral --- rules out $4d-6$ measurements when $d-2$ is a power of two.
+Consequently the minimal measurement number equals exactly $4d-5$ for the infinite family $d=2^s+2$,
+generalizing Huang's recent $\mc{4}=11$. Small-dimensional constructions come with exact machine-verifiable certificates,
+and the main chain is formalized in Lean.
 \end{abstract}
 
 \maketitle
@@ -2210,18 +2186,9 @@ the author and is available on request.
 \section{On the collaboration model}\label{app:ai}
 % ============================================================
 
-The mathematics in this paper was developed by AI systems (Anthropic
-Claude and OpenAI GPT) working under the direction of the human author, in
-several parallel lines whose outputs were cross-audited: every registered
-statement
-required an exact certificate and at least one independent re-verification
-(hand re-derivation of each lemma, machine recomputation in exact
-arithmetic, or both), and external inputs from the literature were verified
-against their sources. AI systems are not authors; the human author has
-reviewed the results and takes full responsibility for correctness. The
-complete audit trail --- including failed attempts and the registration
-ledger --- is preserved by the author, with a registry snapshot and
-per-file provenance manifests included in the archived artifacts.
+The author used multiple AI systems as research assistants for conjecture generation, 
+proof development, code generation, and cross-auditing. 
+The author reviewed the arguments and assumes full responsibility for all claims.
 
 \begin{thebibliography}{99}
 
