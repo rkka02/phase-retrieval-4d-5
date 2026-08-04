@@ -11,8 +11,8 @@ This repository accompanies the paper
 vectors in ℂ^d exists **if and only if d−1 is not a power of two**.
 Combined with a spinor (K-theoretic) obstruction, the minimal measurement
 number is determined exactly for an infinite family: for d = 2^s + 2
-(s ≥ 1), m_ℂ(d) = 4d−5 — generalizing Huang's m_ℂ(4) = 11 to
-d = 4, 6, 10, 18, 34, …
+(s ≥ 1), m_ℂ(d) = 4d−5 — generalizing the m_ℂ(4) = 11 of Zhang–Xu
+and Huang to d = 4, 6, 10, 18, 34, …
 
 ## What is machine-verified (exact scope)
 

@@ -49,8 +49,8 @@
 \title[Phase retrieval with $4d-5$ measurements]{Complex phase retrieval with $4d-5$ measurements:\\ a complete classification of dimensions}
 
 \author{Minwook Kim}
-\address{Independent researcher, Daejeon, South Korea}
-\email{brian10kim22@gmail.com}
+\address{KAIST (Korea Advanced Institute of Science and Technology), Daejeon, South Korea}
+\email{brian10kim22@kaist.ac.kr}
 
 \date{August 2026}
 
@@ -65,7 +65,7 @@ the impossibility half is a determinantal parity obstruction, sharpened by the e
 A separate $K$-theoretic obstruction --- a spin bundle built from a hypothetical frame on $\CP^{d-2}$,
 whose half-spinor class fails to be integral --- rules out $4d-6$ measurements when $d-2$ is a power of two.
 Consequently the minimal measurement number equals exactly $4d-5$ for the infinite family $d=2^s+2$,
-generalizing Huang's recent $\mc{4}=11$. Small-dimensional constructions come with exact machine-verifiable certificates,
+generalizing the recent result $\mc{4}=11$ of Zhang--Xu and Huang. Small-dimensional constructions come with exact machine-verifiable certificates,
 and the main chain is formalized in Lean.
 \end{abstract}
 
@@ -124,8 +124,8 @@ Three facts frame the problem.
 \item \emph{The gap.} The conjecture that $4d-4$ is optimal
   \cite{BandeiraCahillMixonNelson2014} failed: Vinzant constructed $11=4\cdot 4-5$
   vectors doing phase retrieval in $\C^4$ \cite{Vinzant2015}. Very recently,
-  Huang \cite{Huang2026} proved $\mc{4}=11$: eleven is not just possible but
-  optimal in $\C^4$.
+  $\mc{4}=11$ was proved independently by Zhang--Xu \cite{ZhangXu2026} and
+  Huang \cite{Huang2026}: eleven is not just possible but optimal in $\C^4$.
 \end{itemize}
 Between the general bounds there is a genuine no-man's-land, and the first
 step into it is the value $m=4d-5$. Say that \emph{$\PR(d)$ holds} if some
@@ -171,7 +171,8 @@ $4d-5$ question in all dimensions at once.
   $\mc2=4$ and $\mc3=8$ are classical, and the proof of
   Theorem~\ref{thm:parity} covers every $k\ge0$ uniformly)}.
 \item[(ii)] If $d=2^s+2$ $(s\ge1)$, then $\mc{d}=4d-5$. \emph{(New for
-  $s\ge2$; the case $d=4$ is \cite{Huang2026}.)}
+  $s\ge2$; the case $d=4$ was obtained independently by Zhang--Xu
+  \cite{ZhangXu2026} and Huang \cite{Huang2026}.)}
 \item[(iii)] If $d$ is odd and $\alpha(d-1)=2$ --- that is,
   $d=2^k+2^j+1$ with $k>j\ge1$, so $d=7,11,13,19,21,25,\dots$ --- then
   $\mc{d}=4d-5$. \emph{(Lower bound: \cite[Theorem 5.2]{WangXu2019};
@@ -378,11 +379,19 @@ lower bounds feeding Theorem~\ref{thm:exact}(ii)--(iii) are Wang--Xu's
 \cite[Theorem~5.2]{WangXu2019}, whose Theorem~5.3 also determines the
 generalized minimal numbers appearing in
 Remark~\ref{rem:separation}. The $d=4$ construction is Vinzant's
-\cite{Vinzant2015}; the exact value $\mc4=11$ and the idea that normal
-bundles of the intensity embedding obstruct phase retrieval are Huang's
-\cite{Huang2026}, whose argument Section~\ref{sec:spinor} generalizes
-from Pontryagin classes in one dimension to spinor $K$-theory in an
-infinite family. The real Wronski results used in
+\cite{Vinzant2015}. The exact value $\mc4=11$ and the idea that the
+normal geometry of the intensity embedding obstructs phase retrieval
+are due independently to Zhang--Xu \cite{ZhangXu2026} (June 2026),
+whose rank-two Pontryagin identity $p_1(\eta)=e(\eta)^2$ closes $d=4$
+in one step, and to Huang \cite{Huang2026} (July 2026);
+Section~\ref{sec:spinor} was developed from \cite{Huang2026}, the
+account we encountered first, and generalizes the mechanism from
+characteristic classes in one dimension to spinor $K$-theory in an
+infinite family. In the other direction, genericity fails at the
+critical count: Li \cite{Li2026} proves that the noninjective families
+at $m=4d-5$ always contain a nonempty open set, so phase retrieval at
+$4d-5$ is never a generic property --- which is why the existence half
+of Theorem~\ref{thm:classification} requires explicit constructions. The real Wronski results used in
 Section~\ref{sec:structure} are due to Mukhin--Tarasov--Varchenko
 \cite{MukhinTarasovVarchenko2009}, with tableau context from Purbhoo
 \cite{Purbhoo2013}.
@@ -1532,7 +1541,7 @@ Two sanity checks pin the computation: the constant term of $\Theta_d$ is
 $2^{2d-4}\cdot2^{-d}=2^{d-4}$, the correct half-spinor rank for
 $\rk_\R\eta=2d-6$; and at $d=4$,
 $\Theta_4=(1+\mu)^2(1+\tfrac\mu2)^{-4}=1-\tfrac12\mu^2\pmod{\mu^3}$,
-recovering Huang's obstruction directly.
+recovering the $d=4$ obstruction of Zhang--Xu and Huang directly.
 
 The arithmetic of $\Theta_d$ turns out to admit an exact criterion, not
 just a one-way obstruction.
@@ -1647,7 +1656,8 @@ machine than it has checked.
 \cite[Proposition~5.4]{ConcaEdidinHeringVinzant2015}) plus the generic
 upper bound.
 
-(ii) For $s=1$ this is Huang's theorem $\mc4=11$ \cite{Huang2026}. For
+(ii) For $s=1$ this is the theorem $\mc4=11$ of Zhang--Xu
+\cite{ZhangXu2026} and Huang \cite{Huang2026}. For
 $s\ge2$ we have $d=2^s+2\ge6>4$ and $\alpha(d-1)=\alpha(2^s+1)=2$ with $d$
 even, so \cite[Theorem~5.2]{WangXu2019} gives $\mc{d}\ge4d-6$;
 Theorem~\ref{thm:spinor} excludes equality; and $d-1=2^s+1$ is not a power
@@ -1673,10 +1683,17 @@ $\epsilon_\alpha$.
 \end{remark}
 
 \begin{remark}
-For $d=4$, $\Theta_4=1-\tfrac12\mu^2$, and the argument reduces to
-(a $K$-theoretic repackaging of) Huang's \cite{Huang2026}. To delineate
-precisely: what Section~\ref{sec:spinor} takes from \cite{Huang2026} is
-the viewpoint that the normal geometry of the intensity embedding
+For $d=4$, $\Theta_4=1-\tfrac12\mu^2$, and the argument reduces to a
+$K$-theoretic repackaging of the ten-measurement obstruction found
+independently by Zhang--Xu \cite{ZhangXu2026} (June 2026) and Huang
+\cite{Huang2026} (July 2026). At $d=4$ the bundle $\eta$ has rank two,
+and the identity $p_1(\eta)=e(\eta)^2$ of \cite{ZhangXu2026} closes the
+argument in one step, with no need for the Euler-class vanishing of
+Lemma~\ref{lem:eulerzero} --- a shortcut special to rank two, which is
+precisely what runs out beyond $d=4$. To delineate precisely: what
+Section~\ref{sec:spinor} takes from this line of work --- we developed
+it from \cite{Huang2026}, the account we encountered first --- is the
+viewpoint that the normal geometry of the intensity embedding
 obstructs phase retrieval; what is new here is the passage from
 characteristic classes in one dimension to the half-spinor $K$-class
 $\Theta_d$, its exact integrality criterion
@@ -2236,6 +2253,11 @@ J.~Levinson, K.~Purbhoo,
 \emph{A topological proof of the Shapiro--Shapiro conjecture},
 Invent.\ Math.\ (2021); arXiv:1907.11924.
 
+\bibitem{Li2026}
+Z.~Li,
+\emph{On injectivity of phase retrieval},
+arXiv:2606.17922v1 (2026).
+
 \bibitem{MilnorStasheff1974}
 J.~Milnor, J.~Stasheff, \emph{Characteristic Classes}, Princeton
 University Press, 1974.
@@ -2264,6 +2286,11 @@ Proc.\ SampTA 2015, 197--200.
 Y.~Wang, Z.~Xu,
 \emph{Generalized phase retrieval: measurement number, matrix recovery and
 beyond}, Appl.\ Comput.\ Harmon.\ Anal.\ \textbf{47} (2019), 423--446.
+
+\bibitem{ZhangXu2026}
+X.~Zhang, Z.~Xu,
+\emph{A Pontryagin-class obstruction to ten-measurement phase retrieval
+in $\C^4$}, manuscript, June 2026.
 
 \bibitem{ProjectArtifacts2026}
 M.~Kim, \emph{Verification artifacts for the $4d-5$ phase retrieval
