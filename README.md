@@ -97,4 +97,4 @@ of the paper.
 Code and formalization sources: MIT ([`LICENSE`](LICENSE)). Paper text
 (`paper/`): CC BY 4.0. Cite via [`CITATION.cff`](CITATION.cff).
 Frozen artifact archive:
-[doi:10.5281/zenodo.21764848](https://doi.org/10.5281/zenodo.21764848).
+[doi:10.5281/zenodo.21764847](https://doi.org/10.5281/zenodo.21764847).
